@@ -1,0 +1,7 @@
+{
+  "completed_epochs": 3,
+  "requested_epochs": 3,
+  "best_validation_nll": 0.7233314048498869,
+  "complete": true,
+  "adapter_sha256": "c75ec88dd6063df0cbfc4112da099d2718b839e1b34192b1a6228934d0a3c1de"
+}

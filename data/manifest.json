@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "seed": 42,
+  "statistical_unit": "family",
+  "variants_per_family": 3,
+  "split_method": "SHA256 rank of UTF-8 '42:split:{family_id}', ascending within topic",
+  "family_split_per_topic": {
+    "train": 7,
+    "validation": 2,
+    "test": 3
+  },
+  "total_rows": 288,
+  "total_families": 96,
+  "counts": {
+    "train": 168,
+    "validation": 48,
+    "test": 72
+  },
+  "family_counts": {
+    "train": 56,
+    "validation": 16,
+    "test": 24
+  },
+  "answer_counts": {
+    "train": {
+      "A": 42,
+      "B": 42,
+      "C": 42,
+      "D": 42
+    },
+    "validation": {
+      "A": 12,
+      "B": 12,
+      "C": 12,
+      "D": 12
+    },
+    "test": {
+      "A": 18,
+      "B": 18,
+      "C": 18,
+      "D": 18
+    }
+  },
+  "per_topic": {
+    "scheduling": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 6,
+          "B": 5,
+          "C": 5,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 1,
+          "D": 1
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 3,
+          "B": 2,
+          "C": 2,
+          "D": 2
+        }
+      }
+    },
+    "processes_threads": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 6,
+          "C": 5,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 1,
+          "B": 2,
+          "C": 2,
+          "D": 1
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 3,
+          "C": 2,
+          "D": 2
+        }
+      }
+    },
+    "synchronization_deadlock": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 5,
+          "C": 6,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 1,
+          "B": 1,
+          "C": 2,
+          "D": 2
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 3,
+          "D": 2
+        }
+      }
+    },
+    "virtual_memory": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 6
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 2,
+          "B": 1,
+          "C": 1,
+          "D": 2
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        }
+      }
+    },
+    "page_replacement": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 6,
+          "B": 5,
+          "C": 5,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 1,
+          "D": 1
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 3,
+          "B": 2,
+          "C": 2,
+          "D": 2
+        }
+      }
+    },
+    "files_io": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 6,
+          "C": 5,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 1,
+          "B": 2,
+          "C": 2,
+          "D": 1
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 3,
+          "C": 2,
+          "D": 2
+        }
+      }
+    },
+    "cpu_cache": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 5,
+          "C": 6,
+          "D": 5
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 1,
+          "B": 1,
+          "C": 2,
+          "D": 2
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 3,
+          "D": 2
+        }
+      }
+    },
+    "storage": {
+      "train": {
+        "rows": 21,
+        "families": 7,
+        "answers": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 6
+        }
+      },
+      "validation": {
+        "rows": 6,
+        "families": 2,
+        "answers": {
+          "A": 2,
+          "B": 1,
+          "C": 1,
+          "D": 2
+        }
+      },
+      "test": {
+        "rows": 9,
+        "families": 3,
+        "answers": {
+          "A": 2,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        }
+      }
+    }
+  },
+  "provenance": {
+    "ai_authored": true,
+    "synthetic": true,
+    "human_independently_reviewed": false,
+    "sources_are_conceptual_references": true
+  },
+  "generator_sha256": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+  "files": {
+    "families.json": {
+      "sha256": "e59773bc5d814c6936b57a0cf6d81f615926775b0f29f939cedc08a0c7e1cf90",
+      "bytes": 69656
+    },
+    "sources.json": {
+      "sha256": "f85c115d53afd7b9c8e6db8741629031cef2adc4108c0b7311f1bae8f20e9036",
+      "bytes": 9717
+    },
+    "DATA_CARD.md": {
+      "sha256": "08c9304a32f1a32cf3edd38d4604d416b71fd69b683f513e537e92e37e7f1516",
+      "bytes": 7811
+    },
+    "train.jsonl": {
+      "sha256": "029e4d0e72a0bf4991eb49c8e848f6f969745349317388e287de7918c75f83d8",
+      "bytes": 114926
+    },
+    "validation.jsonl": {
+      "sha256": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+      "bytes": 33064
+    },
+    "test.jsonl": {
+      "sha256": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+      "bytes": 48720
+    }
+  }
+}

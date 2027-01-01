@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "optimizer_steps": 21,
+    "train_nll": 1.3017948446351857,
+    "validation_nll": 0.8700841944664717,
+    "last_lr": 0.0002604594154601839,
+    "last_gradient_norm": 6.904356956481934,
+    "supervised_tokens": 336,
+    "elapsed_seconds_this_invocation": 13.868676599988248,
+    "peak_allocated_bytes": 499114496,
+    "peak_reserved_bytes": 528482304
+  },
+  {
+    "epoch": 2,
+    "optimizer_steps": 42,
+    "train_nll": 0.7910416975085225,
+    "validation_nll": 0.7388674883792797,
+    "last_lr": 0.00011333773663071288,
+    "last_gradient_norm": 4.04694938659668,
+    "supervised_tokens": 336,
+    "elapsed_seconds_this_invocation": 13.517093000002205,
+    "peak_allocated_bytes": 499507712,
+    "peak_reserved_bytes": 528482304
+  },
+  {
+    "epoch": 3,
+    "optimizer_steps": 63,
+    "train_nll": 0.7097516595607712,
+    "validation_nll": 0.7268158582349619,
+    "last_lr": 2.9999999999999997e-05,
+    "last_gradient_norm": 6.645858287811279,
+    "supervised_tokens": 336,
+    "elapsed_seconds_this_invocation": 26.58063670003321,
+    "peak_allocated_bytes": 499507712,
+    "peak_reserved_bytes": 528482304
+  }
+]

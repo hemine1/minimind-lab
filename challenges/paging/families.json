@@ -1,0 +1,2650 @@
+{
+  "version": "1.0.0",
+  "seed": 20270101,
+  "families": [
+    {
+      "family_id": "paging.47695f4b0aa8b7c77f91",
+      "frame_count": 3,
+      "references": [
+        6,
+        1,
+        2,
+        6,
+        4,
+        0,
+        2,
+        3,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        2,
+        5,
+        5
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.47695f4b0aa8b7c77f91.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.47695f4b0aa8b7c77f91.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.57fe70264e9b3178a765",
+      "frame_count": 3,
+      "references": [
+        0,
+        2,
+        4,
+        0,
+        3,
+        1,
+        3,
+        4,
+        1,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        3,
+        2,
+        4,
+        0,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.57fe70264e9b3178a765.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.57fe70264e9b3178a765.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.30f8602318aebfdda3a9",
+      "frame_count": 2,
+      "references": [
+        1,
+        1,
+        3,
+        0,
+        4,
+        5,
+        4,
+        2,
+        1,
+        5,
+        4,
+        5,
+        2,
+        5,
+        4,
+        1
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        0,
+        4,
+        3,
+        4,
+        5,
+        4,
+        3,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.30f8602318aebfdda3a9.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.30f8602318aebfdda3a9.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.1010b5b0bd174546c73f",
+      "frame_count": 5,
+      "references": [
+        2,
+        0,
+        3,
+        5,
+        2,
+        6,
+        3,
+        0,
+        1,
+        5,
+        2,
+        6,
+        1,
+        4,
+        2,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        4,
+        2,
+        1,
+        5,
+        3,
+        0,
+        4,
+        5,
+        6,
+        0,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.1010b5b0bd174546c73f.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.1010b5b0bd174546c73f.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.14bfc03bd00c273562f7",
+      "frame_count": 5,
+      "references": [
+        5,
+        0,
+        1,
+        2,
+        4,
+        4,
+        1,
+        3,
+        3,
+        3,
+        4,
+        2,
+        0,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        2,
+        5,
+        5,
+        5,
+        4,
+        3,
+        1,
+        4
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.14bfc03bd00c273562f7.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.14bfc03bd00c273562f7.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.2bfc4e63ad38ab3d2b25",
+      "frame_count": 2,
+      "references": [
+        5,
+        3,
+        4,
+        4,
+        2,
+        5,
+        4,
+        0,
+        0,
+        2,
+        5
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        0,
+        2,
+        4,
+        4,
+        3,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.2bfc4e63ad38ab3d2b25.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.2bfc4e63ad38ab3d2b25.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.ccb15fdc9529861e669c",
+      "frame_count": 5,
+      "references": [
+        4,
+        1,
+        1,
+        3,
+        4,
+        0,
+        1,
+        4,
+        0,
+        3,
+        3,
+        2,
+        5,
+        4,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        3,
+        1,
+        0,
+        3,
+        2,
+        2,
+        4,
+        5,
+        0,
+        2
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.ccb15fdc9529861e669c.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.ccb15fdc9529861e669c.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.7f87cc1b52f933eb2127",
+      "frame_count": 5,
+      "references": [
+        0,
+        0,
+        4,
+        3,
+        2,
+        2,
+        2,
+        0,
+        6,
+        4,
+        5,
+        4,
+        0,
+        4,
+        2
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        0,
+        4,
+        1,
+        5,
+        1,
+        0,
+        1,
+        3
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.7f87cc1b52f933eb2127.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.7f87cc1b52f933eb2127.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.9d2f45c7dd24d67b77c1",
+      "frame_count": 3,
+      "references": [
+        3,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0,
+        3,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        3,
+        0,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.9d2f45c7dd24d67b77c1.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.9d2f45c7dd24d67b77c1.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.77b241a543d4c8564c34",
+      "frame_count": 3,
+      "references": [
+        4,
+        0,
+        1,
+        4,
+        6,
+        4,
+        4,
+        2,
+        5,
+        2,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        0,
+        0,
+        4,
+        5,
+        4,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.77b241a543d4c8564c34.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.77b241a543d4c8564c34.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.0fb46b63ea8fa5701514",
+      "frame_count": 5,
+      "references": [
+        0,
+        4,
+        5,
+        3,
+        5,
+        3,
+        1,
+        3,
+        0,
+        2,
+        6,
+        5,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4,
+        3,
+        0,
+        5,
+        6,
+        2,
+        5
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.0fb46b63ea8fa5701514.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.0fb46b63ea8fa5701514.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.d213ef702c345074adce",
+      "frame_count": 2,
+      "references": [
+        0,
+        2,
+        4,
+        3,
+        4,
+        2,
+        4,
+        0,
+        4,
+        3,
+        1,
+        3,
+        0,
+        4,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        0,
+        2,
+        3,
+        4,
+        3,
+        0,
+        2,
+        2
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.d213ef702c345074adce.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.d213ef702c345074adce.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.80f4d00f42d0b5c620df",
+      "frame_count": 3,
+      "references": [
+        0,
+        5,
+        1,
+        2,
+        4,
+        5,
+        4,
+        2,
+        5,
+        2,
+        2,
+        0,
+        4,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        4,
+        3,
+        1,
+        3,
+        3,
+        0,
+        4,
+        4
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.80f4d00f42d0b5c620df.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.80f4d00f42d0b5c620df.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.4a087501a1d68bd10632",
+      "frame_count": 5,
+      "references": [
+        3,
+        5,
+        2,
+        5,
+        1,
+        2,
+        6,
+        4,
+        6,
+        1,
+        3,
+        0,
+        5,
+        4,
+        3,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        4,
+        5,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        0,
+        5
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.4a087501a1d68bd10632.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.4a087501a1d68bd10632.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.38244122da3edc55afd8",
+      "frame_count": 3,
+      "references": [
+        1,
+        5,
+        3,
+        4,
+        2,
+        3,
+        0,
+        3,
+        4,
+        3,
+        3,
+        4,
+        1,
+        3,
+        2,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.38244122da3edc55afd8.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.38244122da3edc55afd8.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.d1268ac127cdfe93886b",
+      "frame_count": 5,
+      "references": [
+        1,
+        3,
+        5,
+        5,
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        4,
+        2,
+        4,
+        5,
+        0,
+        5
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        0,
+        4,
+        0,
+        1,
+        4,
+        5,
+        4,
+        5,
+        2,
+        3,
+        2
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.d1268ac127cdfe93886b.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.d1268ac127cdfe93886b.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.5ea65872b2d1b5b4b8e3",
+      "frame_count": 5,
+      "references": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        2,
+        6,
+        2,
+        5,
+        1,
+        1,
+        0,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1,
+        5,
+        1,
+        2,
+        3,
+        3,
+        6,
+        4
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.5ea65872b2d1b5b4b8e3.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.5ea65872b2d1b5b4b8e3.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.8c9d80e967156b2d7c2e",
+      "frame_count": 2,
+      "references": [
+        5,
+        3,
+        1,
+        1,
+        3,
+        1,
+        5,
+        0,
+        1,
+        5,
+        4,
+        5,
+        2,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        3,
+        2,
+        0,
+        4,
+        0,
+        5,
+        4
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.8c9d80e967156b2d7c2e.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.8c9d80e967156b2d7c2e.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.6e18a5a0d737cd0d381f",
+      "frame_count": 3,
+      "references": [
+        1,
+        2,
+        4,
+        6,
+        0,
+        3,
+        6,
+        6,
+        5,
+        0,
+        3,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        3,
+        6,
+        4,
+        5,
+        4,
+        4
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.6e18a5a0d737cd0d381f.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.6e18a5a0d737cd0d381f.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.314999920bfb1e0c71d1",
+      "frame_count": 3,
+      "references": [
+        3,
+        0,
+        3,
+        4,
+        0,
+        0,
+        4,
+        3,
+        3,
+        1,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        3,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.314999920bfb1e0c71d1.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.314999920bfb1e0c71d1.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.7bc568f51e7e1019c149",
+      "frame_count": 5,
+      "references": [
+        1,
+        3,
+        3,
+        5,
+        0,
+        2,
+        0,
+        4,
+        0,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        3,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.7bc568f51e7e1019c149.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.7bc568f51e7e1019c149.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.735a77f0ee0cd5b9fefb",
+      "frame_count": 3,
+      "references": [
+        6,
+        1,
+        4,
+        3,
+        6,
+        1,
+        2,
+        2,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        4,
+        4,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.735a77f0ee0cd5b9fefb.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.735a77f0ee0cd5b9fefb.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.8b379e8930ba0f983c95",
+      "frame_count": 5,
+      "references": [
+        0,
+        1,
+        5,
+        2,
+        0,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        0,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        0,
+        3
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.8b379e8930ba0f983c95.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.8b379e8930ba0f983c95.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.994ce7b745daca76fe64",
+      "frame_count": 3,
+      "references": [
+        1,
+        1,
+        1,
+        5,
+        3,
+        1,
+        2,
+        3,
+        1,
+        0
+      ],
+      "canonical_references": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        3,
+        2,
+        0,
+        4
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.994ce7b745daca76fe64.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.994ce7b745daca76fe64.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.bbb3a1a14a8c2d30f839",
+      "frame_count": 4,
+      "references": [
+        2,
+        3,
+        1,
+        3,
+        1,
+        0,
+        3,
+        1,
+        1,
+        4,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        4,
+        2
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.bbb3a1a14a8c2d30f839.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.bbb3a1a14a8c2d30f839.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.866ba56c34342623666c",
+      "frame_count": 4,
+      "references": [
+        5,
+        2,
+        0,
+        3,
+        0,
+        0,
+        1,
+        4,
+        2,
+        1,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        2,
+        4,
+        5,
+        1,
+        4,
+        5
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.866ba56c34342623666c.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.866ba56c34342623666c.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.8adc9806a68b922e4d64",
+      "frame_count": 2,
+      "references": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.8adc9806a68b922e4d64.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.8adc9806a68b922e4d64.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.8e3618e32734ab1683bc",
+      "frame_count": 3,
+      "references": [
+        3,
+        5,
+        3,
+        0,
+        3,
+        5,
+        3,
+        5,
+        1,
+        3,
+        2,
+        3,
+        0,
+        0,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        2,
+        2,
+        5
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.8e3618e32734ab1683bc.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.8e3618e32734ab1683bc.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.48d8fefb2bb0b4ee0d22",
+      "frame_count": 4,
+      "references": [
+        3,
+        6,
+        5,
+        3,
+        5,
+        2,
+        1,
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        0,
+        6
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.48d8fefb2bb0b4ee0d22.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.48d8fefb2bb0b4ee0d22.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.4a278f1626a9a2b023b4",
+      "frame_count": 4,
+      "references": [
+        4,
+        1,
+        4,
+        5,
+        3,
+        0,
+        4,
+        2,
+        4,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        0,
+        5,
+        0,
+        4,
+        4
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.4a278f1626a9a2b023b4.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.4a278f1626a9a2b023b4.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.a4d99f8cf49d47475802",
+      "frame_count": 3,
+      "references": [
+        3,
+        4,
+        0,
+        2,
+        0,
+        2,
+        0,
+        3,
+        4,
+        3,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.a4d99f8cf49d47475802.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.a4d99f8cf49d47475802.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.d60c16c8f3772a4f1674",
+      "frame_count": 4,
+      "references": [
+        3,
+        2,
+        4,
+        0,
+        3,
+        2,
+        4,
+        2,
+        5,
+        1,
+        2,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        1,
+        4,
+        5,
+        1,
+        5
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.d60c16c8f3772a4f1674.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.d60c16c8f3772a4f1674.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.11addaad6d826edd8513",
+      "frame_count": 5,
+      "references": [
+        3,
+        6,
+        2,
+        6,
+        6,
+        5,
+        3,
+        5,
+        0,
+        0,
+        2,
+        1,
+        4,
+        3,
+        4,
+        5
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        1,
+        3,
+        0,
+        3,
+        4,
+        4,
+        2,
+        5,
+        6,
+        0,
+        6,
+        3
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.11addaad6d826edd8513.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.11addaad6d826edd8513.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.b1739662cd57365c2f9a",
+      "frame_count": 2,
+      "references": [
+        3,
+        3,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        3
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.b1739662cd57365c2f9a.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.b1739662cd57365c2f9a.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.e3bd32eb38b817cb083f",
+      "frame_count": 3,
+      "references": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        0,
+        3,
+        0,
+        2,
+        0,
+        2,
+        3,
+        3,
+        1,
+        0
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        3,
+        2,
+        3,
+        1,
+        3,
+        1,
+        2,
+        2,
+        0,
+        3
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.e3bd32eb38b817cb083f.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.e3bd32eb38b817cb083f.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.add294bfb5fafaef74bd",
+      "frame_count": 4,
+      "references": [
+        2,
+        0,
+        5,
+        1,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        5,
+        1,
+        0,
+        1,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        0,
+        3,
+        5,
+        5,
+        2,
+        3,
+        1,
+        3,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.add294bfb5fafaef74bd.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.add294bfb5fafaef74bd.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.86b9fa3fed9f8d501ca3",
+      "frame_count": 4,
+      "references": [
+        5,
+        3,
+        2,
+        5,
+        0,
+        4,
+        4,
+        4,
+        0,
+        1,
+        1,
+        1,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        5,
+        5,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.86b9fa3fed9f8d501ca3.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.86b9fa3fed9f8d501ca3.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.0a872db5298a52e02cf6",
+      "frame_count": 2,
+      "references": [
+        5,
+        4,
+        2,
+        6,
+        3,
+        0,
+        5,
+        5,
+        5,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.0a872db5298a52e02cf6.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.0a872db5298a52e02cf6.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.b6d27fcb0c05dec61d15",
+      "frame_count": 3,
+      "references": [
+        4,
+        2,
+        1,
+        2,
+        1,
+        4,
+        3,
+        0,
+        0,
+        3,
+        4,
+        4
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        3,
+        4,
+        4,
+        3,
+        0,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.b6d27fcb0c05dec61d15.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.b6d27fcb0c05dec61d15.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.994622a60aa4cea248d2",
+      "frame_count": 2,
+      "references": [
+        0,
+        6,
+        1,
+        0,
+        0,
+        5,
+        0,
+        1,
+        0,
+        5,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.994622a60aa4cea248d2.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.994622a60aa4cea248d2.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.9d943ee6ab7d8d42dfd7",
+      "frame_count": 3,
+      "references": [
+        3,
+        4,
+        4,
+        1,
+        0,
+        1,
+        4,
+        3,
+        4,
+        4,
+        3,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.9d943ee6ab7d8d42dfd7.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.9d943ee6ab7d8d42dfd7.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.65a0c522b6e7589f0d17",
+      "frame_count": 5,
+      "references": [
+        5,
+        5,
+        0,
+        3,
+        2,
+        2,
+        4,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        4,
+        1,
+        3,
+        1,
+        1,
+        5,
+        2,
+        5,
+        5
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.65a0c522b6e7589f0d17.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.65a0c522b6e7589f0d17.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.7456a137ba9ffe5fc622",
+      "frame_count": 2,
+      "references": [
+        2,
+        4,
+        0,
+        5,
+        1,
+        3,
+        3,
+        1,
+        5,
+        0,
+        4,
+        0,
+        3,
+        4,
+        2,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        4,
+        3,
+        2,
+        1,
+        2,
+        5,
+        1,
+        0,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.7456a137ba9ffe5fc622.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.7456a137ba9ffe5fc622.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.41bf436e85f3f8d0bdeb",
+      "frame_count": 4,
+      "references": [
+        2,
+        2,
+        1,
+        0,
+        4,
+        3,
+        4,
+        5,
+        0,
+        5,
+        3,
+        2,
+        4
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        5,
+        2,
+        5,
+        4,
+        0,
+        3
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.41bf436e85f3f8d0bdeb.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.41bf436e85f3f8d0bdeb.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.17f0d0100831f60e4f8a",
+      "frame_count": 5,
+      "references": [
+        0,
+        5,
+        4,
+        4,
+        1,
+        3,
+        5,
+        3,
+        2,
+        3,
+        0,
+        5,
+        3,
+        4,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        4,
+        1,
+        4,
+        5,
+        4,
+        0,
+        1,
+        4,
+        2,
+        0,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.17f0d0100831f60e4f8a.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.17f0d0100831f60e4f8a.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.a8e89f75b268dfcfdff3",
+      "frame_count": 5,
+      "references": [
+        5,
+        3,
+        4,
+        2,
+        4,
+        2,
+        0,
+        1,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4,
+        5,
+        3
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.a8e89f75b268dfcfdff3.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.a8e89f75b268dfcfdff3.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.93ad0cfa5947913ea634",
+      "frame_count": 4,
+      "references": [
+        0,
+        0,
+        1,
+        0,
+        4,
+        2,
+        4,
+        4,
+        5,
+        0,
+        3,
+        5
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        3,
+        2,
+        2,
+        4,
+        0,
+        5,
+        4
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.93ad0cfa5947913ea634.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.93ad0cfa5947913ea634.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.2c7f215d2555d324b042",
+      "frame_count": 3,
+      "references": [
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        3,
+        2
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.2c7f215d2555d324b042.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.2c7f215d2555d324b042.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.59e5444f65cfb39a588f",
+      "frame_count": 2,
+      "references": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.59e5444f65cfb39a588f.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.59e5444f65cfb39a588f.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.d3220609f6cb16fee069",
+      "frame_count": 3,
+      "references": [
+        0,
+        4,
+        1,
+        5,
+        2,
+        5,
+        1,
+        4,
+        4,
+        4,
+        1,
+        5
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.d3220609f6cb16fee069.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.d3220609f6cb16fee069.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.f96ea061b86e08e66ddc",
+      "frame_count": 3,
+      "references": [
+        0,
+        2,
+        3,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        3,
+        3,
+        0,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.f96ea061b86e08e66ddc.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.f96ea061b86e08e66ddc.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.39b8187679cb9e662c69",
+      "frame_count": 3,
+      "references": [
+        0,
+        3,
+        2,
+        3,
+        5,
+        1,
+        2,
+        2,
+        3
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        4,
+        2,
+        2,
+        1
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.39b8187679cb9e662c69.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.39b8187679cb9e662c69.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.13acb566737bd2b51082",
+      "frame_count": 5,
+      "references": [
+        4,
+        6,
+        1,
+        4,
+        3,
+        0,
+        4,
+        5,
+        4,
+        5,
+        1,
+        5,
+        1,
+        4,
+        4,
+        6
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        0,
+        5,
+        0,
+        5,
+        2,
+        5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.13acb566737bd2b51082.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.13acb566737bd2b51082.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.619e820cda10255e03cc",
+      "frame_count": 2,
+      "references": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "canonical_references": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.619e820cda10255e03cc.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.619e820cda10255e03cc.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.e50637db6bbacc2d1ac8",
+      "frame_count": 2,
+      "references": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.e50637db6bbacc2d1ac8.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.e50637db6bbacc2d1ac8.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.f0bd7a720ba1725d98b3",
+      "frame_count": 2,
+      "references": [
+        5,
+        4,
+        3,
+        4,
+        2,
+        1,
+        0,
+        6,
+        6,
+        3,
+        6,
+        5,
+        6,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        6,
+        2,
+        6,
+        0,
+        6,
+        5
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.f0bd7a720ba1725d98b3.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.f0bd7a720ba1725d98b3.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.a62445e9680a1d7c1d76",
+      "frame_count": 2,
+      "references": [
+        0,
+        3,
+        1,
+        0,
+        6,
+        2,
+        1,
+        0,
+        0
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        2,
+        0,
+        0
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.a62445e9680a1d7c1d76.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.a62445e9680a1d7c1d76.v2",
+          "algorithm": "FIFO"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.0e3706edb3f3b89fc2ac",
+      "frame_count": 2,
+      "references": [
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        1,
+        5,
+        4,
+        2
+      ],
+      "canonical_references": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        3,
+        4,
+        2
+      ],
+      "variant_kind": "option_permutation",
+      "variants": [
+        {
+          "id": "paging.0e3706edb3f3b89fc2ac.v1",
+          "algorithm": "LRU"
+        },
+        {
+          "id": "paging.0e3706edb3f3b89fc2ac.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.145f1cab673904417b2e",
+      "frame_count": 3,
+      "references": [
+        5,
+        2,
+        3,
+        3,
+        3,
+        1,
+        5,
+        3,
+        5,
+        0,
+        1,
+        1
+      ],
+      "canonical_references": [
+        0,
+        1,
+        2,
+        2,
+        2,
+        3,
+        0,
+        2,
+        0,
+        4,
+        3,
+        3
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.145f1cab673904417b2e.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.145f1cab673904417b2e.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    },
+    {
+      "family_id": "paging.f6d4f3c308e6c006e742",
+      "frame_count": 3,
+      "references": [
+        2,
+        2,
+        5,
+        3,
+        0,
+        5,
+        4,
+        3,
+        5,
+        3,
+        1,
+        2
+      ],
+      "canonical_references": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        1,
+        4,
+        2,
+        1,
+        2,
+        5,
+        0
+      ],
+      "variant_kind": "algorithm_pair_with_option_permutation",
+      "variants": [
+        {
+          "id": "paging.f6d4f3c308e6c006e742.v1",
+          "algorithm": "FIFO"
+        },
+        {
+          "id": "paging.f6d4f3c308e6c006e742.v2",
+          "algorithm": "LRU"
+        }
+      ]
+    }
+  ]
+}

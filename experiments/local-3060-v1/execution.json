@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "training_invocation_end_epochs": {
+    "qo-r4": [
+      1,
+      3
+    ],
+    "qo-r8": [
+      3
+    ],
+    "qkvo-r8": [
+      3
+    ]
+  },
+  "qo-r4_recovery": "deliberate stop after epoch1, resumed to epoch3 using identity-checked checkpoint",
+  "timing_scope": "history loop elapsed values, process startup and model loading excluded",
+  "main_protocol": "three configs, select minimum validation NLL before first final test predictions",
+  "source_archive": "versioned repository, training manifest hashes identify exact model/runtime/data/LoRA/training sources"
+}

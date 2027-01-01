@@ -1,0 +1,22 @@
+{
+  "seed": 20270101,
+  "random_cases": 10000,
+  "reference_length_range": [
+    0,
+    32
+  ],
+  "page_alphabet_size_range": [
+    1,
+    12
+  ],
+  "frame_count_range": [
+    1,
+    8
+  ],
+  "full_trace_comparisons": 20000,
+  "full_trace_agreement": true,
+  "lru_monotonicity_sequences": 10000,
+  "lru_capacity_comparisons": 70000,
+  "lru_monotonicity_passed": true,
+  "model_evaluation_performed": false
+}

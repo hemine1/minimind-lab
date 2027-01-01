@@ -1,0 +1,20 @@
+{
+  "upstream_url": "https://github.com/jingyaogong/minimind",
+  "recorded_source_head": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+  "source_worktree_clean_verified_by": "docs/audits/original-code-audit.md",
+  "modifications": "CRLF normalized to LF only",
+  "original_files": {
+    "vendor/minimind/model/model_minimind.py": "cf03548650ec27c4cefd0a81b004fe2b53b6b0d328e4a16fdf7fdde78286972f",
+    "vendor/minimind/model/tokenizer.json": "8bf5868abfc7ea919186b57e2b411adefe3b0922b53052c5839937e166b9d395",
+    "vendor/minimind/model/tokenizer_config.json": "e42b762555734279158ca292431c831fa387c48c35d9b1b205f4fc6c83b79d34",
+    "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/minimind/LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  },
+  "published_files": {
+    "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110",
+    "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/minimind/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}

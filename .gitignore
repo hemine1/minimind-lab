@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.cache/
+weights/
+*.pth
+*.pt
+*.safetensors
+runs/
+local/
+*.log

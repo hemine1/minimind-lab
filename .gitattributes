@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.pt binary
+*.pth binary
+# Preserve upstream source bytes, including its two existing trailing spaces.
+vendor/minimind/model/model_minimind.py whitespace=-blank-at-eol

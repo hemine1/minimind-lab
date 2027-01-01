@@ -1,0 +1,1556 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "seed": 42,
+  "provenance": {
+    "ai_authored": true,
+    "synthetic": true,
+    "human_independently_reviewed": false,
+    "text_origin": "Original Chinese scenarios, options and rationales authored by an AI assistant for this lab. References verify concepts only."
+  },
+  "templates": [
+    "{question}",
+    "请分析以下实验情境。\n{question}",
+    "阅读下面的系统运行记录，再选择符合条件的一项。\n{question}"
+  ],
+  "families": [
+    {
+      "family_id": "scheduling.001",
+      "topic": "scheduling",
+      "concept_id": "fcfs_wait",
+      "question": "一台单核实验机在时刻0按甲、乙、丙的顺序接收三个纯计算作业，运行时间分别为7、3、2毫秒。采用先来先服务且无切换开销，丙开始前等待多久？",
+      "correct": "10毫秒",
+      "distractors": [
+        "7毫秒",
+        "2毫秒",
+        "12毫秒"
+      ],
+      "rationale": "丙需等甲和乙全部完成，等待时间为7+3=10毫秒，自己的运行时间不计入等待。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.002",
+      "topic": "scheduling",
+      "concept_id": "sjf_order",
+      "question": "三个离线渲染作业同时就绪，预计CPU时间甲为8秒、乙为3秒、丙为5秒。单核使用非抢占短作业优先，且估计完全准确，应采用哪个执行顺序？",
+      "correct": "乙、丙、甲",
+      "distractors": [
+        "甲、乙、丙",
+        "丙、乙、甲",
+        "乙、甲、丙"
+      ],
+      "rationale": "短作业优先按本次CPU运行时间升序选择，3秒、5秒、8秒对应乙、丙、甲。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.003",
+      "topic": "scheduling",
+      "concept_id": "srtf_preempt",
+      "question": "单核采用最短剩余时间优先且切换无开销。甲在时刻0到达，需要9毫秒CPU。时刻2只有新作业乙到达，需要3毫秒。此时应该如何调度？",
+      "correct": "暂停剩余7毫秒的甲，先运行乙",
+      "distractors": [
+        "甲必须运行到时刻9",
+        "让甲乙在同一核心同时执行",
+        "CPU空闲到甲乙剩余时间相等"
+      ],
+      "rationale": "甲已执行2毫秒，还需7毫秒，乙只需3毫秒。抢占式最短剩余时间策略选择乙。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.004",
+      "topic": "scheduling",
+      "concept_id": "rr_response",
+      "question": "单核轮转队列初始为甲、乙、丙，三者均在时刻0到达且各需至少10毫秒CPU。时间片为3毫秒，无切换开销。以首次获得CPU减去到达时刻定义响应时间，丙的响应时间是多少？",
+      "correct": "6毫秒",
+      "distractors": [
+        "0毫秒",
+        "3毫秒",
+        "9毫秒"
+      ],
+      "rationale": "甲先运行0到3，乙运行3到6，丙在6首次执行。因此其响应时间为6毫秒。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.005",
+      "topic": "scheduling",
+      "concept_id": "turnaround_definition",
+      "question": "作业监控记录某任务在时刻4毫秒提交、时刻8毫秒首次运行、时刻19毫秒完成。若周转时间包含排队和执行，则该任务的周转时间是多少？",
+      "correct": "15毫秒",
+      "distractors": [
+        "4毫秒",
+        "11毫秒",
+        "19毫秒"
+      ],
+      "rationale": "周转时间为完成时刻减到达时刻，19-4=15毫秒。首次运行时刻用于计算响应时间。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.006",
+      "topic": "scheduling",
+      "concept_id": "priority_aging",
+      "question": "打印转换服务按固定优先级调度CPU。持续到来的高优先级任务使一个低优先级转换任务长期就绪却得不到运行。以下哪项调度修改能直接缓解这种饥饿？",
+      "correct": "随就绪等待时间增长逐步提高任务优先级",
+      "distractors": [
+        "等待越久越降低其优先级",
+        "只增加任务的磁盘配额",
+        "永久禁止低优先级任务运行"
+      ],
+      "rationale": "老化使等待较久的任务最终能与新任务竞争CPU，直接针对固定优先级造成的饥饿。",
+      "source_ids": [
+        "ostep-mlfq"
+      ]
+    },
+    {
+      "family_id": "scheduling.007",
+      "topic": "scheduling",
+      "concept_id": "mlfq_allotment",
+      "question": "实验多级反馈队列规定，新任务先入高队列，累计用满4毫秒CPU就降到低队列，主动让出不清零累计量。甲先运行3毫秒并让出，再运行1毫秒后仍未完成，应如何处理？",
+      "correct": "甲累计用满4毫秒，应降到低队列",
+      "distractors": [
+        "甲主动让出过，应永久留在高队列",
+        "只计最后1毫秒，应清零累计量",
+        "甲应立即被当作已完成任务删除"
+      ],
+      "rationale": "题设按累计CPU配额降级，3+1=4毫秒。主动让出不会恢复高队列配额。",
+      "source_ids": [
+        "ostep-mlfq"
+      ]
+    },
+    {
+      "family_id": "scheduling.008",
+      "topic": "scheduling",
+      "concept_id": "lottery_share",
+      "question": "一个教学调度器每轮从全部票据中等概率抽一张。甲、乙、丙分别持15、10、5张，且始终就绪。下一轮抽中甲的概率是多少？",
+      "correct": "二分之一",
+      "distractors": [
+        "三分之一",
+        "三分之二",
+        "六分之一"
+      ],
+      "rationale": "全部票数为30，甲占15张，下一轮概率为15/30。长期份额是概率意义上的结果。",
+      "source_ids": [
+        "ostep-lottery"
+      ]
+    },
+    {
+      "family_id": "scheduling.009",
+      "topic": "scheduling",
+      "concept_id": "quantum_overhead",
+      "question": "繁忙单核反复执行相同周期，每次有效运行4毫秒后恰好发生1毫秒调度切换。忽略其他开销，长期CPU时间中切换开销占多少？",
+      "correct": "20%",
+      "distractors": [
+        "25%",
+        "4%",
+        "80%"
+      ],
+      "rationale": "每周期总时长5毫秒，其中1毫秒用于切换，所以开销占1/5=20%。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.010",
+      "topic": "scheduling",
+      "concept_id": "nonpreemptive_priority",
+      "question": "单核明确采用非抢占优先级调度。低优先级甲正在执行且不会立刻阻塞，此时高优先级乙进入就绪队列。仅由乙到达这一事件，甲会怎样？",
+      "correct": "继续执行，直到完成、阻塞或主动让出",
+      "distractors": [
+        "必定立即被乙抢占",
+        "立刻变成等待磁盘的阻塞态",
+        "甲的剩余指令被自动取消"
+      ],
+      "rationale": "非抢占策略不会仅因更高优先级任务就绪而夺走当前任务的CPU。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "scheduling.011",
+      "topic": "scheduling",
+      "concept_id": "cpu_affinity",
+      "question": "双核机器上两核负载相近，线程甲最近一直在核心0运行，其常用数据仍在核心0私有缓存中。无其他限制时，调度器优先让甲留在核心0，主要希望减少什么成本？",
+      "correct": "迁移后重新填充私有缓存的成本",
+      "distractors": [
+        "每次读取源代码的编译成本",
+        "文件名解析所需的字符数",
+        "磁盘永久保存数据的容量"
+      ],
+      "rationale": "处理器亲和性利用先前运行留下的缓存状态，迁移可能使常用数据需要重新进入另一核心缓存。",
+      "source_ids": [
+        "ostep-multi"
+      ]
+    },
+    {
+      "family_id": "scheduling.012",
+      "topic": "scheduling",
+      "concept_id": "throughput_metric",
+      "question": "批处理中心只比较单位时间完成的作业数。策略甲在24秒内完成12个作业，策略乙在同样24秒内完成8个作业。按此指标，哪项结论成立？",
+      "correct": "甲吞吐量为每秒0.5个，高于乙",
+      "distractors": [
+        "乙吞吐量为每秒3个，高于甲",
+        "两者观察时间相同，所以吞吐量相同",
+        "甲每个作业的响应时间必定更短"
+      ],
+      "rationale": "吞吐量用完成数除以时间，甲为12/24，乙为8/24。该汇总不能确定单个作业响应时间。",
+      "source_ids": [
+        "ostep-sched"
+      ]
+    },
+    {
+      "family_id": "processes_threads.001",
+      "topic": "processes_threads",
+      "concept_id": "process_instance",
+      "question": "同一个编辑器可执行文件被启动两次，形成两个独立进程，均未建立共享内存。第一个进程修改自己的堆变量后，第二个进程中的同名变量应怎样理解？",
+      "correct": "它属于另一个地址空间，不因这次私有写入自动改变",
+      "distractors": [
+        "相同文件名保证两进程所有堆变量始终相同",
+        "两个进程必定共用同一个程序计数器",
+        "任意私有堆写入都会自动广播到另一进程"
+      ],
+      "rationale": "运行同一程序的两个进程仍拥有各自的地址空间。没有显式共享时，私有变量的写入相互独立。",
+      "source_ids": [
+        "ostep-process"
+      ]
+    },
+    {
+      "family_id": "processes_threads.002",
+      "topic": "processes_threads",
+      "concept_id": "thread_shared_heap",
+      "question": "图像程序的两个线程属于同一进程，主线程把一个仍然有效的堆缓冲区指针交给工作线程，并通过互斥锁同步访问。工作线程能否访问该缓冲区？",
+      "correct": "可以，两线程共享进程地址空间中的堆",
+      "distractors": [
+        "不可以，每个线程都有完全独立的进程地址空间",
+        "只有复制整个可执行文件后才可以",
+        "只要创建线程，缓冲区就立即失效"
+      ],
+      "rationale": "同进程线程共享地址空间，包括堆。题设已保证对象存活和同步，线程间可传递该指针。",
+      "source_ids": [
+        "ostep-threads"
+      ]
+    },
+    {
+      "family_id": "processes_threads.003",
+      "topic": "processes_threads",
+      "concept_id": "thread_context",
+      "question": "调试器暂停同一进程中的两个线程，发现它们正在不同函数中执行。为了让二者分别恢复，哪组状态通常需要按线程分别保存？",
+      "correct": "程序计数器、寄存器和栈指针",
+      "distractors": [
+        "整个进程唯一的一份可执行文件路径",
+        "机器上全部磁盘分区表",
+        "所有线程共用且数值必须相同的程序计数器"
+      ],
+      "rationale": "线程具有独立执行上下文，程序计数器、寄存器和栈指针决定各自恢复位置。",
+      "source_ids": [
+        "ostep-threads"
+      ]
+    },
+    {
+      "family_id": "processes_threads.004",
+      "topic": "processes_threads",
+      "concept_id": "blocking_read",
+      "question": "单线程进程甲执行阻塞读取，数据尚未到达，内核将甲挂起等待设备。此时甲在简化的运行、就绪、阻塞三态模型中处于哪一态？",
+      "correct": "阻塞态",
+      "distractors": [
+        "就绪态，随时可以继续完成这次读取",
+        "运行态，仍一直占用CPU执行用户指令",
+        "终止态，读取等待等同于退出"
+      ],
+      "rationale": "甲等待外部事件且暂不具备继续运行的条件，因此为阻塞态。设备完成后才有机会重新就绪。",
+      "source_ids": [
+        "ostep-process"
+      ]
+    },
+    {
+      "family_id": "processes_threads.005",
+      "topic": "processes_threads",
+      "concept_id": "fork_return",
+      "question": "单线程UNIX程序成功调用fork，父子进程都保存调用返回值r。忽略后续执行先后，哪个判断能让子进程选择自己的分支？",
+      "correct": "判断r是否等于0",
+      "distractors": [
+        "判断r是否总为负数",
+        "判断父子是否得到完全相同的正数r",
+        "判断r是否等于可执行文件大小"
+      ],
+      "rationale": "成功fork在子进程返回0，在父进程返回子进程标识。负值表示创建失败。",
+      "source_ids": [
+        "ostep-process-api"
+      ]
+    },
+    {
+      "family_id": "processes_threads.006",
+      "topic": "processes_threads",
+      "concept_id": "exec_replace",
+      "question": "一个UNIX子进程准备运行新的计算工具并成功调用exec。就进程身份和程序映像而言，哪项描述正确？",
+      "correct": "当前进程的程序映像被替换，进程标识保持",
+      "distractors": [
+        "exec总是额外创建两个新进程",
+        "旧程序必定从exec下一条语句继续执行",
+        "原进程变成磁盘上的普通文件"
+      ],
+      "rationale": "成功exec以新程序替换当前进程映像，仍使用当前进程身份，并不作为普通函数成功返回旧代码。",
+      "source_ids": [
+        "ostep-process-api"
+      ]
+    },
+    {
+      "family_id": "processes_threads.007",
+      "topic": "processes_threads",
+      "concept_id": "wait_reap",
+      "question": "父进程希望在指定子进程结束后读取其退出状态，并回收内核保留的退出记录。UNIX中最直接应使用哪类操作？",
+      "correct": "用waitpid指定该子进程并等待其退出，取得退出状态",
+      "distractors": [
+        "反复读取父进程自己的栈顶字节",
+        "只修改子进程可执行文件的名称",
+        "在父进程中再次执行exec以自动取回状态"
+      ],
+      "rationale": "waitpid以该子进程的PID作为参数，可等待并取得它的退出状态，同时回收退出记录。wait不指定子进程，可能先返回其他子进程的状态。实际程序还应检查返回值并处理被信号中断等情况。",
+      "source_ids": [
+        "ostep-process-api"
+      ]
+    },
+    {
+      "family_id": "processes_threads.008",
+      "topic": "processes_threads",
+      "concept_id": "fork_private_data",
+      "question": "单线程程序的普通私有变量x初值为6。fork成功后，子进程把自己的x设为14，父进程随后读取自己的x。没有共享映射或其他写入，父进程读到多少？",
+      "correct": "6",
+      "distractors": [
+        "14",
+        "20",
+        "必定随机改变"
+      ],
+      "rationale": "fork后的私有地址空间逻辑上独立。即使实现使用写时复制，子进程写入也不会改动父进程的私有x。",
+      "source_ids": [
+        "ostep-process-api"
+      ]
+    },
+    {
+      "family_id": "processes_threads.009",
+      "topic": "processes_threads",
+      "concept_id": "thread_join",
+      "question": "主线程分派一个工作线程计算结果，工作线程只在结束前写入结果。主线程要在工作完成后安全继续，哪种线程生命周期操作最直接？",
+      "correct": "等待工作线程join成功后再使用结果",
+      "distractors": [
+        "仅猜测休眠1毫秒就认为必定完成",
+        "创建线程后立即读取结果而不等待",
+        "反复改写工作线程使用的函数地址"
+      ],
+      "rationale": "join等待目标线程结束，提供明确的完成关系。固定短暂休眠不能保证工作已完成。",
+      "source_ids": [
+        "ostep-thread-api"
+      ]
+    },
+    {
+      "family_id": "processes_threads.010",
+      "topic": "processes_threads",
+      "concept_id": "single_core_concurrency",
+      "question": "教学机只有一个核心且每一时刻只执行一个线程。两个计算线程的输出交替出现，这一观察最能说明什么？",
+      "correct": "线程可以交错并发，输出交替不证明同时执行",
+      "distractors": [
+        "单个核心此时必定物理扩展为两个核心",
+        "输出交替证明两个线程每一时刻都并行执行",
+        "单核不能在两个线程之间切换"
+      ],
+      "rationale": "单核通过上下文切换交错推进多个线程，形成并发。题设排除了同一时刻执行两个线程。",
+      "source_ids": [
+        "ostep-process",
+        "ostep-threads"
+      ]
+    },
+    {
+      "family_id": "processes_threads.011",
+      "topic": "processes_threads",
+      "concept_id": "pipe_byte_stream",
+      "question": "父子进程通过普通UNIX管道通信。父进程先写2字节再写3字节，子进程用足够大的缓冲区读取。没有消息分帧协议时，哪项理解正确？",
+      "correct": "管道提供字节流，读取边界不保证等于两次写入边界",
+      "distractors": [
+        "每次读取必定恰好对应一次写入",
+        "子进程只能看到父进程的变量名",
+        "管道中的字节会自动变成两个带长度的对象"
+      ],
+      "rationale": "普通管道传递有序字节流。应用需要自己处理读取长度和消息边界，不能由写调用次数推断读边界。",
+      "source_ids": [
+        "posix-pipe"
+      ]
+    },
+    {
+      "family_id": "processes_threads.012",
+      "topic": "processes_threads",
+      "concept_id": "thread_argument_lifetime",
+      "question": "C程序创建工作线程时，把创建函数内局部结构体的地址作为参数。创建函数立即返回，工作线程之后才读取该结构体。要保证参数有效，应该怎样安排存储？",
+      "correct": "使参数对象保持存活，例如放在堆上并在线程用完后释放",
+      "distractors": [
+        "认为线程创建会自动延长所有局部对象的生命周期",
+        "创建函数返回后继续依赖已失效的局部对象",
+        "只改变指针变量名就能使对象永久有效"
+      ],
+      "rationale": "传递地址不会延长被指向对象的生命周期。工作线程读取时对象必须仍存活，堆分配并协调释放是一种可行安排。",
+      "source_ids": [
+        "ostep-thread-api"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.001",
+      "topic": "synchronization_deadlock",
+      "concept_id": "lost_update",
+      "question": "教学计数器初值为0。两线程各用分开的读、加1、写操作更新一次，执行顺序明确为甲读0、乙读0、甲写1、乙写1。结束值是多少？",
+      "correct": "1",
+      "distractors": [
+        "0",
+        "2",
+        "4"
+      ],
+      "rationale": "两线程都依据旧值0计算出1，最后两次写入均为1，因此丢失了一次逻辑更新。",
+      "source_ids": [
+        "ostep-threads"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.002",
+      "topic": "synchronization_deadlock",
+      "concept_id": "critical_section_scope",
+      "question": "两个线程都会对共享余额执行读取、减去支出、写回。题设余额更新不是原子操作。为了避免并发覆盖，互斥锁应保护哪一段？",
+      "correct": "保护整个读取、计算和写回过程",
+      "distractors": [
+        "只保护读取后的打印语句",
+        "只在全部写回完成后加锁",
+        "每个线程使用一把彼此独立的锁"
+      ],
+      "rationale": "读改写必须作为同一个临界区由同一把互斥锁保护，否则其他线程仍可能在中间插入更新。",
+      "source_ids": [
+        "ostep-locks"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.003",
+      "topic": "synchronization_deadlock",
+      "concept_id": "condition_while",
+      "question": "消费者持有队列互斥锁，队列空时调用条件变量等待。实现允许虚假唤醒，且有多个消费者。等待返回后应如何决定能否取元素？",
+      "correct": "在持锁状态用while重新检查队列非空条件",
+      "distractors": [
+        "只要被唤醒就无条件取元素",
+        "先解锁再假定队列永远非空",
+        "把唤醒次数当作队列长度"
+      ],
+      "rationale": "唤醒不能保证谓词成立，其他消费者也可能先取走元素。循环重新检查才能正确应对这两类情况。",
+      "source_ids": [
+        "ostep-cv"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.004",
+      "topic": "synchronization_deadlock",
+      "concept_id": "semaphore_capacity",
+      "question": "一个连接池有5个连接，初始时全部空闲。要求最多允许5个线程同时使用连接，并且有足够请求时能充分使用全部5个连接。每次使用前执行一次计数信号量wait，结束后执行一次post，且所有线程都遵守。初始信号量应设为多少？",
+      "correct": "5",
+      "distractors": [
+        "0",
+        "1",
+        "10"
+      ],
+      "rationale": "初值表示当前可用连接数。初始5个连接全部空闲，应设为5，允许前五次获取成功；再来的请求等待连接归还。设为1虽不超过上限，却不能充分使用5个连接。",
+      "source_ids": [
+        "ostep-sema"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.005",
+      "topic": "synchronization_deadlock",
+      "concept_id": "lock_order",
+      "question": "任务甲需同时持有锁L和M，任务乙也需这两把锁。原实现允许甲先L后M、乙先M后L。若只修改加锁顺序，哪项能消除这两把锁形成的循环等待？",
+      "correct": "所有任务统一先获取L再获取M",
+      "distractors": [
+        "各任务每次随机选择顺序",
+        "甲固定先L，乙固定先M",
+        "持有第一把锁后永久停止执行"
+      ],
+      "rationale": "统一全局锁顺序使持有M的任务不会再回头等待L，切断由相反顺序导致的环。",
+      "source_ids": [
+        "ostep-bugs"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.006",
+      "topic": "synchronization_deadlock",
+      "concept_id": "single_instance_cycle",
+      "question": "资源R和S各只有一个实例且不可强占。甲占有R并等待乙持有的S，乙占有S并等待甲持有的R，二者均不释放已有资源。此状态是什么？",
+      "correct": "甲乙之间已经形成死锁",
+      "distractors": [
+        "只要增加时间片就一定自动解除",
+        "乙在等待，所以甲必定能取得S",
+        "两个资源实例不同，所以不可能有死锁"
+      ],
+      "rationale": "两方相互等待对方持有的唯一资源，且均不释放，形成无法自行推进的循环等待。",
+      "source_ids": [
+        "ostep-bugs"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.007",
+      "topic": "synchronization_deadlock",
+      "concept_id": "avoid_hold_wait",
+      "question": "资源管理器规定，任务只能在未持有任何资源时一次申请全部所需资源。若不能全部满足就一个也不给。该规则直接破坏死锁的哪项必要条件？",
+      "correct": "占有并等待",
+      "distractors": [
+        "资源互斥使用",
+        "CPU可以计算整数",
+        "任务拥有程序计数器"
+      ],
+      "rationale": "任务等待时不持有任何资源，持有资源时已经获得全部所需资源，因此消除了占有部分资源再等待其他资源的状态。",
+      "source_ids": [
+        "ostep-bugs"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.008",
+      "topic": "synchronization_deadlock",
+      "concept_id": "predicate_mutex",
+      "question": "等待线程按谓词ready决定是否睡眠。为配合条件变量避免检查与睡眠之间丢失通知，写线程应怎样更新ready？",
+      "correct": "用保护谓词的同一互斥锁更新ready，并按协议通知等待者",
+      "distractors": [
+        "使用与等待线程毫无关联的另一把锁",
+        "永远不更新ready，只不断发送通知",
+        "把通知视为以后任何时刻都可消费的永久消息"
+      ],
+      "rationale": "共享谓词由同一互斥锁保护，条件等待以原子释放锁并等待的协议衔接检查与睡眠，避免通知在间隙被遗漏。",
+      "source_ids": [
+        "ostep-cv"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.009",
+      "topic": "synchronization_deadlock",
+      "concept_id": "spin_or_sleep",
+      "question": "单核系统中锁持有者已被换出，预计还要等待较长时间才能运行。另一个线程争用该锁时，若目标是避免空耗CPU，应优先选择哪类等待方式？",
+      "correct": "阻塞等待，让调度器运行其他可运行线程",
+      "distractors": [
+        "无限忙等且始终不让出CPU",
+        "不断重读锁并宣称不会消耗周期",
+        "在等待期间重复复制全部磁盘文件"
+      ],
+      "rationale": "较长等待中的自旋持续消耗CPU，单核尤其可能延迟持锁者恢复。阻塞等待可把执行机会交还调度器。",
+      "source_ids": [
+        "ostep-locks"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.010",
+      "topic": "synchronization_deadlock",
+      "concept_id": "bounded_buffer_counts",
+      "question": "容量为6的有界缓冲区启动时为空，生产者放入前等待empty，消费者取出前等待full，另用互斥锁保护队列。empty和full应分别初始化为多少？",
+      "correct": "empty为6，full为0",
+      "distractors": [
+        "empty为0，full为6",
+        "empty为6，full为6",
+        "empty为1，full为1"
+      ],
+      "rationale": "启动时六个空位全部可用，已装入元素为零，所以空位计数为6，元素计数为0。",
+      "source_ids": [
+        "ostep-sema"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.011",
+      "topic": "synchronization_deadlock",
+      "concept_id": "barrier_phase",
+      "question": "四个工作线程分阶段处理矩阵。下一阶段必须等全部线程完成本阶段，且每个线程每阶段都会到达同步点。哪种原语直接表达这一要求？",
+      "correct": "参与者数量为4的屏障",
+      "distractors": [
+        "初值无限大的连接池信号量",
+        "各线程互不关联的本地标志",
+        "仅限制一个线程写日志的文件偏移"
+      ],
+      "rationale": "屏障在所有参与线程到达前阻止线程通过，适合明确的阶段汇合。",
+      "source_ids": [
+        "ostep-sema"
+      ]
+    },
+    {
+      "family_id": "synchronization_deadlock.012",
+      "topic": "synchronization_deadlock",
+      "concept_id": "rwlock_readers",
+      "question": "索引结构已用同一把读写锁保护，所有读取者都只读，更新者持写锁。没有写线程持锁或等待策略限制时，多个读取者可怎样访问？",
+      "correct": "可同时持读锁访问",
+      "distractors": [
+        "读锁必定要求所有读取者串行",
+        "读取者持读锁时可任意修改索引",
+        "写线程可忽略锁同时覆盖读取中的数据"
+      ],
+      "rationale": "读写锁允许多个只读访问共享读锁，写锁用于排斥其他读写访问。题设排除了额外的等待策略限制。",
+      "source_ids": [
+        "ostep-sema"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.001",
+      "topic": "virtual_memory",
+      "concept_id": "page_offset",
+      "question": "一个按字节寻址的实验系统使用2KiB页面，虚拟地址写作页号与页内偏移。页内偏移需要多少二进制位？",
+      "correct": "11位",
+      "distractors": [
+        "2位",
+        "10位",
+        "12位"
+      ],
+      "rationale": "2KiB为2048字节，即2的11次方，页内每个字节位置用11位表示。",
+      "source_ids": [
+        "ostep-paging"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.002",
+      "topic": "virtual_memory",
+      "concept_id": "translate_address",
+      "question": "按字节寻址，页面大小为1024字节。某进程虚拟页3映射到物理页框9。虚拟地址为3×1024+25，忽略权限等异常，物理地址是多少？",
+      "correct": "9241",
+      "distractors": [
+        "3097",
+        "9216",
+        "10265"
+      ],
+      "rationale": "地址转换替换页号而保留页内偏移，物理地址为9×1024+25=9241。",
+      "source_ids": [
+        "ostep-paging"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.003",
+      "topic": "virtual_memory",
+      "concept_id": "tlb_miss_resident",
+      "question": "访问一个合法虚拟页时TLB未命中，但页表项显示页面已驻留且权限满足。无需替换页面时，接下来最合理的处理是什么？",
+      "correct": "查页表获得映射并继续访问，通常填充TLB",
+      "distractors": [
+        "必定先从磁盘调入该页",
+        "立即判定进程访问了非法地址",
+        "必须终止全部同进程线程"
+      ],
+      "rationale": "TLB未命中只说明快表没有当前翻译。页面已驻留时可查页表完成翻译，不必发生磁盘换入。",
+      "source_ids": [
+        "ostep-tlb"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.004",
+      "topic": "virtual_memory",
+      "concept_id": "demand_page_in",
+      "question": "进程访问一个合法、已换出到磁盘的页面，页表显示不在内存，且有空闲页框。忽略其他错误，操作系统应怎样使访问最终完成？",
+      "correct": "处理缺页，将页调入空闲页框，更新映射后重试访问",
+      "distractors": [
+        "直接把磁盘扇区号当作CPU寄存器内容返回",
+        "将合法页面永久标记为不可访问后继续原指令",
+        "只清空TLB而永远不把数据调入"
+      ],
+      "rationale": "合法但未驻留的页面需先恢复到物理内存。更新页表后，原来的访问可重新执行。",
+      "source_ids": [
+        "ostep-swapping"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.005",
+      "topic": "virtual_memory",
+      "concept_id": "linear_table_size",
+      "question": "一个教学机虚拟地址为24位、按字节寻址，页大小4KiB，使用覆盖整个虚拟空间的单级页表，每项8字节。该页表大小是多少？",
+      "correct": "32KiB",
+      "distractors": [
+        "4KiB",
+        "8KiB",
+        "128KiB"
+      ],
+      "rationale": "虚拟页数为2的24次方除以2的12次方，即4096项。每项8字节，共32768字节。",
+      "source_ids": [
+        "ostep-paging"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.006",
+      "topic": "virtual_memory",
+      "concept_id": "sparse_multilevel",
+      "question": "一个程序在巨大虚拟地址空间中只使用两个很小且相隔很远的区域。相对完整单级页表，多级页表在此情境下主要可节省什么？",
+      "correct": "未使用地址区域对应的下级页表内存",
+      "distractors": [
+        "程序已经实际存储的所有用户数据字节",
+        "每条指令所需的操作码位数",
+        "每个已分配页框内部必定存在的全部空闲字节"
+      ],
+      "rationale": "多级结构可不分配未覆盖使用区域的下级页表，适合稀疏地址空间，仍需保存实际使用页面的数据。",
+      "source_ids": [
+        "ostep-smalltables"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.007",
+      "topic": "virtual_memory",
+      "concept_id": "internal_fragmentation",
+      "question": "只考虑用户数据，该连续数组需要9000字节，该数据区域从页边界开始。页面大小4096字节，数据按最少页数装入且不能与其他对象共用尾页。已分配页面中未使用的字节共多少？",
+      "correct": "3288字节",
+      "distractors": [
+        "808字节",
+        "4096字节",
+        "12288字节"
+      ],
+      "rationale": "需向上取整分配3页，共12288字节，内部未使用空间为12288-9000=3288字节。",
+      "source_ids": [
+        "ostep-paging"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.008",
+      "topic": "virtual_memory",
+      "concept_id": "tlb_reach",
+      "question": "一个全相联TLB可容纳48个有效翻译，每项映射一个8KiB页，不考虑多种页大小。最多可同时覆盖多少不同虚拟页的数据范围？",
+      "correct": "384KiB",
+      "distractors": [
+        "48KiB",
+        "8KiB",
+        "6144KiB"
+      ],
+      "rationale": "TLB覆盖范围等于条目数乘每页大小，48×8KiB=384KiB。",
+      "source_ids": [
+        "ostep-tlb"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.009",
+      "topic": "virtual_memory",
+      "concept_id": "cow_first_write",
+      "question": "系统已把两个进程的同一私有页实现为写时复制共享，页内容最初相同。一个进程首次写入时，另一个仍需保留旧内容。通常需要怎样处理？",
+      "correct": "为写入者建立私有副本，再完成写入",
+      "distractors": [
+        "无条件覆盖共享页并同时修改另一进程私有数据",
+        "删除两个进程的全部页表",
+        "以后禁止写入者执行任何读操作"
+      ],
+      "rationale": "写时复制推迟真正复制到写入发生时，此时为写入者分离物理页，保证另一进程继续看到原内容。",
+      "source_ids": [
+        "ostep-vm-complete"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.010",
+      "topic": "virtual_memory",
+      "concept_id": "address_space_tags",
+      "question": "进程甲和乙的虚拟页号均为5，却映射到不同物理页。TLB无地址空间标识，系统切换进程后又保留甲的旧翻译。若直接复用旧条目，会出现什么问题？",
+      "correct": "乙可能错误使用甲的物理页映射",
+      "distractors": [
+        "虚拟页号相同保证物理页也相同",
+        "旧翻译会自动变成乙的正确映射",
+        "页内偏移将不再需要任何位"
+      ],
+      "rationale": "翻译属于特定地址空间。缺少地址空间标识时，切换需要适当刷新等处理，避免把另一进程的翻译误用。",
+      "source_ids": [
+        "ostep-tlb"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.011",
+      "topic": "virtual_memory",
+      "concept_id": "large_page_tradeoff",
+      "question": "程序频繁扫描一个大数组，TLB条目数固定。把页从4KiB改为2MiB，假设映射对齐且系统支持大页，最直接的收益是什么？",
+      "correct": "每条TLB翻译覆盖更多字节，可能减少翻译未命中",
+      "distractors": [
+        "CPU每个时钟周期必定变短",
+        "数组实际需要存储的数据量自动变为零",
+        "所有尾页浪费在任何工作负载下都必定消失"
+      ],
+      "rationale": "更大页面提高固定条目TLB的覆盖范围，但并不改变用户数据量或保证消除内部碎片。",
+      "source_ids": [
+        "ostep-smalltables"
+      ]
+    },
+    {
+      "family_id": "virtual_memory.012",
+      "topic": "virtual_memory",
+      "concept_id": "noncontiguous_frames",
+      "question": "系统采用分页。进程连续三个虚拟页分别映射到物理页框2、11、5，页面大小相同且映射均有效。程序能否按连续虚拟地址遍历这三个页面？",
+      "correct": "可以，页表允许相邻虚拟页映射到不相邻页框",
+      "distractors": [
+        "不可以，物理页框必须严格连续递增",
+        "只有把所有地址改成磁盘扇区号才可以",
+        "页框编号不同会使页内偏移全部丢失"
+      ],
+      "rationale": "分页用页表逐页翻译，虚拟连续不要求物理连续。题设映射有效，访问可跨页正常进行。",
+      "source_ids": [
+        "ostep-paging"
+      ]
+    },
+    {
+      "family_id": "page_replacement.001",
+      "topic": "page_replacement",
+      "concept_id": "fifo_victim",
+      "question": "三页框已满，按装入时间从早到晚为页甲、乙、丙。之后甲被多次访问，但没有换页。现在缺页且使用FIFO，应淘汰谁？",
+      "correct": "页甲",
+      "distractors": [
+        "页乙",
+        "页丙",
+        "必须同时淘汰三页"
+      ],
+      "rationale": "FIFO依据装入先后选择最早的甲，之后的命中访问不改变FIFO队列顺序。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.002",
+      "topic": "page_replacement",
+      "concept_id": "lru_victim",
+      "question": "缓存页甲、乙、丙都在内存，其最近访问时刻分别为21、8、17，当前时刻为25。采用精确LRU且必须淘汰一页，应选谁？",
+      "correct": "页乙",
+      "distractors": [
+        "页甲",
+        "页丙",
+        "只看最早装入者，与这些时刻无关"
+      ],
+      "rationale": "LRU淘汰最近一次访问距现在最久的页面。乙最后访问时刻8最早，已经17个时间单位未访问。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.003",
+      "topic": "page_replacement",
+      "concept_id": "opt_future",
+      "question": "三页框中有甲、乙、丙。离线最优置换算法得知未来引用顺序为乙、丁、甲、乙、戊，直到任务结束都不会再用丙。现在装入新页时应优先淘汰谁？",
+      "correct": "页丙",
+      "distractors": [
+        "页乙",
+        "页甲",
+        "未来即将引用的乙和甲都必须先淘汰"
+      ],
+      "rationale": "离线最优算法淘汰未来最晚再用或不再使用的页面，丙在剩余执行中不再使用。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.004",
+      "topic": "page_replacement",
+      "concept_id": "clock_scan",
+      "question": "简化Clock算法的环顺序为甲、乙、丙，指针当前在甲。引用位依次为1、0、1。规则为遇1清零并前进，遇0淘汰，扫描期间无访问。此次淘汰谁？",
+      "correct": "页乙",
+      "distractors": [
+        "页甲",
+        "页丙",
+        "没有页面能被淘汰"
+      ],
+      "rationale": "先遇甲的引用位1，将其清零并前进，随后乙的引用位0符合淘汰条件。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.005",
+      "topic": "page_replacement",
+      "concept_id": "dirty_writeback",
+      "question": "内核准备回收一个已修改的匿名页面，页面的新内容尚无其他副本，进程以后还需要它，且交换空间可用。复用该页框前必须保证什么？",
+      "correct": "把需要保留的新内容写入交换空间等后备存储",
+      "distractors": [
+        "直接丢弃新内容并假定以后能恢复",
+        "只删除进程名称即可保存页面",
+        "仅清除引用位就等同于保存数据"
+      ],
+      "rationale": "脏页包含尚未保存在后备存储中的新内容，直接覆盖会丢失状态。复用前需确保内容已保存。",
+      "source_ids": [
+        "ostep-swapping",
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.006",
+      "topic": "page_replacement",
+      "concept_id": "clean_file_drop",
+      "question": "一个只读文件页已在磁盘上有有效副本，内存副本自装入后从未修改，且无其他阻碍回收的因素。回收该页框时通常可以省去什么？",
+      "correct": "为保存相同内容而额外进行的写回",
+      "distractors": [
+        "以后再次访问时的所有地址转换",
+        "未来任何情况下的文件读取",
+        "系统中全部页表管理"
+      ],
+      "rationale": "干净文件页可从现有后备副本恢复，因此回收时不必把同样内容再写一次。未来访问仍可能需要重新读取。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.007",
+      "topic": "page_replacement",
+      "concept_id": "thrashing",
+      "question": "多个进程的活跃页面总量远超物理内存。监控显示进程反复等待换入换出，CPU有效工作很少，缺页率持续很高。这最符合什么现象？",
+      "correct": "内存抖动",
+      "distractors": [
+        "所有工作集都已充分驻留",
+        "TLB命中率提高必定消除了全部磁盘等待",
+        "CPU指令数已降为零且任务全部完成"
+      ],
+      "rationale": "活跃页面无法驻留导致反复换页，大量时间花在换入换出上，是抖动的典型表现。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.008",
+      "topic": "page_replacement",
+      "concept_id": "working_set_fit",
+      "question": "任务进入稳定阶段后只循环访问5个固定页面。系统为它保留5个专用页框，初始为空，采用LRU且没有其他回收。五页都装入后，后续循环的缺页情况怎样？",
+      "correct": "不再因这些访问发生容量不足导致的缺页",
+      "distractors": [
+        "每访问一个页面都必须缺页",
+        "每轮必定再缺5次",
+        "即使页面仍在页框中也必须重新从磁盘读取"
+      ],
+      "rationale": "稳定工作集恰好能装入五个专用页框，预热后所有引用都指向驻留页面，不需要进一步置换。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.009",
+      "topic": "page_replacement",
+      "concept_id": "fifo_fault_count",
+      "question": "初始为空的3个页框采用FIFO，访问页号序列为2、5、2、7、8、5，命中不改变装入顺序。整个序列发生几次缺页？",
+      "correct": "4次",
+      "distractors": [
+        "3次",
+        "5次",
+        "6次"
+      ],
+      "rationale": "2和5首次装入各缺一次，第二次2命中，7装入再缺一次，8替换最早装入的2再缺一次，最后5仍在内存中。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.010",
+      "topic": "page_replacement",
+      "concept_id": "lru_fault_count",
+      "question": "初始为空的2个页框使用精确LRU，访问顺序为4、6、4、9、6。整个序列共有几次缺页？",
+      "correct": "4次",
+      "distractors": [
+        "2次",
+        "3次",
+        "5次"
+      ],
+      "rationale": "4和6首次访问各缺页，第二次4命中，9淘汰最近更久未用的6，最后6又缺页，共4次。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.011",
+      "topic": "page_replacement",
+      "concept_id": "belady_anomaly",
+      "question": "学生声称，同一访问序列使用FIFO时，页框从较少增加到较多后，缺页次数有可能反而上升。仅从FIFO算法性质判断，该说法如何？",
+      "correct": "可能，这是FIFO可能出现的Belady异常",
+      "distractors": [
+        "不可能，FIFO对任何序列都保证缺页不增加",
+        "只有CPU超频才可能改变这一结论",
+        "FIFO的装入顺序必定等于最近访问顺序"
+      ],
+      "rationale": "FIFO不具有保证缺页随页框增加而单调不增的栈性质，存在增加页框反而增加缺页的序列。",
+      "source_ids": [
+        "ostep-replacement"
+      ]
+    },
+    {
+      "family_id": "page_replacement.012",
+      "topic": "page_replacement",
+      "concept_id": "local_replacement",
+      "question": "进程甲缺页时，系统规定只能从甲当前拥有的页框中挑选牺牲页，不能拿走乙的页框。这里采用什么置换范围策略？",
+      "correct": "局部置换",
+      "distractors": [
+        "全局置换，可任意淘汰乙的页",
+        "完全不使用物理页框",
+        "只要甲缺页就必须终止乙"
+      ],
+      "rationale": "局部置换将候选页限制在缺页进程自身的分配范围内，全局置换则可涉及其他进程的页框。",
+      "source_ids": [
+        "ostep-vm-complete"
+      ]
+    },
+    {
+      "family_id": "files_io.001",
+      "topic": "files_io",
+      "concept_id": "dup_offset",
+      "question": "UNIX进程打开一个普通文件后用dup复制描述符，两者引用同一打开文件描述。初始偏移为0，用原描述符成功读取7字节后，通过副本查看偏移应是多少？",
+      "correct": "7",
+      "distractors": [
+        "0",
+        "1",
+        "14"
+      ],
+      "rationale": "dup产生的描述符共享打开文件描述中的偏移，原描述符读取推进7字节，副本看到相同偏移。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.002",
+      "topic": "files_io",
+      "concept_id": "separate_open_offset",
+      "question": "同一进程对同一个普通文件分别执行两次独立open，得到甲乙两个打开文件描述，初始偏移都为0。甲成功读取9字节后，乙的偏移是多少？",
+      "correct": "0",
+      "distractors": [
+        "9",
+        "18",
+        "必定变成文件末尾"
+      ],
+      "rationale": "两次独立open具有各自的打开文件描述及偏移。甲的读取不会推进乙的独立偏移。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.003",
+      "topic": "files_io",
+      "concept_id": "unlink_open_file",
+      "question": "UNIX文件只有一个硬链接，进程仍持有有效打开描述符。另一个进程成功unlink了唯一文件名。对原打开描述符最合理的判断是什么？",
+      "correct": "通常仍可使用，文件数据待最后引用关闭后才可回收",
+      "distractors": [
+        "描述符立即变成随机整数且不能读取",
+        "unlink必定同时删除进程内所有变量",
+        "唯一文件名会立刻自动恢复"
+      ],
+      "rationale": "unlink删除目录项，打开引用仍可保持文件对象存活。最后的链接和打开引用都消失后才可回收内容。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.004",
+      "topic": "files_io",
+      "concept_id": "hard_link_identity",
+      "question": "在同一UNIX文件系统中，普通文件名甲和乙是同一个inode的两个硬链接。通过甲修改文件内容且写入已对读取可见后，再通过乙读取，会看到什么？",
+      "correct": "同一文件对象更新后的内容",
+      "distractors": [
+        "乙永远是创建链接时的独立快照",
+        "硬链接只保存甲文件名的字符串",
+        "修改甲会使乙自动变成一个空目录"
+      ],
+      "rationale": "硬链接是指向同一文件对象的多个目录项，因此通过不同名字访问的是同一份内容。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.005",
+      "topic": "files_io",
+      "concept_id": "dangling_symlink",
+      "question": "符号链接link保存路径target，target原指向一个普通文件。随后target文件名被删除且没有创建替代项。尝试按link打开目标通常会怎样？",
+      "correct": "路径解析找不到目标，形成悬空符号链接",
+      "distractors": [
+        "符号链接自动变成目标文件完整内容副本",
+        "链接必定保留目标inode直到链接删除",
+        "系统会自动创建一个同内容的新目标文件"
+      ],
+      "rationale": "符号链接保存路径文本，路径所指目标消失后该文本仍可存在，但解析不能获得原目标。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.006",
+      "topic": "files_io",
+      "concept_id": "short_read",
+      "question": "程序从字节流调用read请求最多100字节，返回值为37，且没有错误。程序应怎样处理缓冲区？",
+      "correct": "只把前37字节作为本次成功读到的数据，并按协议决定是否继续读",
+      "distractors": [
+        "把全部100字节都视为新到达的有效数据",
+        "只要不足100就必定把37个字节全部丢弃",
+        "无条件宣告read返回了100"
+      ],
+      "rationale": "成功读取可以少于请求长度。返回值说明实际有效字节数，剩余内容不能被当作本次读取结果。",
+      "source_ids": [
+        "posix-read"
+      ]
+    },
+    {
+      "family_id": "files_io.007",
+      "topic": "files_io",
+      "concept_id": "regular_file_eof",
+      "question": "一个不再增长的普通文件已被读到末尾。进程再次用正数长度调用read且无错误，典型返回值是什么？",
+      "correct": "0，表示本次已到文件末尾",
+      "distractors": [
+        "固定返回请求长度并填入新文件内容",
+        "必定返回负数表示硬件损坏",
+        "返回文件名的字符数"
+      ],
+      "rationale": "对普通文件在末尾读取时返回零字节。题设请求长度为正，排除了零长度请求这一其他返回零的原因。",
+      "source_ids": [
+        "posix-read"
+      ]
+    },
+    {
+      "family_id": "files_io.008",
+      "topic": "files_io",
+      "concept_id": "relative_path",
+      "question": "进程当前目录为/lab/run，使用相对路径../notes/result.txt打开文件，路径各部分均存在且无符号链接。该路径解析到哪里？",
+      "correct": "/lab/notes/result.txt",
+      "distractors": [
+        "/notes/result.txt",
+        "/lab/run/notes/result.txt",
+        "/lab/run/result.txt"
+      ],
+      "rationale": "相对路径从当前目录出发，..回到/lab，再进入notes并选择result.txt。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.009",
+      "topic": "files_io",
+      "concept_id": "dma_transfer",
+      "question": "设备要把一大块数据送入内存。使用DMA后，CPU设置传输参数，设备完成时再通知。与CPU逐字节搬运相比，主要减少什么？",
+      "correct": "CPU亲自执行数据搬运指令的负担",
+      "distractors": [
+        "内存需要容纳的数据总字节数",
+        "程序为数据定义的逻辑长度",
+        "所有设备传输实际占用的总线流量"
+      ],
+      "rationale": "DMA让控制器完成设备与内存间的数据移动，CPU主要负责设置和完成处理，数据本身仍需传输和存储。",
+      "source_ids": [
+        "ostep-devices"
+      ]
+    },
+    {
+      "family_id": "files_io.010",
+      "topic": "files_io",
+      "concept_id": "interrupt_completion",
+      "question": "一个很慢的设备每隔较长时间才完成一次请求。CPU还有其他任务可执行。使用完成中断取代持续轮询，最直接的好处是什么？",
+      "correct": "等待期间可以少做无效状态检查，执行其他工作",
+      "distractors": [
+        "保证设备的物理传输延迟变为零",
+        "保证中断处理从不消耗CPU周期",
+        "让尚未传输的数据自动消失"
+      ],
+      "rationale": "中断在需要处理时通知CPU，避免长时间持续查询状态。中断处理仍有开销，设备本身也仍需时间。",
+      "source_ids": [
+        "ostep-devices"
+      ]
+    },
+    {
+      "family_id": "files_io.011",
+      "topic": "files_io",
+      "concept_id": "fsync_persistence",
+      "question": "记录器对已存在的普通文件执行write并返回成功，数据可能仍在内核缓存。若文件系统和设备正确兑现持久化语义，下一步应调用什么来请求该文件数据同步到持久存储？",
+      "correct": "对该文件描述符调用fsync并检查返回值",
+      "distractors": [
+        "只修改用户态指针变量的名称",
+        "仅查询当前CPU时间片剩余值",
+        "假定write成功总等同于数据已越过全部易失缓存"
+      ],
+      "rationale": "write成功可能只表示数据进入缓存，fsync请求同步文件状态并需检查错误。题设是已存在文件，不涉及新目录项的额外同步。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "files_io.012",
+      "topic": "files_io",
+      "concept_id": "seek_without_write",
+      "question": "普通文件当前大小100字节。程序仅成功执行lseek，把偏移移动到1000字节位置，之后没有写入。文件逻辑大小会怎样？",
+      "correct": "仍为100字节，单纯移动偏移不扩展文件",
+      "distractors": [
+        "立即变成1000字节",
+        "立即变成1100字节",
+        "立即缩短为0字节"
+      ],
+      "rationale": "lseek改变后续读写位置，本身不修改文件长度。超过末尾的位置只有在后续写入等操作中才可能扩展文件。",
+      "source_ids": [
+        "ostep-files"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.001",
+      "topic": "cpu_cache",
+      "concept_id": "temporal_locality",
+      "question": "数值程序连续一万次更新同一个累加器地址，该缓存行能够保留在缓存中。重复访问同一地址带来的命中主要利用什么性质？",
+      "correct": "时间局部性",
+      "distractors": [
+        "只访问相隔很远地址的随机性",
+        "磁盘寻道时间",
+        "文件硬链接数量"
+      ],
+      "rationale": "短时间内重复访问相同位置体现时间局部性，缓存保留最近使用的数据可提高命中率。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.002",
+      "topic": "cpu_cache",
+      "concept_id": "spatial_locality",
+      "question": "程序顺序扫描按地址连续存放的字节数组。缓存每次装入64字节行，首次读取行内第一个字节后，随后读取同一行的相邻字节常能命中，主要利用什么？",
+      "correct": "空间局部性",
+      "distractors": [
+        "每个字节都必须使用单独磁盘",
+        "进程标识的唯一性",
+        "线程退出顺序"
+      ],
+      "rationale": "相邻地址倾向于相近时间被访问，按行取数让后续邻近访问复用已装入的数据。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.003",
+      "topic": "cpu_cache",
+      "concept_id": "direct_map_conflict",
+      "question": "一个直接映射缓存有8行，每行16字节。程序反复交替读字节地址0与128，两者各在不同内存块且缓存初始为空。假设无其他访问，最可能出现什么？",
+      "correct": "两块映射到同一行，持续互相替换",
+      "distractors": [
+        "两块必定位于不同缓存行且永久同时命中",
+        "地址不同就保证缓存索引不同",
+        "每行16字节意味着整个缓存只能存16字节"
+      ],
+      "rationale": "块号分别为0与8，索引均为块号模8所得的0，因此直接映射下会产生冲突。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.004",
+      "topic": "cpu_cache",
+      "concept_id": "cache_address_fields",
+      "question": "实验CPU使用20位字节地址，直接映射缓存的数据容量为1KiB，每行32字节，不计元数据。地址中的索引位和标记位分别有多少位？",
+      "correct": "索引5位，标记10位",
+      "distractors": [
+        "索引10位，标记5位",
+        "索引5位，标记15位",
+        "索引0位，标记20位"
+      ],
+      "rationale": "缓存有1024/32=32行，需要5位索引。行内偏移5位，剩余20-5-5=10位为标记。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.005",
+      "topic": "cpu_cache",
+      "concept_id": "amat_one_level",
+      "question": "单级缓存每次访问先花2纳秒查缓存，命中率为95%，未命中再额外花60纳秒取数据。不考虑重叠，平均访问时间是多少？",
+      "correct": "5纳秒",
+      "distractors": [
+        "3纳秒",
+        "60纳秒",
+        "62纳秒"
+      ],
+      "rationale": "每次都支付2纳秒，另有5%的访问支付60纳秒，平均为2+0.05×60=5纳秒。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.006",
+      "topic": "cpu_cache",
+      "concept_id": "writeback_dirty",
+      "question": "CPU向一个已命中的缓存行写入，缓存采用写回策略且无强制刷新。就本次写入而言，通常怎样处理下一级内存？",
+      "correct": "先更新缓存并标记脏，稍后回写时才更新下一级",
+      "distractors": [
+        "每次命中写都必须立刻写穿到下一级",
+        "只修改标记位而永远不更新缓存数据",
+        "因为命中就直接丢弃写入值"
+      ],
+      "rationale": "写回策略把已修改数据留在缓存中并记录脏状态，在淘汰或规定刷新时再向下级传播。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.007",
+      "topic": "cpu_cache",
+      "concept_id": "writethrough",
+      "question": "一个简单系统采用写直达缓存，写命中时没有写缓冲。与只改缓存后延迟回写的策略相比，本次写命中还会做什么？",
+      "correct": "把写入同时传递给下一级存储",
+      "distractors": [
+        "永远禁止下一级收到新值",
+        "只修改当前进程的文件名",
+        "自动使全部缓存容量翻倍"
+      ],
+      "rationale": "写直达也称写穿，写命中时更新缓存并向下一级传播写入，题设无写缓冲，不涉及缓冲延迟。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.008",
+      "topic": "cpu_cache",
+      "concept_id": "set_associative_fit",
+      "question": "二路组相联缓存的某一组当前为空。两个不同内存块映射到该组，程序只交替读取它们，且没有其他访问。两块首次装入后可以怎样？",
+      "correct": "分别占据两路并同时驻留，后续交替读取可命中",
+      "distractors": [
+        "同组意味着无论几路都只能存一个块",
+        "每次交替都必定淘汰另一块",
+        "二路表示每个内存块必须占满整个缓存"
+      ],
+      "rationale": "二路组相联允许同组保存两个不同块，题设没有第三块竞争，可同时保留。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.009",
+      "topic": "cpu_cache",
+      "concept_id": "false_sharing",
+      "question": "两个核心分别频繁写两个互不重叠的计数器。计数器恰好在同一缓存行，且硬件按行维持一致性。即使逻辑上不共享变量，也可能发生什么？",
+      "correct": "缓存行在核心间反复转移，产生伪共享开销",
+      "distractors": [
+        "因为变量不同，所以绝不可能有缓存行争用",
+        "每次写入都会自动产生一个新磁盘文件",
+        "一致性协议必定把两个计数器数值合并"
+      ],
+      "rationale": "一致性跟踪的粒度是缓存行，独立变量共占一行也可能因写入而反复失效或转移，形成伪共享。",
+      "source_ids": [
+        "cornell-sharing"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.010",
+      "topic": "cpu_cache",
+      "concept_id": "cpu_time_cpi",
+      "question": "一次计算执行300万条指令，平均每条需要2个时钟周期，时钟频率为1.5GHz，忽略其他等待。CPU执行时间是多少？",
+      "correct": "4毫秒",
+      "distractors": [
+        "2毫秒",
+        "6毫秒",
+        "9毫秒"
+      ],
+      "rationale": "总周期数为300万×2=600万，除以每秒15亿周期，得到0.004秒，即4毫秒。",
+      "source_ids": [
+        "cornell-performance"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.011",
+      "topic": "cpu_cache",
+      "concept_id": "pipeline_completion",
+      "question": "一个理想五级流水线每级耗时1周期，每周期可启动一条指令，没有停顿或分支冲刷，从空流水线开始执行12条指令，到全部完成共需几周期？",
+      "correct": "16周期",
+      "distractors": [
+        "12周期",
+        "17周期",
+        "60周期"
+      ],
+      "rationale": "第一条需5周期，之后11条各多1周期，共5+11=16周期。",
+      "source_ids": [
+        "cornell-performance"
+      ]
+    },
+    {
+      "family_id": "cpu_cache.012",
+      "topic": "cpu_cache",
+      "concept_id": "amat_two_level",
+      "question": "每次访问先查L1耗时1纳秒，L1未命中率为10%。未命中再查L2额外耗时5纳秒，L2对这些请求的未命中率为20%，再未命中额外访问内存50纳秒。平均访问时间是多少？",
+      "correct": "2.5纳秒",
+      "distractors": [
+        "1.5纳秒",
+        "6纳秒",
+        "11.5纳秒"
+      ],
+      "rationale": "L2未命中率是条件概率，平均时间为1+0.1×(5+0.2×50)=2.5纳秒。",
+      "source_ids": [
+        "cornell-cache"
+      ]
+    },
+    {
+      "family_id": "storage.001",
+      "topic": "storage",
+      "concept_id": "disk_seek",
+      "question": "机械硬盘要读取另一个柱面上的扇区，磁头组件必须先移动到对应磁道。这段由磁头移动产生的时间称为什么？",
+      "correct": "寻道时间",
+      "distractors": [
+        "页内偏移",
+        "CPU译码时间",
+        "文件链接计数"
+      ],
+      "rationale": "机械磁头移动到目标磁道所花的是寻道时间，与等待盘片旋转到目标扇区的时间不同。",
+      "source_ids": [
+        "ostep-disks"
+      ]
+    },
+    {
+      "family_id": "storage.002",
+      "topic": "storage",
+      "concept_id": "rotation_average",
+      "question": "硬盘转速为每分钟7500转。若请求到达时目标扇区的旋转位置均匀分布，忽略寻道和传输，平均旋转等待时间是多少？",
+      "correct": "4毫秒",
+      "distractors": [
+        "8毫秒",
+        "2毫秒",
+        "16毫秒"
+      ],
+      "rationale": "一圈为60/7500秒，即8毫秒。均匀到达时平均等待半圈，为4毫秒。",
+      "source_ids": [
+        "ostep-disks"
+      ]
+    },
+    {
+      "family_id": "storage.003",
+      "topic": "storage",
+      "concept_id": "sstf_next",
+      "question": "教学磁盘当前磁头位于柱面60，待服务请求位于54、79、12，没有新请求。只按柱面距离采用最短寻道优先，下一次应服务哪里？",
+      "correct": "柱面54",
+      "distractors": [
+        "柱面79",
+        "柱面12",
+        "必须先回到柱面0"
+      ],
+      "rationale": "到三个请求的距离分别为6、19、48，最短的是柱面54。",
+      "source_ids": [
+        "ostep-disks"
+      ]
+    },
+    {
+      "family_id": "storage.004",
+      "topic": "storage",
+      "concept_id": "raid0_capacity",
+      "question": "用4块各3TB的同容量磁盘组建纯条带RAID0，忽略元数据、备用空间及TB换算差异。可用数据容量是多少？",
+      "correct": "12TB",
+      "distractors": [
+        "3TB",
+        "6TB",
+        "9TB"
+      ],
+      "rationale": "RAID0不留镜像或校验冗余，容量是成员容量之和，4×3TB=12TB，也不提供单盘故障冗余。",
+      "source_ids": [
+        "ostep-raid"
+      ]
+    },
+    {
+      "family_id": "storage.005",
+      "topic": "storage",
+      "concept_id": "raid1_mirror",
+      "question": "两块各6TB磁盘组成双副本RAID1，每份逻辑数据都在两盘各存一次。忽略元数据与备用空间，可用逻辑容量是多少？",
+      "correct": "6TB",
+      "distractors": [
+        "12TB",
+        "3TB",
+        "0TB"
+      ],
+      "rationale": "两个成员保存同一逻辑内容，两份副本占用双倍物理空间，可用逻辑容量等于一块盘的容量。",
+      "source_ids": [
+        "ostep-raid"
+      ]
+    },
+    {
+      "family_id": "storage.006",
+      "topic": "storage",
+      "concept_id": "raid5_capacity",
+      "question": "5块各2TB磁盘组成RAID5，分布式单校验总共占相当于一块盘的容量，忽略元数据及备用空间。可用逻辑容量是多少？",
+      "correct": "8TB",
+      "distractors": [
+        "10TB",
+        "6TB",
+        "2TB"
+      ],
+      "rationale": "单校验占用相当于一块成员盘的空间，可用容量为(5-1)×2TB=8TB。",
+      "source_ids": [
+        "ostep-raid"
+      ]
+    },
+    {
+      "family_id": "storage.007",
+      "topic": "storage",
+      "concept_id": "flash_erase_unit",
+      "question": "一个教学NAND闪存以页为读写单位、以包含多页的块为擦除单位。某已写页需更新且不能直接原地重编程，控制器通常如何处理？",
+      "correct": "写入新的空闲页并更新映射，旧页稍后随块回收",
+      "distractors": [
+        "无需擦除即可无限次原地覆盖任意位",
+        "每更新一页都必须销毁整块设备",
+        "页和擦除块在任何闪存中都必定同样大小"
+      ],
+      "rationale": "闪存更新通常采用异地写，利用映射把逻辑页指向新位置，旧位置的空间在后续块擦除中回收。",
+      "source_ids": [
+        "ostep-ssd"
+      ]
+    },
+    {
+      "family_id": "storage.008",
+      "topic": "storage",
+      "concept_id": "ssd_gc",
+      "question": "SSD要回收一个擦除块，其中仍有少量有效页，其余页已经失效。为保留有效数据并得到可复用空块，应先做什么？",
+      "correct": "搬移有效页并更新映射，再擦除原块",
+      "distractors": [
+        "先无条件擦除原块而丢弃所有有效页",
+        "只修改文件扩展名就能使块变为空",
+        "把失效页数量写进CPU程序计数器"
+      ],
+      "rationale": "擦除会影响整个块，垃圾回收需先保存仍有效的页，之后才能安全擦除并重新利用该块。",
+      "source_ids": [
+        "ostep-ssd"
+      ]
+    },
+    {
+      "family_id": "storage.009",
+      "topic": "storage",
+      "concept_id": "wear_leveling",
+      "question": "闪存块可承受的擦写次数有限。少数逻辑位置被频繁更新，控制器把相应物理写入分散到不同块，主要目的是什么？",
+      "correct": "均衡物理块磨损，避免少数块过早耗尽寿命",
+      "distractors": [
+        "使所有块完全不再需要擦除",
+        "让单个物理单元可以无限次擦写",
+        "保证每个请求都不经过映射层"
+      ],
+      "rationale": "磨损均衡分散擦写压力，利用更多块的有限寿命，不能取消闪存本身的擦写限制。",
+      "source_ids": [
+        "ostep-ssd"
+      ]
+    },
+    {
+      "family_id": "storage.010",
+      "topic": "storage",
+      "concept_id": "hdd_sequential",
+      "question": "机械硬盘读取相同总字节数，方案甲读取一段连续大区域，方案乙读取大量相距很远的小块。假设无缓存且其他条件相近，甲通常更快的主要原因是什么？",
+      "correct": "减少反复寻道与旋转等待的固定开销",
+      "distractors": [
+        "连续读取会自动减少实际请求的总字节数",
+        "机械硬盘从来没有寻道时间",
+        "每个小块读取都不需要盘片旋转"
+      ],
+      "rationale": "分散请求常重复支付定位开销，连续读取能把这些开销摊薄到更多传输字节。",
+      "source_ids": [
+        "ostep-disks"
+      ]
+    },
+    {
+      "family_id": "storage.011",
+      "topic": "storage",
+      "concept_id": "journal_commit_order",
+      "question": "一个简化预写日志文件系统要提交元数据事务。日志协议要求提交记录持久化后才覆盖正式元数据块，底层写屏障有效。正确的主要顺序是什么？",
+      "correct": "先持久化日志内容及提交记录，再写正式元数据位置",
+      "distractors": [
+        "先覆盖正式元数据，再决定是否保存任何日志",
+        "日志只存在于用户缓冲区就算已经持久提交",
+        "先永久删除提交记录，再开始描述事务"
+      ],
+      "rationale": "预写日志先让可恢复的事务记录持久化，再写正式位置，使中断后的恢复能够识别并重放已提交事务。",
+      "source_ids": [
+        "ostep-journal"
+      ]
+    },
+    {
+      "family_id": "storage.012",
+      "topic": "storage",
+      "concept_id": "write_amplification",
+      "question": "一次SSD观测窗口中，主机累计写入6GB，控制器实际向闪存编程18GB，包含搬移有效页。按物理写入量除以主机写入量定义，写放大是多少？",
+      "correct": "3",
+      "distractors": [
+        "三分之一",
+        "12",
+        "24"
+      ],
+      "rationale": "写放大是实际物理写入与主机逻辑写入的比值，18/6=3，垃圾回收等内部搬移会增加物理写入。",
+      "source_ids": [
+        "ostep-ssd"
+      ]
+    }
+  ]
+}

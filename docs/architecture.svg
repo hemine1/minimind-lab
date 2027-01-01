@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160" role="img" aria-labelledby="title description">
+  <title id="title">MiniMind-CSLab 架构与实验隔离边界</title>
+  <desc id="description">继承 MiniMind 模型与 tokenizer，使用本地 full SFT 权重。数据按场景族 ID 切分为训练、验证、测试。三个 LoRA 配置均已完成三轮、63 次更新，按最低验证答案与 EOS 的 token NLL 选出 qkvo-r8，测试前保存 selection.json。base 与三个配置均已完成 likelihood 与最多六个新 token 的 greedy 评测。图示对应本轮实测流程，结果与验收证据保存在发布快照及实验结果、验收记录中。短输出格式改善已观察到，尚无稳定知识提升证据。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#456678"/></marker>
+    <marker id="orange-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#b36920"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #18364a; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #526f7d; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #526f7d; }
+      .code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 16px; }
+      .upstream { fill: #edf1f4; stroke: #a8b6bf; stroke-width: 1.5; }
+      .owned { fill: #eef8fc; stroke: #458bab; stroke-width: 1.5; }
+      .gate { fill: #fff5e8; stroke: #cc944f; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #456678; stroke-width: 2; marker-end: url(#arrow); }
+      .gateflow { fill: none; stroke: #b36920; stroke-width: 2; marker-end: url(#orange-arrow); }
+      .meta { fill: none; stroke: #718c9b; stroke-width: 1.5; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="1160" fill="#f8fafc"/>
+  <text x="58" y="67" class="title">MiniMind-CSLab</text>
+  <text x="58" y="101" class="subtitle">模型继承、题族隔离、验证选择与四模式测试</text>
+  <rect x="58" y="137" width="404" height="130" rx="12" class="owned"/>
+  <text x="80" y="170" class="heading">版本化任务与数据</text>
+  <text x="80" y="201" class="code">data/families.json · sources.json</text>
+  <text x="80" y="230" class="body">构建、来源登记、答案审阅与 manifest</text>
+  <rect x="518" y="137" width="404" height="130" rx="12" class="upstream"/>
+  <text x="540" y="170" class="heading">继承的模型资源</text>
+  <text x="540" y="201" class="body">MiniMind 模型、tokenizer 与本地基座</text>
+  <text x="540" y="230" class="small">固定上游提交，显式 --weights 与严格加载</text>
+  <rect x="978" y="137" width="404" height="130" rx="12" class="owned"/>
+  <text x="1000" y="170" class="heading">运行与复现元数据</text>
+  <text x="1000" y="201" class="body">源码、权重、数据摘要及环境</text>
+  <text x="1000" y="230" class="small">配置、实际目标模块、设备与计时口径</text>
+  <path d="M260 267 V330" class="flow"/>
+  <path d="M720 267 V285" class="flow"/>
+  <rect x="518" y="286" width="864" height="43" rx="8" fill="#e6edf2"/>
+  <text x="540" y="314" class="body">统一 render_prompt 与 chat template　·　训练监督 answer + EOS</text>
+  <rect x="48" y="349" width="1344" height="180" rx="14" fill="#fffaf2" stroke="#ddb67c"/>
+  <text x="70" y="383" class="heading">按 topic 分层、按 family 整族留出　·　seed 42　·　三组题族两两无交集</text>
+  <rect x="70" y="404" width="390" height="100" rx="9" class="owned"/>
+  <text x="90" y="437" class="heading">train</text>
+  <text x="90" y="469" class="body">仅此集合进入梯度与优化器更新</text>
+  <rect x="525" y="404" width="390" height="100" rx="9" class="gate"/>
+  <text x="545" y="437" class="heading">validation</text>
+  <text x="545" y="469" class="body">checkpoint / 配置选择与独立 likelihood</text>
+  <rect x="980" y="404" width="390" height="100" rx="9" class="gate"/>
+  <text x="1000" y="437" class="heading">test</text>
+  <text x="1000" y="469" class="body">冻结后保留，选择锁定后进行模型评分</text>
+  <path d="M265 504 V583" class="flow"/>
+  <path d="M720 504 V583" class="gateflow"/>
+  <path d="M1175 504 V583" class="gateflow"/>
+  <rect x="70" y="585" width="390" height="222" rx="12" class="owned"/>
+  <text x="90" y="621" class="heading">LoRA 训练与恢复</text>
+  <text x="90" y="656" class="code">qo-r4 · qo-r8 · qkvo-r8</text>
+  <text x="90" y="688" class="body">基座冻结，仅 A/B 可训练，固定三轮</text>
+  <text x="90" y="720" class="body">token 归一化、尾窗口与 epoch 恢复</text>
+  <text x="90" y="752" class="code">adapter.pt / history.json</text>
+  <text x="90" y="781" class="small">qo4 对 qo8 改 rank，qo8 对 qkvo8 改位置及预算</text>
+  <path d="M460 696 H524" class="flow"/>
+  <rect x="525" y="585" width="390" height="222" rx="12" class="gate"/>
+  <text x="545" y="621" class="heading">唯一主候选选择</text>
+  <text x="545" y="656" class="body">各配置最佳 epoch 的最低验证 token NLL</text>
+  <text x="545" y="688" class="body">三者仅按 NLL 选取，base 作为对照</text>
+  <text x="545" y="720" class="small">平局顺序 qo-r4、qo-r8、qkvo-r8</text>
+  <text x="545" y="752" class="code">selection.json</text>
+  <text x="545" y="781" class="small">在 test 前写入，准确率不参与回选</text>
+  <path d="M915 696 H979" class="gateflow"/>
+  <rect x="980" y="585" width="390" height="222" rx="12" class="owned"/>
+  <text x="1000" y="621" class="heading">四模式最终测试</text>
+  <text x="1000" y="656" class="body">base + 三个固定配置，使用最佳 epoch</text>
+  <text x="1000" y="688" class="body">likelihood 与 greedy 最多 6 个新 token</text>
+  <text x="1000" y="720" class="body">同题、同模板、同解析与计时口径</text>
+  <text x="1000" y="752" class="code">逐题 JSONL / metadata</text>
+  <text x="1000" y="781" class="small">测试数据与分数均不回流训练或选择</text>
+  <path d="M1175 807 V868" class="flow"/>
+  <path d="M265 807 V840 H264 V868" class="meta"/>
+  <path d="M720 807 V868" class="meta"/>
+  <rect x="70" y="870" width="1300" height="155" rx="12" class="owned"/>
+  <text x="92" y="906" class="heading">指标、报告与可审查证据</text>
+  <text x="92" y="941" class="body">accuracy / 主题宏平均 / 非法计数 / family-cluster 95% CI / 配对差值 / 实测资源成本</text>
+  <text x="92" y="974" class="body">两类评测分别报告，标记验证选出的主候选，保留全部模式与失败案例</text>
+  <text x="92" y="1003" class="code">docs/06-results.md · docs/07-acceptance.md　实测结果、149 项测试与离线发布验收</text>
+  <rect x="74" y="1064" width="18" height="18" rx="3" class="owned"/>
+  <text x="104" y="1079" class="small">本项目负责的流程</text>
+  <rect x="294" y="1064" width="18" height="18" rx="3" class="upstream"/>
+  <text x="324" y="1079" class="small">继承资源</text>
+  <rect x="477" y="1064" width="18" height="18" rx="3" class="gate"/>
+  <text x="507" y="1079" class="small">数据隔离与选择边界</text>
+  <text x="74" y="1120" class="small">图示为目标设计　·　运行状态以真实产物为准　·　合成闭集任务结论限于当前数据与条件</text>
+</svg>

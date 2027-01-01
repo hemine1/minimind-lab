@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "config": {
+    "batch_size": 1,
+    "dtype": "bfloat16",
+    "learning_rate": 0.0003,
+    "alpha": 8.0,
+    "dropout": 0.0,
+    "rank": 4,
+    "seed": 42,
+    "name": "qo-r4",
+    "accumulation_steps": 8,
+    "max_length": 384,
+    "grad_clip": 1.0,
+    "targets": [
+      "q_proj",
+      "o_proj"
+    ],
+    "warmup_ratio": 0.1,
+    "epochs": 3
+  },
+  "data_hashes": {
+    "train": "029e4d0e72a0bf4991eb49c8e848f6f969745349317388e287de7918c75f83d8",
+    "validation": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+    "test": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076"
+  },
+  "training_source_hashes": {
+    "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+    "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+    "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+    "minimind_lab/training.py": "0257a4aa81caaace81165ebd2b898f4bb30117494807c86411c66a3eb29f6954",
+    "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+  },
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "base_filename": "full_sft_768.pth",
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "cuda_runtime": "12.4",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 617.42, 6144 MiB",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cuda_determinism": "Seeded, bitwise determinism across hardware is not guaranteed",
+    "threads": 4,
+    "source_hashes": {
+      "minimind_lab/__init__.py": "b83c334054b11cef7cd73779dd27338046a04ead3d4fa80d3b8656abe3bcdf02",
+      "minimind_lab/__main__.py": "308ede60b73884f97247410d16570baeee21389fc74da891ee748b57c55ceb81",
+      "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+      "minimind_lab/demo.py": "09513826d1d565916677e81991d9c2baf1b249e2d31a0cc4e56ad4889fa3db05",
+      "minimind_lab/evaluate.py": "2b134ff00c5a5cf2e112d80161c48f896c3fd8f824a7f1a4fce9042fccff9d69",
+      "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+      "minimind_lab/metrics.py": "6d32448f0968a26d07611abd56453a2c1c95d01ff2e553656f5df395e32cd7aa",
+      "minimind_lab/paging.py": "bf56fe27be38b672bd492a98f2585f809246f262f2728e01fc443189e12ac0a2",
+      "minimind_lab/report.py": "84f162abc0da0b949c2a52458bd25bb9747c74265f0572fac2b4fafa80c9acb0",
+      "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+      "minimind_lab/training.py": "0257a4aa81caaace81165ebd2b898f4bb30117494807c86411c66a3eb29f6954",
+      "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+      "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+      "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+    }
+  },
+  "loading": {
+    "ignored_recomputed_buffers": []
+  },
+  "data_audit": {
+    "ok": true,
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "seed": 42,
+    "dataset_version": "1.0.0",
+    "counts": {
+      "train": 168,
+      "validation": 48,
+      "test": 72
+    },
+    "family_counts": {
+      "train": 56,
+      "validation": 16,
+      "test": 24
+    },
+    "answer_counts": {
+      "train": {
+        "A": 42,
+        "B": 42,
+        "C": 42,
+        "D": 42
+      },
+      "validation": {
+        "A": 12,
+        "B": 12,
+        "C": 12,
+        "D": 12
+      },
+      "test": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 18
+      }
+    },
+    "per_topic": {
+      "scheduling": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 6,
+            "B": 5,
+            "C": 5,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 1,
+            "D": 1
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 3,
+            "B": 2,
+            "C": 2,
+            "D": 2
+          }
+        }
+      },
+      "processes_threads": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 6,
+            "C": 5,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 1,
+            "B": 2,
+            "C": 2,
+            "D": 1
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 3,
+            "C": 2,
+            "D": 2
+          }
+        }
+      },
+      "synchronization_deadlock": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 5,
+            "C": 6,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 1,
+            "B": 1,
+            "C": 2,
+            "D": 2
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 3,
+            "D": 2
+          }
+        }
+      },
+      "virtual_memory": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 5,
+            "C": 5,
+            "D": 6
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 2,
+            "B": 1,
+            "C": 1,
+            "D": 2
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 2,
+            "D": 3
+          }
+        }
+      },
+      "page_replacement": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 6,
+            "B": 5,
+            "C": 5,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 1,
+            "D": 1
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 3,
+            "B": 2,
+            "C": 2,
+            "D": 2
+          }
+        }
+      },
+      "files_io": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 6,
+            "C": 5,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 1,
+            "B": 2,
+            "C": 2,
+            "D": 1
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 3,
+            "C": 2,
+            "D": 2
+          }
+        }
+      },
+      "cpu_cache": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 5,
+            "C": 6,
+            "D": 5
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 1,
+            "B": 1,
+            "C": 2,
+            "D": 2
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 3,
+            "D": 2
+          }
+        }
+      },
+      "storage": {
+        "train": {
+          "rows": 21,
+          "families": 7,
+          "answers": {
+            "A": 5,
+            "B": 5,
+            "C": 5,
+            "D": 6
+          }
+        },
+        "validation": {
+          "rows": 6,
+          "families": 2,
+          "answers": {
+            "A": 2,
+            "B": 1,
+            "C": 1,
+            "D": 2
+          }
+        },
+        "test": {
+          "rows": 9,
+          "families": 3,
+          "answers": {
+            "A": 2,
+            "B": 2,
+            "C": 2,
+            "D": 3
+          }
+        }
+      }
+    },
+    "total_rows": 288,
+    "total_families": 96,
+    "statistical_unit": "family"
+  },
+  "target_modules": [
+    "model.layers.0.self_attn.q_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.1.self_attn.q_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.2.self_attn.q_proj",
+    "model.layers.2.self_attn.o_proj",
+    "model.layers.3.self_attn.q_proj",
+    "model.layers.3.self_attn.o_proj",
+    "model.layers.4.self_attn.q_proj",
+    "model.layers.4.self_attn.o_proj",
+    "model.layers.5.self_attn.q_proj",
+    "model.layers.5.self_attn.o_proj",
+    "model.layers.6.self_attn.q_proj",
+    "model.layers.6.self_attn.o_proj",
+    "model.layers.7.self_attn.q_proj",
+    "model.layers.7.self_attn.o_proj"
+  ],
+  "trainable_parameters": 98304,
+  "total_parameters": 64010496,
+  "train_rows": 168,
+  "validation_rows": 48,
+  "longest_train_tokens": 207,
+  "selection": "lowest validation answer+EOS token NLL, test never used",
+  "resume_scope": "epoch boundaries only, optimizer/scaler/Python/Torch/CUDA RNG restored"
+}

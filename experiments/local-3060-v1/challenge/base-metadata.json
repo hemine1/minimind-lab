@@ -1,0 +1,88 @@
+{
+  "name": "base",
+  "split": "test",
+  "dataset_kind": "external_exploratory_challenge",
+  "data_sha256": "824792b5319527ed3ad236f8c7596785485de47326518045a5e3acdd46f66749",
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "adapter_sha256": null,
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "seed": 42,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 0,
+    "use_cache": true
+  },
+  "warmup": "one likelihood query per loaded model",
+  "latency_scope": "synchronized model execution only, tokenizer/file/model-loading excluded, batch1",
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "cuda_runtime": "12.4",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 617.42, 6144 MiB",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cuda_determinism": "Seeded, bitwise determinism across hardware is not guaranteed",
+    "threads": 4,
+    "source_hashes": {
+      "minimind_lab/__init__.py": "b83c334054b11cef7cd73779dd27338046a04ead3d4fa80d3b8656abe3bcdf02",
+      "minimind_lab/__main__.py": "308ede60b73884f97247410d16570baeee21389fc74da891ee748b57c55ceb81",
+      "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+      "minimind_lab/demo.py": "18716ba10297d05e9e58e736111d9ce60ff90f397ca1f792700b7a613b39e3d3",
+      "minimind_lab/evaluate.py": "2b134ff00c5a5cf2e112d80161c48f896c3fd8f824a7f1a4fce9042fccff9d69",
+      "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+      "minimind_lab/metrics.py": "6d32448f0968a26d07611abd56453a2c1c95d01ff2e553656f5df395e32cd7aa",
+      "minimind_lab/paging.py": "bf56fe27be38b672bd492a98f2585f809246f262f2728e01fc443189e12ac0a2",
+      "minimind_lab/report.py": "84f162abc0da0b949c2a52458bd25bb9747c74265f0572fac2b4fafa80c9acb0",
+      "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+      "minimind_lab/training.py": "0257a4aa81caaace81165ebd2b898f4bb30117494807c86411c66a3eb29f6954",
+      "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+      "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+      "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+    }
+  },
+  "summaries": {
+    "likelihood": {
+      "mode": "base-likelihood",
+      "count": 120,
+      "correct_count": 30,
+      "accuracy": 0.25,
+      "macro_topic_accuracy": 0.25,
+      "per_topic": {
+        "page_replacement": {
+          "count": 120,
+          "correct_count": 30,
+          "accuracy": 0.25,
+          "invalid_count": 0,
+          "invalid_rate": 0.0,
+          "family_count": 60
+        }
+      },
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "family_count": 60,
+      "accuracy_ci95": [
+        0.18333333333333332,
+        0.3085416666666636
+      ],
+      "mean_latency_ms": 17.16423916950589,
+      "mean_token_count": null,
+      "token_count_observations": 0,
+      "bootstrap": {
+        "method": "percentile family-cluster bootstrap",
+        "confidence_level": 0.95,
+        "seed": 42,
+        "resamples": 5000,
+        "unit": "family_id",
+        "estimand": "row-weighted accuracy with whole families resampled",
+        "warnings": [
+          "Intervals describe resampling uncertainty for these observed families only.",
+          "No statistical significance claim is made. Limited independent family groups can give unstable or degenerate intervals."
+        ]
+      }
+    }
+  }
+}

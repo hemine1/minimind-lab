@@ -1,0 +1,47 @@
+{
+  "data_sha256": "824792b5319527ed3ad236f8c7596785485de47326518045a5e3acdd46f66749",
+  "implementation_sha256": "bf56fe27be38b672bd492a98f2585f809246f262f2728e01fc443189e12ac0a2",
+  "input_scope": "structured reference sequence, frame count and policy, same information as the rendered question",
+  "language_model": false,
+  "uses_reference_labels_for_prediction": false,
+  "latency_scope": "CPU solver only, parsing and independent checking excluded, incomparable to model timing",
+  "summary": {
+    "mode": "reference-solver",
+    "count": 120,
+    "correct_count": 120,
+    "accuracy": 1.0,
+    "macro_topic_accuracy": 1.0,
+    "per_topic": {
+      "page_replacement": {
+        "count": 120,
+        "correct_count": 120,
+        "accuracy": 1.0,
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "family_count": 60
+      }
+    },
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "family_count": 60,
+    "accuracy_ci95": [
+      1.0,
+      1.0
+    ],
+    "mean_latency_ms": 0.020857497293036428,
+    "mean_token_count": null,
+    "token_count_observations": 0,
+    "bootstrap": {
+      "method": "percentile family-cluster bootstrap",
+      "confidence_level": 0.95,
+      "seed": 42,
+      "resamples": 5000,
+      "unit": "family_id",
+      "estimand": "row-weighted accuracy with whole families resampled",
+      "warnings": [
+        "Intervals describe resampling uncertainty for these observed families only.",
+        "No statistical significance claim is made. Limited independent family groups can give unstable or degenerate intervals."
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "batch_size": 1,
+    "dtype": "bfloat16",
+    "learning_rate": 0.0003,
+    "alpha": 16,
+    "dropout": 0.0,
+    "rank": 8,
+    "seed": 42,
+    "name": "qo-r8",
+    "accumulation_steps": 8,
+    "max_length": 384,
+    "grad_clip": 1.0,
+    "targets": [
+      "q_proj",
+      "o_proj"
+    ],
+    "warmup_ratio": 0.1,
+    "epochs": 3
+  },
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "data_hashes": {
+    "train": "029e4d0e72a0bf4991eb49c8e848f6f969745349317388e287de7918c75f83d8",
+    "validation": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+    "test": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076"
+  },
+  "compatibility_hashes": {
+    "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+    "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+  },
+  "epoch": 3,
+  "validation_nll": 0.7233314048498869,
+  "targets": [
+    "model.layers.0.self_attn.q_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.1.self_attn.q_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.2.self_attn.q_proj",
+    "model.layers.2.self_attn.o_proj",
+    "model.layers.3.self_attn.q_proj",
+    "model.layers.3.self_attn.o_proj",
+    "model.layers.4.self_attn.q_proj",
+    "model.layers.4.self_attn.o_proj",
+    "model.layers.5.self_attn.q_proj",
+    "model.layers.5.self_attn.o_proj",
+    "model.layers.6.self_attn.q_proj",
+    "model.layers.6.self_attn.o_proj",
+    "model.layers.7.self_attn.q_proj",
+    "model.layers.7.self_attn.o_proj"
+  ],
+  "adapter_sha256": "c75ec88dd6063df0cbfc4112da099d2718b839e1b34192b1a6228934d0a3c1de"
+}

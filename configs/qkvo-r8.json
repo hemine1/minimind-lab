@@ -1,0 +1,21 @@
+{
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "learning_rate": 0.0003,
+  "alpha": 16.0,
+  "dropout": 0.0,
+  "rank": 8,
+  "seed": 42,
+  "name": "qkvo-r8",
+  "accumulation_steps": 8,
+  "max_length": 384,
+  "grad_clip": 1.0,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "warmup_ratio": 0.1,
+  "epochs": 3
+}

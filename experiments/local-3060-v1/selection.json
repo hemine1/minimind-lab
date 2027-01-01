@@ -1,0 +1,24 @@
+{
+  "criterion": "lowest validation answer+EOS token NLL",
+  "selected": "qkvo-r8",
+  "candidates": {
+    "qo-r4": {
+      "validation_nll": 0.7268158582349619,
+      "epoch": 3,
+      "adapter_sha256": "acff56fbce05f10d059b00702ffe34145f056bbd56dab83c7c0ebd521c5d370b"
+    },
+    "qo-r8": {
+      "validation_nll": 0.7233314048498869,
+      "epoch": 3,
+      "adapter_sha256": "c75ec88dd6063df0cbfc4112da099d2718b839e1b34192b1a6228934d0a3c1de"
+    },
+    "qkvo-r8": {
+      "validation_nll": 0.7114215269684792,
+      "epoch": 3,
+      "adapter_sha256": "5153d8203edda33d5a8ebac8132ddbbc701286bd0c1191918dd3deae61e7fceb"
+    }
+  },
+  "test_sha256": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+  "test_used_for_selection": false,
+  "ablation": "qo-r4 vs qo-r8 isolates rank; qo-r8 vs qkvo-r8 changes targets and parameter count"
+}

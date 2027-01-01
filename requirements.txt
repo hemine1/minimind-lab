@@ -1,0 +1,4 @@
+# Install the appropriate official PyTorch 2.6.0 wheel for your platform first.
+# This is the tested direct-dependency set. Full measured environment is saved separately.
+torch==2.6.0
+transformers==4.57.6

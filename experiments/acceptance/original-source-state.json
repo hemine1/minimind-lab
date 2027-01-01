@@ -1,0 +1,9 @@
+{
+  "upstream_directory": "E:\\MiniMindProject\\minimind",
+  "head": "6c774d858ac7069e89c45c9968420438df8d0bb8",
+  "porcelain": "",
+  "unstaged_diff": "",
+  "staged_diff": "",
+  "scope": "Git-tracked upstream source and visible untracked files only. Ignored data, weights and the outer directory lack a complete before/after byte inventory.",
+  "operations": "Read-only Git queries. No fetch, checkout, reset, clean or writes to the original project."
+}

@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "dataset_rows": {
+    "train": 168,
+    "validation": 48,
+    "test": 72
+  },
+  "dataset_families": {
+    "train": 56,
+    "validation": 16,
+    "test": 24
+  },
+  "published_artifacts": 53,
+  "regenerated_reports": 3,
+  "prediction_counts": {
+    "base-likelihood/validation": {
+      "rows": 48,
+      "families": 16
+    },
+    "qkvo-r8-likelihood/validation": {
+      "rows": 48,
+      "families": 16
+    },
+    "qo-r4-likelihood/validation": {
+      "rows": 48,
+      "families": 16
+    },
+    "qo-r8-likelihood/validation": {
+      "rows": 48,
+      "families": 16
+    },
+    "base-generation/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "base-likelihood/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qkvo-r8-generation/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qkvo-r8-likelihood/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qo-r4-generation/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qo-r4-likelihood/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qo-r8-generation/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "qo-r8-likelihood/test": {
+      "rows": 72,
+      "families": 24
+    },
+    "base-likelihood/challenge": {
+      "rows": 120,
+      "families": 60
+    },
+    "qkvo-r8-likelihood/challenge": {
+      "rows": 120,
+      "families": 60
+    },
+    "reference-solver/challenge": {
+      "rows": 120,
+      "families": 60
+    }
+  },
+  "checked_local_markdown_links": 248,
+  "selected": "qkvo-r8",
+  "requires_gpu": false,
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "training_loop_seconds": {
+    "qo-r4": 40.44931330002146,
+    "qo-r8": 38.64252990001114,
+    "qkvo-r8": 46.072824500035495
+  },
+  "semantic_checks": [
+    "training and evaluation identities",
+    "checkpoint NLL and epoch",
+    "evaluation source fingerprints and decoding",
+    "prediction/data alignment and scoring",
+    "metadata/report agreement",
+    "solver role and source",
+    "invocation timing boundaries"
+  ],
+  "limitations": [
+    "Binary model/adapters are checked by digest records only and are not in the source release",
+    "This check validates recorded evidence, without rerunning model training or GPU inference"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "source_export": "Git index exported with checkout-index",
+  "checks": {
+    "module-origin": {
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-B",
+        "-c",
+        "import pathlib,minimind_lab;print(pathlib.Path(minimind_lab.__file__).resolve())"
+      ]
+    },
+    "staged-unit-tests": {
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "tests": 161
+    },
+    "staged-data-audit": {
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "minimind_lab",
+        "audit-data"
+      ]
+    },
+    "staged-challenge-audit": {
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-B",
+        "scripts/build_paging_challenge.py",
+        "--audit-only"
+      ]
+    },
+    "staged-release-verification": {
+      "exit_code": 0,
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify_release.py"
+      ]
+    }
+  },
+  "tested_file_hashes": {
+    "minimind_lab/__init__.py": "b83c334054b11cef7cd73779dd27338046a04ead3d4fa80d3b8656abe3bcdf02",
+    "minimind_lab/__main__.py": "308ede60b73884f97247410d16570baeee21389fc74da891ee748b57c55ceb81",
+    "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+    "minimind_lab/demo.py": "18716ba10297d05e9e58e736111d9ce60ff90f397ca1f792700b7a613b39e3d3",
+    "minimind_lab/evaluate.py": "2b134ff00c5a5cf2e112d80161c48f896c3fd8f824a7f1a4fce9042fccff9d69",
+    "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+    "minimind_lab/metrics.py": "6d32448f0968a26d07611abd56453a2c1c95d01ff2e553656f5df395e32cd7aa",
+    "minimind_lab/paging.py": "bf56fe27be38b672bd492a98f2585f809246f262f2728e01fc443189e12ac0a2",
+    "minimind_lab/report.py": "84f162abc0da0b949c2a52458bd25bb9747c74265f0572fac2b4fafa80c9acb0",
+    "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+    "minimind_lab/training.py": "0257a4aa81caaace81165ebd2b898f4bb30117494807c86411c66a3eb29f6954",
+    "tests/test_acceptance_regressions.py": "8311733992b66bbf422d17c6edd3ff20e0d040d9bc0b35b2d7ea1f3f8e4baeab",
+    "tests/test_data.py": "0d9008eba3b9f9262fcdf13fbb5740d03be8f09d73e9ef4b0f30effb08402389",
+    "tests/test_demo.py": "a63710ac905f05c6dde7b85057940c73666e5b92842e0eeb7079b6c6b1890926",
+    "tests/test_evaluate.py": "e83debd781d78dc4913914c6037323e811cc4722a97a00f4b8c3ab098cdfa7eb",
+    "tests/test_handbook.py": "3d63ecb4db2a825fc1343d04c55f11f1b439111614a8afa8788356889a513e65",
+    "tests/test_lora.py": "a79b630b81c0d591788427a6be971340a671bf016280b8da80a698065a05ce7a",
+    "tests/test_metrics.py": "4ddb21a6b4bfe7f8f2d849bb6bd279c8472d0cfe59d32c904ea31a1f61071e5c",
+    "tests/test_paging.py": "8eaba53df49cfbd9a4fae96ab1a38a70492298dbb5f8bd0b8094e22e3e81cb1f",
+    "tests/test_release_verification.py": "f1d3cbf607eb8800ec6e28eaa6281ac131ce1e96cc9e8ae89fd9d071b20ddf71",
+    "tests/test_report.py": "f2d5ef61e683bf534bf745d39f246dc347a48deb24409043d6d56c8bc95235f9",
+    "tests/test_runtime.py": "00bd912b4094ff2ae276232e046fcb89a9e23f2b5182c0bd3892e604e825c3f2",
+    "tests/test_training_resume.py": "dedf915f822b75ce64f50cd91a186d4389661a4d61c77ed93f44b9d5388cc4c3",
+    "scripts/build_dataset.py": "40faa82895ffe6c44b218263921cfd5d05a08c62fa8a5f92738ebecb3bffc7c7",
+    "scripts/build_handbook.py": "0584fca8b331fcd7801afdf6eaf1b396300f35469118848d2462eeb2b0a67360",
+    "scripts/build_paging_challenge.py": "7512613da14ae59f7a1c3b4ab06805d45db263e95cf40024fc378441710c2a91",
+    "scripts/evaluate_reference.py": "062e7b4ef68d8d4310a8b1fc6c37aea1380bc4c142eddae9c7651ff46c5b0d43",
+    "scripts/publish_results.py": "7c7eeb015bee5917a9b4731e4ba34fd9e6cfc105639a288d1a84612c20c80710",
+    "scripts/run_experiments.py": "6aa16004d1d6841bda7732a740e069854917471a5cb5d877319558993ce741e2",
+    "scripts/verify_release.py": "04b589e133227375a78a51e28c010988b5d590e1205ca5b3b9d442472b2aab65",
+    "data/DATA_CARD.md": "08c9304a32f1a32cf3edd38d4604d416b71fd69b683f513e537e92e37e7f1516",
+    "data/families.json": "e59773bc5d814c6936b57a0cf6d81f615926775b0f29f939cedc08a0c7e1cf90",
+    "data/manifest.json": "dc00f5242d383a69716767156eecdefba80d62a77b8029bd8a90cb9453a1e9e2",
+    "data/sources.json": "f85c115d53afd7b9c8e6db8741629031cef2adc4108c0b7311f1bae8f20e9036",
+    "data/test.jsonl": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+    "data/train.jsonl": "029e4d0e72a0bf4991eb49c8e848f6f969745349317388e287de7918c75f83d8",
+    "data/validation.jsonl": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+    "configs/qkvo-r8.json": "ecb75a4e0ac367d89224f6ba75505b9dd73c884ac5851f5b056139ecf5478626",
+    "configs/qo-r4.json": "c6639beec9c32c7ff15573a5aca7100004ec188153122ea6bb6004b1df9d0301",
+    "configs/qo-r8.json": "51007540f6f5631264f44ebd0cd92ff11390b2818a67a2fd7c9aa9b2207f0cf7",
+    "vendor/minimind/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110",
+    "vendor/minimind/provenance.json": "2d06ce6a828d94cbe80f47a3c5c243d49c48c38987b75d758e019442dfd38298",
+    "challenges/paging/families.json": "9469f7d1825266b8cd9c49c71029ba0347b7bc60924c4d3331f2690e020c08b4",
+    "challenges/paging/main_overlap.json": "1847d3c8aba8987a3e21e872a0caa0c52883d4426c3aa25fed5f54a35e51fd7e",
+    "challenges/paging/manifest.json": "c3b95e025afbb017ffeb81cf276b49a4d30153d34e6b79cc1a1dc7db3c101072",
+    "challenges/paging/README.md": "6b2014c088a205c4494c73f2fce004f6215a43ba5095f122c0e2dfaf3349f1e6",
+    "challenges/paging/solutions.jsonl": "a4a50c50a161bbce1ba79c9bdde1abde2b29f0e1ee9a7323d013e54a5a1f2d99",
+    "challenges/paging/sources.json": "70aca837da1c7c6f73fb79ea6ad74794a416cb99d7816a1d102ecacc5cb686ed",
+    "challenges/paging/test.jsonl": "824792b5319527ed3ad236f8c7596785485de47326518045a5e3acdd46f66749",
+    "challenges/paging/validation.json": "612d815690bad98808a3aaf3306420567a025dd4d953c439f6f2903ab6b51eb5"
+  },
+  "limitations": [
+    "Uses existing local Python dependencies",
+    "No model training or GPU evaluation rerun",
+    "Acceptance records and reader-facing documents can be updated after these source checks"
+  ]
+}

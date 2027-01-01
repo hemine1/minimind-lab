@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="MiniMind-CSLab 本地领域适配实验，比较基座模型与 LoRA 适配模型在计算机系统选择题上的候选似然和贪心输出。">
+  <title>MiniMind-CSLab · 领域适配实验</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23294ee8'/%3E%3Cpath d='M10 28V12l10 12 10-12v16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <style nonce="__CSP_NONCE__">
+    :root { --ink:#182139; --muted:#687187; --blue:#294ee8; --line:#e5e8ef; --paper:#fff; --wash:#f5f6fa; --radius:22px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 90% 0%,#e9edff 0,transparent 36%),var(--wash); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size:15px; line-height:1.65; }
+    button,input,select,textarea { font:inherit; }
+    button,select { cursor:pointer; }
+    button:disabled,select:disabled { cursor:wait; }
+    button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible { outline:3px solid #94a8ff; outline-offset:3px; }
+    [hidden] { display:none !important; }
+    .shell { width:min(1220px,calc(100% - 80px)); margin:auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:29px 0; border-bottom:1px solid #dde2ef; }
+    .brand { display:flex; gap:12px; align-items:center; font-size:19px; font-weight:760; letter-spacing:-.6px; }
+    .mark { width:36px; height:36px; display:grid; place-items:center; border-radius:11px; background:var(--blue); color:white; box-shadow:0 4px 12px #294ee820; }
+    .brand span:last-child { color:var(--muted); font-size:12px; letter-spacing:1.7px; font-weight:650; border-left:1px solid #cbd0df; padding-left:12px; }
+    .connection { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+    .dot { width:7px; height:7px; background:#a0a7b9; border-radius:50%; flex-shrink:0; }
+    .connection.online .dot { background:#17856e; box-shadow:0 0 0 4px #17856e0d; }
+    .connection.failed .dot { background:#bf4a42; }
+    .hero { padding:48px 0 35px; display:grid; grid-template-columns:1.2fr 1fr; align-items:end; gap:60px; }
+    .eyebrow { font-size:11px; letter-spacing:2.2px; font-weight:750; color:var(--blue); margin:0 0 14px; }
+    h1 { font-size:clamp(32px,3.6vw,48px); line-height:1.32; letter-spacing:-1.6px; font-weight:780; margin:0; }
+    h1 em { font-style:normal; color:var(--blue); }
+    .hero-copy { color:var(--muted); margin:0 0 17px; max-width:460px; line-height:1.9; font-size:14px; }
+    .tags { display:flex; gap:8px; flex-wrap:wrap; }
+    .tag { border:1px solid #dce1ee; border-radius:6px; padding:3px 9px; color:#5c6680; font-size:11px; background:#ffffff70; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:22px; align-items:start; padding-bottom:26px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 6px 24px #18213904; overflow:hidden; }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:23px 27px 19px; border-bottom:1px solid #eef0f5; }
+    .card-title { display:flex; align-items:center; gap:10px; }
+    .step { color:var(--blue); background:#eff2ff; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:11px; font-weight:750; }
+    h2 { margin:0; font-size:16px; font-weight:720; letter-spacing:-.3px; }
+    .head-note { color:#8a93a6; font-size:10px; letter-spacing:1.5px; white-space:nowrap; }
+    .editor { padding:23px 27px 25px; }
+    fieldset { border:0; margin:0; padding:0; min-width:0; }
+    .selectors { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:13px; }
+    label,.field-label { font-weight:650; font-size:12px; display:block; margin-bottom:8px; }
+    .select-wrap { position:relative; }
+    .select-wrap::after { content:"⌄"; position:absolute; right:12px; top:8px; color:var(--muted); pointer-events:none; }
+    select { width:100%; appearance:none; background:#f8f9fc; border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:10px 28px 10px 12px; font-size:12px; text-overflow:ellipsis; }
+    .source-line { font-size:11px; color:var(--muted); margin:11px 0 22px; min-height:19px; overflow-wrap:anywhere; }
+    .field-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .count { color:#939bad; font-size:10px; font-variant-numeric:tabular-nums; }
+    textarea { resize:vertical; width:100%; display:block; border:1px solid #dfe4ef; border-radius:11px; color:var(--ink); background:#fff; padding:12px 13px; line-height:1.75; font-size:13px; transition:border-color .15s,box-shadow .15s; }
+    textarea::placeholder { color:#a0a7b7; }
+    textarea:focus { border-color:#8fa3ff; box-shadow:0 0 0 3px #294ee809; }
+    #question { min-height:136px; max-height:400px; }
+    .options-label { margin-top:19px; }
+    .options { display:grid; gap:9px; }
+    .option-input { display:flex; align-items:flex-start; gap:10px; }
+    .option-letter { flex:0 0 29px; width:29px; height:33px; margin:7px 0 0; display:grid; place-items:center; border-radius:8px; background:#f0f3fa; color:#5d6883; font-size:12px; font-weight:750; }
+    .option-input textarea { min-height:49px; padding:11px 12px; max-height:200px; }
+    .form-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:24px; }
+    .quiet-button { padding:9px 0; border:0; color:var(--muted); font-size:12px; background:transparent; }
+    .quiet-button:hover { color:var(--blue); }
+    .run-button { display:flex; align-items:center; justify-content:center; gap:12px; min-width:168px; border:0; border-radius:11px; padding:12px 20px; color:white; background:var(--blue); font-size:13px; font-weight:650; box-shadow:0 5px 13px #294ee81f; transition:background .15s,transform .15s; }
+    .run-button:hover { background:#1f40cd; transform:translateY(-1px); }
+    .run-button:disabled { background:#8e9ee6; transform:none; }
+    .editor-note { font-size:10px; color:#8a93a6; margin:13px 0 0; text-align:right; }
+    .results { padding:25px 27px 26px; }
+    .empty { min-height:519px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 20px; }
+    .empty-icon { color:#a8b5e9; background:#f3f5ff; border:1px solid #e9edfc; padding:18px; width:84px; height:84px; border-radius:24px; margin-bottom:22px; }
+    .empty h3 { font-size:16px; margin:0 0 9px; font-weight:650; }
+    .empty p { font-size:12px; color:var(--muted); margin:0; line-height:1.9; max-width:270px; }
+    .empty small { font-size:10px; color:#939bad; display:block; margin-top:23px; }
+    .busy .empty-icon { animation:breathe 1.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity:.4; transform:scale(.95); } }
+    .summary { display:flex; align-items:center; gap:15px; margin-bottom:25px; }
+    .answer-letter { width:65px; height:65px; border-radius:17px; background:var(--blue); color:#fff; display:grid; place-items:center; font-size:34px; font-weight:700; flex-shrink:0; }
+    .summary-label { margin:0 0 3px; color:var(--muted); font-size:11px; }
+    .answer-text { margin:0; font-size:15px; line-height:1.7; font-weight:650; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .section-caption { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
+    h3 { font-size:12px; font-weight:650; margin:0; }
+    .tiny-label { font-size:10px; color:#8a93a6; }
+    .scores { display:grid; gap:14px; }
+    .score-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px; font-size:12px; }
+    .score-left { display:flex; align-items:center; gap:9px; color:var(--muted); min-width:0; }
+    .score-key { font-weight:750; color:#56627c; }
+    .log-score { color:#9aa2b3; font-size:10px; font-family:Consolas,"SFMono-Regular",monospace; }
+    .score-value { color:#56627c; font-size:12px; font-weight:650; font-variant-numeric:tabular-nums; }
+    progress { appearance:none; display:block; width:100%; height:7px; border:0; border-radius:7px; overflow:hidden; background:#edf0f7; color:#bbc5e7; }
+    progress::-webkit-progress-bar { background:#edf0f7; border-radius:7px; }
+    progress::-webkit-progress-value { background:#bbc5e7; border-radius:7px; transition:width .4s; }
+    progress::-moz-progress-bar { background:#bbc5e7; border-radius:7px; }
+    .score.chosen .score-key,.score.chosen .score-value { color:var(--blue); }
+    .score.chosen progress { color:var(--blue); }
+    .score.chosen progress::-webkit-progress-value { background:var(--blue); }
+    .score.chosen progress::-moz-progress-bar { background:var(--blue); }
+    .explanation { margin:18px 0 23px; border-radius:10px; background:#f7f8fc; padding:11px 13px; color:#778199; font-size:10px; line-height:1.9; }
+    .raw-section { border-top:1px solid #edf0f5; padding-top:19px; }
+    .generation-label { color:#637399; background:#f0f3fa; border-radius:5px; padding:2px 6px; font-size:10px; }
+    pre { padding:13px 15px; margin:0; min-height:55px; border:1px solid #e8ebf3; border-radius:10px; background:#fbfcfe; color:#384564; font:13px/1.8 Consolas,"SFMono-Regular","Microsoft YaHei",monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .raw-note { color:#8b94a7; font-size:10px; line-height:1.8; margin:8px 0 18px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; border-top:1px solid #edf0f5; padding-top:16px; }
+    .metric-label { color:#8a93a6; font-size:10px; display:block; margin-bottom:5px; }
+    .metric-value { font-size:14px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .metric-value small { font-size:10px; font-weight:400; color:#8a93a6; }
+    .load-note { font-size:10px; margin:11px 0 0; color:#8a93a6; }
+    .alert { border:1px solid #f0d4cd; border-radius:11px; padding:12px 14px; background:#fff7f4; color:#a24333; font-size:12px; line-height:1.8; margin-bottom:18px; overflow-wrap:anywhere; }
+    .limitations { display:grid; grid-template-columns:170px minmax(0,1fr); gap:26px; padding:22px 27px; border:1px solid #e0e5f0; background:#eef1f8a6; border-radius:16px; }
+    .limitations h2 { font-size:12px; line-height:1.9; }
+    .limitations h2 span { display:block; font-size:9px; color:#8791a9; letter-spacing:1.5px; font-weight:500; }
+    .limitations p { margin:0; color:#727c92; font-size:11px; line-height:1.9; }
+    footer { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding:25px 0 30px; color:#969eb0; font-size:10px; }
+    footer p { margin:0; max-width:760px; }
+    footer .local { white-space:nowrap; letter-spacing:1px; }
+    noscript { display:block; padding:20px; text-align:center; background:#fff0e9; color:#983b27; }
+    @media (max-width:1000px) { .shell { width:calc(100% - 44px); } .hero { gap:30px; } .card-head { padding:20px; } .editor,.results { padding:21px 20px; } .head-note { display:none; } .log-score { font-size:9px; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:13px; } }
+    @media (max-width:740px) { .shell { width:calc(100% - 32px); } .topbar { padding:22px 0; gap:12px; } .brand { font-size:17px; gap:9px; } .brand span:last-child { font-size:10px; padding-left:9px; letter-spacing:1px; } .connection { font-size:10px; gap:6px; } .connection .address { display:none; } .hero { grid-template-columns:1fr; padding:32px 0 26px; gap:21px; } h1 { font-size:36px; } .hero-copy { margin:0 0 13px; font-size:13px; } .eyebrow { margin-bottom:10px; } .workspace { grid-template-columns:1fr; gap:17px; } .head-note { display:block; } .empty { min-height:280px; } .limitations { grid-template-columns:1fr; gap:10px; padding:19px 21px; } .limitations h2 span { display:inline; margin-left:10px; } footer { flex-direction:column; gap:12px; } .metrics { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media (max-width:380px) { .selectors { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .brand span:last-child { display:none; } .run-button { min-width:150px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <noscript>请启用 JavaScript 以使用本地交互演示。</noscript>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V5l8 10 8-10v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>MiniMind<span>CS LAB</span></div>
+      <div id="connection" class="connection" role="status"><span class="dot"></span><span id="connection-text">正在连接</span><span class="address">· 127.0.0.1</span></div>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">MINIMIND-CSLAB · DOMAIN ADAPTATION</p><h1 id="page-title">MiniMind 领域适配实验<br><em>比较基座与 LoRA</em></h1></div>
+      <div><p class="hero-copy">使用计算机系统四选一题目进行本地推理。<br>切换基座模型与 LoRA 适配模型，比较候选似然、贪心原始输出和推理耗时。</p><div class="tags"><span class="tag">仅本机访问</span><span class="tag">测试集选题</span><span class="tag">按需加载模型</span></div></div>
+    </section>
+    <main>
+      <div class="workspace">
+        <section class="card" aria-labelledby="editor-title">
+          <div class="card-head"><div class="card-title"><span class="step">01</span><h2 id="editor-title">题目与模型设置</h2></div><span class="head-note">QUESTION & MODEL</span></div>
+          <form id="predict-form" class="editor">
+            <div id="setup-error" class="alert" role="alert" hidden></div>
+            <fieldset id="editor-fields" disabled aria-label="题目与模型设置">
+              <div class="selectors">
+                <div><label for="example">从测试集开始</label><div class="select-wrap"><select id="example"><option value="">手动编辑题目</option></select></div></div>
+                <div><label for="model">选择模型</label><div class="select-wrap"><select id="model"><option value="">正在获取模型列表…</option></select></div></div>
+              </div>
+              <p id="source-line" class="source-line" aria-live="polite">选择测试题，或填写自己的题目与四个选项。</p>
+              <div class="field-top"><label for="question">题目</label><span id="question-count" class="count">0 / 2000</span></div>
+              <textarea id="question" name="question" rows="4" maxlength="2000" placeholder="输入计算机系统问题，或从上方选择一道测试题…" required></textarea>
+              <p class="field-label options-label">四个候选选项</p>
+              <div class="options">
+                <div class="option-input"><label class="option-letter" for="choice-A">A</label><textarea id="choice-A" rows="1" maxlength="500" placeholder="选项 A" required></textarea></div>
+                <div class="option-input"><label class="option-letter" for="choice-B">B</label><textarea id="choice-B" rows="1" maxlength="500" placeholder="选项 B" required></textarea></div>
+                <div class="option-input"><label class="option-letter" for="choice-C">C</label><textarea id="choice-C" rows="1" maxlength="500" placeholder="选项 C" required></textarea></div>
+                <div class="option-input"><label class="option-letter" for="choice-D">D</label><textarea id="choice-D" rows="1" maxlength="500" placeholder="选项 D" required></textarea></div>
+              </div>
+              <div class="form-actions"><button id="clear" class="quiet-button" type="button">清空编辑</button><button id="run" class="run-button" type="submit"><span id="run-text">运行推理</span><span aria-hidden="true">↗</span></button></div>
+              <p id="runtime-note" class="editor-note">首次运行与切换模型时需要加载权重</p>
+            </fieldset>
+          </form>
+        </section>
+        <section id="result-card" class="card" aria-labelledby="result-title" aria-busy="false">
+          <div class="card-head"><div class="card-title"><span class="step">02</span><h2 id="result-title">推理结果</h2></div><span class="head-note">INFERENCE RESULTS</span></div>
+          <div class="results">
+            <div id="predict-error" class="alert" role="alert" hidden></div>
+            <div id="empty" class="empty" role="status" aria-live="polite">
+              <svg class="empty-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 10v28h30M16 29v-8m8 8V13m8 16V18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3 id="empty-title">尚未运行推理</h3><p id="empty-copy">填写题目与四个选项后运行推理，<br>在此查看候选分数和模型输出。</p><small id="empty-note">分数来自实际模型推理</small>
+            </div>
+            <div id="result" hidden>
+              <div class="summary" role="status"><div id="answer-letter" class="answer-letter"></div><div><p id="summary-label" class="summary-label">似然排序选择</p><p id="answer-text" class="answer-text"></p></div></div>
+              <div class="section-caption"><h3>四项相对似然</h3><span class="tiny-label">仅在 A / B / C / D 内归一化</span></div>
+              <div id="scores" class="scores"></div>
+              <p class="explanation">将四个候选字母的对数似然取指数后，在四项之间归一化。百分比用于比较候选的相对偏好，未经置信度校准，不代表答对概率。最高分选项也可能错误。</p>
+              <div class="raw-section"><div class="section-caption"><h3>贪心原始输出</h3><span id="generation-label" class="generation-label"></span></div><pre id="raw-output" aria-label="模型贪心生成的原始文本"></pre><p class="raw-note">独立进行最多 6 个 token 的贪心生成，结果可能与似然排序不同。这里保留原始输出，不补写解释。</p></div>
+              <div class="metrics"><div><span class="metric-label">候选评分</span><span class="metric-value"><span id="latency">—</span> <small>ms</small></span></div><div><span class="metric-label">贪心生成</span><span class="metric-value"><span id="generation-latency">—</span> <small>ms</small></span></div><div><span class="metric-label">服务端总计</span><span class="metric-value"><span id="wall-latency">—</span> <small>ms</small></span></div><div><span class="metric-label">生成 token</span><span id="tokens" class="metric-value">—</span></div></div>
+              <p id="load-note" class="load-note"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="limitations" aria-labelledby="limitations-title"><h2 id="limitations-title">实验限制<span>LIMITATIONS</span></h2><p>本项目使用小规模合成计算机系统选择题，尚未经独立专家审题。测试题按题目家族与训练集隔离，仍可能共享模板与知识点。单题结果不能用于估计总体准确率，也不能证明开放域问答或复杂推理能力。本页不展示标准答案与参考解析，编辑后的题目仅用于当前推理。</p></aside>
+    </main>
+    <footer><p>基于 MiniMind 开源项目，模型架构、分词器与预训练成果归上游作者所有。MiniMind 上游代码保留 Apache-2.0 许可声明，权重许可以实际发布为准。来源与贡献边界见仓库 THIRD_PARTY_NOTICES.md。</p><span class="local">MINIMIND-CSLAB / LOCAL DEMO</span></footer>
+  </div>
+  <script nonce="__CSP_NONCE__">
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const labels = ["A", "B", "C", "D"];
+    const topics = { scheduling: "CPU 调度", processes_threads: "进程与线程", synchronization_deadlock: "同步与死锁", virtual_memory: "虚拟内存", page_replacement: "页面置换", files_io: "文件与 I/O", cpu_cache: "CPU 缓存", storage: "存储系统" };
+    let examples = [];
+    let busy = false;
+    let ready = false;
+    let ticker = null;
+
+    async function request(path, options = {}) {
+      const response = await fetch(path, { credentials: "same-origin", cache: "no-store", ...options });
+      let payload;
+      try { payload = await response.json(); } catch { throw new Error("服务返回了无法读取的数据，请查看服务终端。"); }
+      if (!response.ok) throw new Error(payload.error || "请求未能完成，请稍后重试。");
+      return payload;
+    }
+
+    function alertText(id, message) {
+      $(id).textContent = message;
+      $(id).hidden = !message;
+    }
+
+    function updateCount() { $("question-count").textContent = `${Array.from($("question").value).length} / 2000`; }
+
+    function resetResult() {
+      $("result").hidden = true;
+      $("empty").hidden = false;
+      $("empty-title").textContent = "尚未运行推理";
+      $("empty-copy").textContent = "填写题目与四个选项后运行推理，在此查看候选分数和模型输出。";
+      $("empty-note").textContent = "分数来自实际模型推理";
+      alertText("predict-error", "");
+    }
+
+    function customInput() {
+      $("example").value = "";
+      $("source-line").textContent = "自定义输入 · 仅用于当前推理";
+      updateCount();
+      resetResult();
+    }
+
+    $("example").addEventListener("change", () => {
+      const row = examples.find(item => item.id === $("example").value);
+      if (!row) { customInput(); return; }
+      $("question").value = row.question;
+      labels.forEach(key => { $("choice-" + key).value = row.choices[key]; });
+      $("source-line").textContent = `${topics[row.topic] || row.topic} · ${row.id} · 测试集`;
+      updateCount();
+      resetResult();
+    });
+    [$("question"), ...labels.map(key => $("choice-" + key))].forEach(field => field.addEventListener("input", customInput));
+    $("model").addEventListener("change", resetResult);
+    $("clear").addEventListener("click", () => {
+      $("question").value = "";
+      labels.forEach(key => { $("choice-" + key).value = ""; });
+      customInput();
+      $("question").focus();
+    });
+
+    function setBusy(value) {
+      busy = value;
+      $("editor-fields").disabled = value || !ready;
+      $("result-card").setAttribute("aria-busy", String(value));
+      $("result-card").classList.toggle("busy", value);
+      $("run-text").textContent = value ? "正在推理…" : "运行推理";
+      clearInterval(ticker);
+      if (value) {
+        $("empty-title").textContent = "模型正在计算";
+        $("empty-copy").textContent = "首次运行或切换模型时会先加载权重，请稍候。";
+        const start = performance.now();
+        const tick = () => { $("empty-note").textContent = `已等待 ${((performance.now() - start) / 1000).toFixed(0)} 秒`; };
+        tick();
+        ticker = setInterval(tick, 1000);
+      }
+    }
+
+    function renderResult(result, choices) {
+      $("answer-letter").textContent = result.prediction;
+      $("answer-text").textContent = choices[result.prediction];
+      $("summary-label").textContent = `${result.model === "base" ? "MiniMind 基座模型" : result.model} · 似然排序选择`;
+      $("scores").replaceChildren();
+      labels.forEach(key => {
+        const row = document.createElement("div");
+        row.className = "score" + (result.prediction === key ? " chosen" : "");
+        const top = document.createElement("div");
+        top.className = "score-top";
+        const left = document.createElement("span");
+        left.className = "score-left";
+        const letter = document.createElement("span");
+        letter.className = "score-key";
+        letter.textContent = key;
+        const log = document.createElement("span");
+        log.className = "log-score";
+        log.textContent = `log P = ${result.option_scores[key].toFixed(3)}`;
+        left.append(letter, log);
+        const score = document.createElement("span");
+        score.className = "score-value";
+        score.textContent = `${(result.option_probabilities[key] * 100).toFixed(1)}%`;
+        const bar = document.createElement("progress");
+        bar.max = 1;
+        bar.value = result.option_probabilities[key];
+        bar.setAttribute("aria-label", `选项 ${key} 的归一化相对似然`);
+        bar.textContent = score.textContent;
+        top.append(left, score);
+        row.append(top, bar);
+        $("scores").append(row);
+      });
+      $("raw-output").textContent = result.output || "（模型未生成可见文本）";
+      $("generation-label").textContent = labels.includes(result.generation_prediction) ? `解析为 ${result.generation_prediction}` : "未解析为 A–D";
+      $("latency").textContent = result.latency_ms.toFixed(1);
+      $("generation-latency").textContent = Number.isFinite(result.generation_latency_ms) ? result.generation_latency_ms.toFixed(1) : "—";
+      $("wall-latency").textContent = result.wall_time_ms.toFixed(1);
+      $("tokens").textContent = String(result.token_count);
+      $("load-note").textContent = result.load_time_ms > 0 ? `本次模型加载 ${result.load_time_ms.toFixed(1)} ms，已计入服务端总耗时。评分与生成耗时仅含模型执行。` : "模型已在内存中。服务端总耗时包含排队与处理，不含浏览器网络开销。";
+      $("empty").hidden = true;
+      $("result").hidden = false;
+    }
+
+    $("predict-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busy || !ready) return;
+      resetResult();
+      const choices = Object.fromEntries(labels.map(key => [key, $("choice-" + key).value.trim()]));
+      if (!$("question").value.trim() || labels.some(key => !choices[key])) { alertText("predict-error", "请填写题目与全部四个选项。"); return; }
+      if (new Set(Object.values(choices)).size !== 4) { alertText("predict-error", "四个选项必须互不相同。"); return; }
+      const payload = { model: $("model").value, question: $("question").value.trim(), choices };
+      setBusy(true);
+      try {
+        const result = await request("/api/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        renderResult(result, choices);
+      } catch (error) {
+        resetResult();
+        $("empty-title").textContent = "本次推理未完成";
+        $("empty-copy").textContent = "请根据提示检查配置或输入后重试。";
+        alertText("predict-error", error.message);
+      } finally { setBusy(false); }
+    });
+
+    async function initialize() {
+      const [modelsResponse, examplesResponse] = await Promise.allSettled([request("/api/models"), request("/api/examples")]);
+      if (modelsResponse.status === "fulfilled") {
+        const metadata = modelsResponse.value;
+        $("model").replaceChildren();
+        metadata.models.forEach(name => $("model").add(new Option(name === "base" ? "MiniMind · 基座模型" : `LoRA · ${name}`, name)));
+        ready = true;
+        $("connection").classList.add("online");
+        $("connection-text").textContent = "本地服务已连接";
+        $("runtime-note").textContent = `${metadata.device} · ${metadata.dtype} · 首次运行与切换模型需加载权重`;
+        if (!metadata.weights_available) alertText("setup-error", "基础权重不存在。服务可以浏览，但推理需要通过 --weights 指定已有的可信 MiniMind 权重。");
+      } else {
+        $("connection").classList.add("failed");
+        $("connection-text").textContent = "服务连接失败";
+        alertText("setup-error", modelsResponse.reason.message);
+      }
+      if (examplesResponse.status === "fulfilled") {
+        examples = examplesResponse.value.examples;
+        examples.forEach((row, index) => $("example").add(new Option(`${String(index + 1).padStart(2, "0")} · ${topics[row.topic] || row.topic} · ${row.id}`, row.id)));
+        $("source-line").textContent = examples.length ? `${examples.length} 道测试题可选 · 也可手动填写题目` : "暂无可用测试题，你仍可手动填写。";
+      } else { $("source-line").textContent = examplesResponse.reason.message; }
+      $("editor-fields").disabled = !ready;
+    }
+    initialize();
+  </script>
+</body>
+</html>

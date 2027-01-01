@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "ai_authored": true,
+  "human_independently_reviewed": false,
+  "network_sources_fetched": false,
+  "sources": [
+    {
+      "id": "paging-policy-spec-v1",
+      "title": "Synthetic FIFO/LRU paging policy specification",
+      "kind": "original_algorithm_specification",
+      "path": "README.md",
+      "verification_scope": "Cold-start fault counts under the explicitly specified policies.",
+      "provenance": "Original generated scenarios, numeric options and explanations."
+    },
+    {
+      "id": "paging-independent-reference-v1",
+      "title": "Independent naive paging reference",
+      "kind": "local_executable_reference",
+      "path": "../../minimind_lab/paging.py",
+      "symbol": "naive_reference",
+      "verification_scope": "Insertion-time FIFO and history-scan LRU, compared step by step.",
+      "limitations": "Independent implementation, not independent human authorship."
+    }
+  ]
+}

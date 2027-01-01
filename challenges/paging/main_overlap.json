@@ -1,0 +1,32 @@
+{
+  "scope": "Available main catalog/splits at challenge-build time only.",
+  "main_files": {
+    "families.json": {
+      "sha256": "e59773bc5d814c6936b57a0cf6d81f615926775b0f29f939cedc08a0c7e1cf90",
+      "bytes": 69656
+    },
+    "train.jsonl": {
+      "sha256": "029e4d0e72a0bf4991eb49c8e848f6f969745349317388e287de7918c75f83d8",
+      "bytes": 114926
+    },
+    "validation.jsonl": {
+      "sha256": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+      "bytes": 33064
+    },
+    "test.jsonl": {
+      "sha256": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+      "bytes": 48720
+    }
+  },
+  "main_rows_scanned": 384,
+  "distinct_main_questions": 288,
+  "paging_questions_scanned": 36,
+  "recognized_numeric_scene_families": 2,
+  "unrecognized_paging_questions": 30,
+  "exact_row_id_overlap": 0,
+  "exact_question_overlap": 0,
+  "recognized_canonical_scene_overlap": 0,
+  "no_detected_overlap": true,
+  "official_pretraining_overlap_checked": false,
+  "limitation": "Exact text and recognized numeric scenes only; no semantic guarantee."
+}
