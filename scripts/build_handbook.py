@@ -87,8 +87,15 @@ def markdown(source):
     return "\n".join(output)
 
 
+def chapter_paths(directory):
+    """Discover numbered chapters beyond chapter nine in numeric order."""
+    return sorted((path for path in Path(directory).glob("*.md")
+                   if re.fullmatch(r"[0-9]{2,}-.+\.md", path.name)),
+                  key=lambda path: (int(path.name.split("-", 1)[0]), path.name))
+
+
 def main():
-    paths = sorted((ROOT / "docs").glob("0[1-9]-*.md"))
+    paths = chapter_paths(ROOT / "docs")
     if not paths:
         raise SystemExit("No project chapters found")
     sections, links = [], []

@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "baseline_commit": "6c2886bd1e619792f8f2359016b159e7d82ac33c",
+  "selected_model": "qkvo-r8",
+  "weights_modified": false,
+  "training_performed": false,
+  "inference": {
+    "method": "shared prefill with unrestricted greedy decoding and KV cache",
+    "greedy_tokens": 6,
+    "timing_split": "validation",
+    "timing_repetitions": 3,
+    "paired_order": "alternate by row and repetition",
+    "warmups_per_implementation": 2,
+    "score_absolute_tolerance": 0.00001,
+    "equivalence_splits": ["validation", "test", "paging challenge"],
+    "require_identical_prediction_output_and_token_count": true
+  },
+  "calibration": {
+    "fit_split": "validation",
+    "temperature_grid": {"minimum": 0.25, "maximum": 8.0, "count": 121, "scale": "log"},
+    "criterion": "four-option conditional NLL",
+    "ece_equal_width_bins": 10,
+    "acceptance_minimum_families": 8,
+    "acceptance_minimum_empirical_accuracy": 0.8,
+    "acceptance_objective": "highest validation coverage among eligible thresholds",
+    "no_eligible_threshold": "abstain on all model candidates",
+    "statistical_risk_guarantee": false
+  },
+  "tool": {
+    "algorithms": ["FIFO", "LRU"],
+    "structured_inputs_only": true,
+    "independent_full_trace_crosscheck": true,
+    "language_model_result": false,
+    "maximum_references": 256,
+    "maximum_frames": 32
+  }
+}

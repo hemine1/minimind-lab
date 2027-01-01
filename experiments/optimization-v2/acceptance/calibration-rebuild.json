@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "recomputed_from_same_archived_predictions": true,
+  "model_execution_performed": false,
+  "training_performed": false,
+  "identical_except_provenance": {
+    "calibration.json": true,
+    "report.json": true,
+    "report.md": true
+  },
+  "files": {
+    "calibration.json": {
+      "before_sha256": "e34fdb31f73f0f0cdcb1dd7cf23a93c011bcf3ee696f1fc546c0a7012939cb17",
+      "after_sha256": "647628a099f6101b6cc39369d39c9593baf8ef23b1f839d0877f3e312a8c5702",
+      "byte_equal": false
+    },
+    "report.json": {
+      "before_sha256": "a631a9d46b352e9f55f1a9f9d02d40cce07d70381bab31f696bdd9c72260093b",
+      "after_sha256": "0fe069a5f7e6dd4d19a7578d57c694d4029e517fa47bf18b20d45f54a073400a",
+      "byte_equal": false
+    },
+    "report.md": {
+      "before_sha256": "73c1ed3990f44c00049393014272eb914b6c57c711e6c91bb4d0c47519018cbc",
+      "after_sha256": "73c1ed3990f44c00049393014272eb914b6c57c711e6c91bb4d0c47519018cbc",
+      "byte_equal": true
+    }
+  },
+  "reason": "Bind all historical calibration inputs to archived digests, and preserve replay digest consistency during numeric tolerance fallback"
+}

@@ -1,0 +1,1186 @@
+{
+  "accuracy_unchanged": true,
+  "adapter_metadata_sha256": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6",
+  "adapter_sha256": "5153d8203edda33d5a8ebac8132ddbbc701286bd0c1191918dd3deae61e7fceb",
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "calibrated": {
+    "accuracy": 0.2638888888888889,
+    "brier": 0.7497454144534962,
+    "correct_count": 19,
+    "count": 72,
+    "ece": 0.006764605176387439,
+    "ece_bins": [
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.0,
+        "mean_confidence": null,
+        "upper": 0.1,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.1,
+        "mean_confidence": null,
+        "upper": 0.2,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": 0.2638888888888889,
+        "count": 72,
+        "lower": 0.2,
+        "mean_confidence": 0.25712428371250146,
+        "upper": 0.3,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.3,
+        "mean_confidence": null,
+        "upper": 0.4,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.4,
+        "mean_confidence": null,
+        "upper": 0.5,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.5,
+        "mean_confidence": null,
+        "upper": 0.6,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.6,
+        "mean_confidence": null,
+        "upper": 0.7,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.7,
+        "mean_confidence": null,
+        "upper": 0.8,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.8,
+        "mean_confidence": null,
+        "upper": 0.9,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.9,
+        "mean_confidence": null,
+        "upper": 1.0,
+        "upper_inclusive": true
+      }
+    ],
+    "nll": 1.3857553646430514
+  },
+  "count": 72,
+  "decisions": [
+    {
+      "confidence": 0.25686188980200053,
+      "family_id": "cpu_cache.003",
+      "id": "cpu_cache.003.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24895908026649927,
+        "B": 0.2528796153125454,
+        "C": 0.25686188980200053,
+        "D": 0.24129941461895482
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558430525405639,
+      "family_id": "cpu_cache.003",
+      "id": "cpu_cache.003.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2558430525405639,
+        "B": 0.2558430525405639,
+        "C": 0.24797158933219202,
+        "D": 0.24034230558668015
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25686188980200053,
+      "family_id": "cpu_cache.003",
+      "id": "cpu_cache.003.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25686188980200053,
+        "B": 0.2528796153125454,
+        "C": 0.24895908026649927,
+        "D": 0.24129941461895482
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2538449215797171,
+      "family_id": "cpu_cache.009",
+      "id": "cpu_cache.009.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2538449215797171,
+        "B": 0.2538449215797171,
+        "C": 0.2538449215797171,
+        "D": 0.23846523526084865
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25292573926158857,
+      "family_id": "cpu_cache.009",
+      "id": "cpu_cache.009.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25292573926158857,
+        "B": 0.25292573926158857,
+        "C": 0.2490044891299929,
+        "D": 0.24514403234682997
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25776496095620666,
+      "family_id": "cpu_cache.009",
+      "id": "cpu_cache.009.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25776496095620666,
+        "B": 0.2537686856462236,
+        "C": 0.2537686856462236,
+        "D": 0.2346976677513461
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25686188980200053,
+      "family_id": "cpu_cache.012",
+      "id": "cpu_cache.012.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2528796153125454,
+        "B": 0.24895908026649927,
+        "C": 0.25686188980200053,
+        "D": 0.24129941461895482
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2548783785082176,
+      "family_id": "cpu_cache.012",
+      "id": "cpu_cache.012.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2548783785082176,
+        "B": 0.24703659519960566,
+        "C": 0.2548783785082176,
+        "D": 0.24320664778395915
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2607656664988779,
+      "family_id": "cpu_cache.012",
+      "id": "cpu_cache.012.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2607656664988779,
+        "B": 0.25274275038108707,
+        "C": 0.25274275038108707,
+        "D": 0.2337488327389479
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.26190082670238723,
+      "family_id": "files_io.007",
+      "id": "files_io.007.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24603305776587092,
+        "B": 0.24603305776587092,
+        "C": 0.26190082670238723,
+        "D": 0.24603305776587092
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2598364046946651,
+      "family_id": "files_io.007",
+      "id": "files_io.007.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2518420789569146,
+        "B": 0.24988222834980323,
+        "C": 0.2598364046946651,
+        "D": 0.23843928799861713
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25193782802031,
+      "family_id": "files_io.007",
+      "id": "files_io.007.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25193782802031,
+        "B": 0.25193782802031,
+        "C": 0.25193782802031,
+        "D": 0.24418651593906998
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25195308526454024,
+      "family_id": "files_io.008",
+      "id": "files_io.008.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25195308526454024,
+        "B": 0.24804691473545976,
+        "C": 0.25195308526454024,
+        "D": 0.24804691473545976
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2549093692630194,
+      "family_id": "files_io.008",
+      "id": "files_io.008.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2549093692630194,
+        "B": 0.25095736579873856,
+        "C": 0.24706663246912106,
+        "D": 0.24706663246912106
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2529411163990108,
+      "family_id": "files_io.008",
+      "id": "files_io.008.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2529411163990108,
+        "B": 0.2490196278669964,
+        "C": 0.2490196278669964,
+        "D": 0.2490196278669964
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25887601974793284,
+      "family_id": "files_io.011",
+      "id": "files_io.011.v1",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.2509112419486509,
+        "B": 0.25887601974793284,
+        "C": 0.24319151460036745,
+        "D": 0.24702122370304877
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25728737242572863,
+      "family_id": "files_io.011",
+      "id": "files_io.011.v2",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.2513273168628225,
+        "B": 0.2552851462086519,
+        "C": 0.23610016450279703,
+        "D": 0.25728737242572863
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25932761084249517,
+      "family_id": "files_io.011",
+      "id": "files_io.011.v3",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.2553071088915616,
+        "B": 0.25932761084249517,
+        "C": 0.23983883312187548,
+        "D": 0.2455264471440677
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25787288950272114,
+      "family_id": "page_replacement.003",
+      "id": "page_replacement.003.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2499389747764833,
+        "B": 0.2422491609443123,
+        "C": 0.25787288950272114,
+        "D": 0.2499389747764833
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2598830512879334,
+      "family_id": "page_replacement.003",
+      "id": "page_replacement.003.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24992708794014623,
+        "B": 0.2441375331837091,
+        "C": 0.2598830512879334,
+        "D": 0.24605232758821133
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2669448721556879,
+      "family_id": "page_replacement.003",
+      "id": "page_replacement.003.v3",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24688364636791296,
+        "B": 0.2392878351084862,
+        "C": 0.2669448721556879,
+        "D": 0.24688364636791296
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25988698486083606,
+      "family_id": "page_replacement.007",
+      "id": "page_replacement.007.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.2479858933528433,
+        "B": 0.2441412284334774,
+        "C": 0.2479858933528433,
+        "D": 0.25988698486083606
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25292573926158857,
+      "family_id": "page_replacement.007",
+      "id": "page_replacement.007.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25292573926158857,
+        "B": 0.2490044891299929,
+        "C": 0.24514403234682997,
+        "D": 0.25292573926158857
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25097274293249483,
+      "family_id": "page_replacement.007",
+      "id": "page_replacement.007.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25097274293249483,
+        "B": 0.24708177120251548,
+        "C": 0.25097274293249483,
+        "D": 0.25097274293249483
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2598557630174469,
+      "family_id": "page_replacement.009",
+      "id": "page_replacement.009.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2518608416867184,
+        "B": 0.24032729403407713,
+        "C": 0.2598557630174469,
+        "D": 0.24795610126175752
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25884504032469047,
+      "family_id": "page_replacement.009",
+      "id": "page_replacement.009.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.25088121566205945,
+        "B": 0.23939252835119063,
+        "C": 0.25884504032469047,
+        "D": 0.25088121566205945
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.26188509581815905,
+      "family_id": "page_replacement.009",
+      "id": "page_replacement.009.v3",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.249892504147667,
+        "B": 0.2422041200664365,
+        "C": 0.26188509581815905,
+        "D": 0.2460182799677374
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25195308526454024,
+      "family_id": "processes_threads.004",
+      "id": "processes_threads.004.v1",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.24804691473545976,
+        "B": 0.25195308526454024,
+        "C": 0.25195308526454024,
+        "D": 0.24804691473545976
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25292573926158857,
+      "family_id": "processes_threads.004",
+      "id": "processes_threads.004.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25292573926158857,
+        "B": 0.24514403234682997,
+        "C": 0.25292573926158857,
+        "D": 0.2490044891299929
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25585878646283416,
+      "family_id": "processes_threads.004",
+      "id": "processes_threads.004.v3",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.25189206364918787,
+        "B": 0.25189206364918787,
+        "C": 0.25585878646283416,
+        "D": 0.2403570862387901
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2596235884695311,
+      "family_id": "processes_threads.005",
+      "id": "processes_threads.005.v1",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.25163581039867894,
+        "B": 0.2596235884695311,
+        "C": 0.2596235884695311,
+        "D": 0.2291170126622589
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25626910997800717,
+      "family_id": "processes_threads.005",
+      "id": "processes_threads.005.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25626910997800717,
+        "B": 0.25626910997800717,
+        "C": 0.2522960256878952,
+        "D": 0.2351657543560905
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2621690794071371,
+      "family_id": "processes_threads.005",
+      "id": "processes_threads.005.v3",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.25810452456931443,
+        "B": 0.2621690794071371,
+        "C": 0.25016348318129566,
+        "D": 0.22956291284225286
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25097274293249483,
+      "family_id": "processes_threads.006",
+      "id": "processes_threads.006.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25097274293249483,
+        "B": 0.25097274293249483,
+        "C": 0.25097274293249483,
+        "D": 0.24708177120251548
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2568734183243216,
+      "family_id": "processes_threads.006",
+      "id": "processes_threads.006.v2",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.2528909651016944,
+        "B": 0.2568734183243216,
+        "C": 0.2470327522047589,
+        "D": 0.24320286436922509
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25633826043335606,
+      "family_id": "processes_threads.006",
+      "id": "processes_threads.006.v3",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.25236410406480353,
+        "B": 0.25633826043335606,
+        "C": 0.25236410406480353,
+        "D": 0.23893353143703688
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2549093692630194,
+      "family_id": "scheduling.006",
+      "id": "scheduling.006.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24706663246912106,
+        "B": 0.24706663246912106,
+        "C": 0.25095736579873856,
+        "D": 0.2549093692630194
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2539214286972828,
+      "family_id": "scheduling.006",
+      "id": "scheduling.006.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2539214286972828,
+        "B": 0.24610908763912176,
+        "C": 0.24998474183179775,
+        "D": 0.24998474183179775
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2539214286972828,
+      "family_id": "scheduling.006",
+      "id": "scheduling.006.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2539214286972828,
+        "B": 0.24610908763912176,
+        "C": 0.24998474183179775,
+        "D": 0.24998474183179775
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25782641860807276,
+      "family_id": "scheduling.009",
+      "id": "scheduling.009.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24989393364095422,
+        "B": 0.2384504572654605,
+        "C": 0.25382919048551256,
+        "D": 0.25782641860807276
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25585878646283416,
+      "family_id": "scheduling.009",
+      "id": "scheduling.009.v2",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.25189206364918787,
+        "B": 0.2403570862387901,
+        "C": 0.25189206364918787,
+        "D": 0.25585878646283416
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2549093692630194,
+      "family_id": "scheduling.009",
+      "id": "scheduling.009.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2549093692630194,
+        "B": 0.24706663246912106,
+        "C": 0.25095736579873856,
+        "D": 0.24706663246912106
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2578571546726192,
+      "family_id": "scheduling.011",
+      "id": "scheduling.011.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.2460490158564613,
+        "B": 0.25385945003154614,
+        "C": 0.24223437943937337,
+        "D": 0.2578571546726192
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25292573926158857,
+      "family_id": "scheduling.011",
+      "id": "scheduling.011.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25292573926158857,
+        "B": 0.2490044891299929,
+        "C": 0.24514403234682997,
+        "D": 0.25292573926158857
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25585878646283416,
+      "family_id": "scheduling.011",
+      "id": "scheduling.011.v3",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.25189206364918787,
+        "B": 0.25189206364918787,
+        "C": 0.2403570862387901,
+        "D": 0.25585878646283416
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2548783785082176,
+      "family_id": "storage.004",
+      "id": "storage.004.v1",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.24320664778395915,
+        "B": 0.2548783785082176,
+        "C": 0.24703659519960566,
+        "D": 0.2548783785082176
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558895318781671,
+      "family_id": "storage.004",
+      "id": "storage.004.v2",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24417149706988214,
+        "B": 0.25192233240103734,
+        "C": 0.24801663865091345,
+        "D": 0.2558895318781671
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558895318781671,
+      "family_id": "storage.004",
+      "id": "storage.004.v3",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.24417149706988214,
+        "B": 0.2558895318781671,
+        "C": 0.24801663865091345,
+        "D": 0.25192233240103734
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2539214286972828,
+      "family_id": "storage.008",
+      "id": "storage.008.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2539214286972828,
+        "B": 0.24610908763912176,
+        "C": 0.24998474183179775,
+        "D": 0.24998474183179775
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.256345339467106,
+      "family_id": "storage.008",
+      "id": "storage.008.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.256345339467106,
+        "B": 0.24270288935614098,
+        "C": 0.24460643170964702,
+        "D": 0.256345339467106
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25689675050225425,
+      "family_id": "storage.008",
+      "id": "storage.008.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25689675050225425,
+        "B": 0.24899286841576226,
+        "C": 0.24705519054099173,
+        "D": 0.24705519054099173
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.27310439344534104,
+      "family_id": "storage.012",
+      "id": "storage.012.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24480919791498115,
+        "B": 0.23727721072469665,
+        "C": 0.27310439344534104,
+        "D": 0.24480919791498115
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2608110031612169,
+      "family_id": "storage.012",
+      "id": "storage.012.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2567675033440244,
+        "B": 0.24121074674737933,
+        "C": 0.2608110031612169,
+        "D": 0.24121074674737933
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2668805212850628,
+      "family_id": "storage.012",
+      "id": "storage.012.v3",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.25465917242753877,
+        "B": 0.23923015314369922,
+        "C": 0.2668805212850628,
+        "D": 0.23923015314369922
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558430525405639,
+      "family_id": "synchronization_deadlock.004",
+      "id": "synchronization_deadlock.004.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2558430525405639,
+        "B": 0.24797158933219202,
+        "C": 0.2558430525405639,
+        "D": 0.24034230558668015
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25686188980200053,
+      "family_id": "synchronization_deadlock.004",
+      "id": "synchronization_deadlock.004.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25686188980200053,
+        "B": 0.24895908026649927,
+        "C": 0.2528796153125454,
+        "D": 0.24129941461895482
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2568157825420336,
+      "family_id": "synchronization_deadlock.004",
+      "id": "synchronization_deadlock.004.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2568157825420336,
+        "B": 0.25283422287938784,
+        "C": 0.25283422287938784,
+        "D": 0.23751577169919072
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25292573926158857,
+      "family_id": "synchronization_deadlock.011",
+      "id": "synchronization_deadlock.011.v1",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25292573926158857,
+        "B": 0.2490044891299929,
+        "C": 0.24514403234682997,
+        "D": 0.25292573926158857
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25687726131687805,
+      "family_id": "synchronization_deadlock.011",
+      "id": "synchronization_deadlock.011.v2",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.25687726131687805,
+        "B": 0.25289474851417365,
+        "C": 0.24511399508447415,
+        "D": 0.24511399508447415
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2578571546726192,
+      "family_id": "synchronization_deadlock.011",
+      "id": "synchronization_deadlock.011.v3",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.25385945003154614,
+        "B": 0.2578571546726192,
+        "C": 0.2460490158564613,
+        "D": 0.24223437943937337
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558895318781671,
+      "family_id": "synchronization_deadlock.012",
+      "id": "synchronization_deadlock.012.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24801663865091345,
+        "B": 0.25192233240103734,
+        "C": 0.24417149706988214,
+        "D": 0.2558895318781671
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2548939939988616,
+      "family_id": "synchronization_deadlock.012",
+      "id": "synchronization_deadlock.012.v2",
+      "prediction": "B",
+      "probabilities": {
+        "A": 0.2509422289059572,
+        "B": 0.2548939939988616,
+        "C": 0.24322154818922403,
+        "D": 0.2509422289059572
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2549093692630194,
+      "family_id": "synchronization_deadlock.012",
+      "id": "synchronization_deadlock.012.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2549093692630194,
+        "B": 0.25095736579873856,
+        "C": 0.24706663246912106,
+        "D": 0.24706663246912106
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.26391416931634204,
+      "family_id": "virtual_memory.001",
+      "id": "virtual_memory.001.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24408070628315948,
+        "B": 0.2479244181173391,
+        "C": 0.26391416931634204,
+        "D": 0.24408070628315948
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2629036434706848,
+      "family_id": "virtual_memory.001",
+      "id": "virtual_memory.001.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.24314612265407906,
+        "B": 0.24697511693761806,
+        "C": 0.2629036434706848,
+        "D": 0.24697511693761806
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25788838226290484,
+      "family_id": "virtual_memory.001",
+      "id": "virtual_memory.001.v3",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.246078813431274,
+        "B": 0.24995399087454712,
+        "C": 0.25788838226290484,
+        "D": 0.246078813431274
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2558895318781671,
+      "family_id": "virtual_memory.004",
+      "id": "virtual_memory.004.v1",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24417149706988214,
+        "B": 0.25192233240103734,
+        "C": 0.24801663865091345,
+        "D": 0.2558895318781671
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25887601974793284,
+      "family_id": "virtual_memory.004",
+      "id": "virtual_memory.004.v2",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24702122370304877,
+        "B": 0.2509112419486509,
+        "C": 0.24319151460036745,
+        "D": 0.25887601974793284
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.25687726131687805,
+      "family_id": "virtual_memory.004",
+      "id": "virtual_memory.004.v3",
+      "prediction": "D",
+      "probabilities": {
+        "A": 0.24511399508447415,
+        "B": 0.25289474851417365,
+        "C": 0.24511399508447415,
+        "D": 0.25687726131687805
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2588291866376502,
+      "family_id": "virtual_memory.007",
+      "id": "virtual_memory.007.v1",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.2548164120377745,
+        "B": 0.24697653523702898,
+        "C": 0.2588291866376502,
+        "D": 0.23937786608754635
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2578571546726192,
+      "family_id": "virtual_memory.007",
+      "id": "virtual_memory.007.v2",
+      "prediction": "C",
+      "probabilities": {
+        "A": 0.25385945003154614,
+        "B": 0.2460490158564613,
+        "C": 0.2578571546726192,
+        "D": 0.24223437943937337
+      },
+      "should_answer": false
+    },
+    {
+      "confidence": 0.2567999307031944,
+      "family_id": "virtual_memory.007",
+      "id": "virtual_memory.007.v3",
+      "prediction": "A",
+      "probabilities": {
+        "A": 0.2567999307031944,
+        "B": 0.24889902744875816,
+        "C": 0.2567999307031944,
+        "D": 0.237501111144853
+      },
+      "should_answer": false
+    }
+  ],
+  "dtype": "bfloat16",
+  "family_count": 24,
+  "limitations": [
+    "Probabilities are conditional on the four supplied A/B/C/D options and are not full vocabulary output probabilities.",
+    "Positive temperature preserves the original score argmax and does not improve accuracy.",
+    "Validation was already used for model selection and is reused for temperature and refusal selection. This is adaptive.",
+    "Family-disjoint validation and test prevent shared families. Variants within one family are dependent, and distinct observed families do not prove independence.",
+    "The refusal requirement is row-weighted empirical accuracy at least 0.8 across at least 8 distinct accepted validation families. It provides no population or deployment risk guarantee.",
+    "Model identity inherits historical prediction metadata and the archived adapter.json sidecar, including its loading config. Calibration does not rerun the model or verify a newly loaded checkpoint and sidecar."
+  ],
+  "model": "qkvo-r8",
+  "provenance": {
+    "artifact_sha256": "e34fdb31f73f0f0cdcb1dd7cf23a93c011bcf3ee696f1fc546c0a7012939cb17",
+    "fresh_model_execution": false,
+    "input_sha256": {
+      "data/test.jsonl": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+      "data/validation.jsonl": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+      "experiments/local-3060-v1/artifact-manifest.json": "c6327b98b3f9c19d34dd09526f709d3b89219afda7b0491b7b921dda923d78eb",
+      "experiments/local-3060-v1/selection.json": "96951971778428dbff5c6e7c1bb361ee0c3e505ea90bccfc7d39f7796bdbafb8",
+      "experiments/local-3060-v1/test/qkvo-r8-likelihood.jsonl": "70ed2951f1b16ecce847571af3439dcca4214aa93efd6bba5d872cfc4a271c49",
+      "experiments/local-3060-v1/test/qkvo-r8-metadata.json": "aa051d8edd6cb2454d784ed8acc1453d4e21d6460ee85ab8e6cf4195ea1b751b",
+      "experiments/local-3060-v1/training/qkvo-r8/adapter.json": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6",
+      "experiments/local-3060-v1/training/qkvo-r8/manifest.json": "d9c25e0de3955a1bd3a9e4d596ad04692c4577c677915e018039252a353ba177",
+      "experiments/local-3060-v1/validation/qkvo-r8-likelihood.jsonl": "4fe47d6ec43f6bb875e13e7afd261f72fca335ff14c7f56ca7fcc397093ce370",
+      "experiments/local-3060-v1/validation/qkvo-r8-metadata.json": "7a77e16cba716afae789f2e471c3fbade725bb1300467f12ee26d49763c4d51c"
+    },
+    "selected_before_test": "qkvo-r8",
+    "source_sha256": {
+      "minimind_lab/calibration.py": "1b19f50384bbded5ac3b6cbb4a0b630597a86bac56e90bc30c3d87682f6f8f2e",
+      "scripts/evaluate_calibration.py": "fff04f644a1bddae12bb867de82041da74a78191130c2201598055af4ea910ef",
+      "tests/test_calibration.py": "982f6ff947f2de5c47167dc43ce19d552c50829e1b93074ee7f94e6b4c0678cc"
+    },
+    "test_used_for_selection": false
+  },
+  "raw": {
+    "accuracy": 0.2638888888888889,
+    "brier": 0.757415484197289,
+    "correct_count": 19,
+    "count": 72,
+    "ece": 0.04498818534096646,
+    "ece_bins": [
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.0,
+        "mean_confidence": null,
+        "upper": 0.1,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.1,
+        "mean_confidence": null,
+        "upper": 0.2,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": 0.2727272727272727,
+        "count": 33,
+        "lower": 0.2,
+        "mean_confidence": 0.28407343682579167,
+        "upper": 0.3,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": 0.2702702702702703,
+        "count": 37,
+        "lower": 0.3,
+        "mean_confidence": 0.32430773182998895,
+        "upper": 0.4,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": 0.0,
+        "count": 2,
+        "lower": 0.4,
+        "mean_confidence": 0.4326699257944345,
+        "upper": 0.5,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.5,
+        "mean_confidence": null,
+        "upper": 0.6,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.6,
+        "mean_confidence": null,
+        "upper": 0.7,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.7,
+        "mean_confidence": null,
+        "upper": 0.8,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.8,
+        "mean_confidence": null,
+        "upper": 0.9,
+        "upper_inclusive": false
+      },
+      {
+        "accuracy": null,
+        "count": 0,
+        "lower": 0.9,
+        "mean_confidence": null,
+        "upper": 1.0,
+        "upper_inclusive": true
+      }
+    ],
+    "nll": 1.4000073626914584
+  },
+  "refusal": {
+    "accepted_count": 0,
+    "accepted_family_count": 0,
+    "accuracy": null,
+    "correct_count": 0,
+    "coverage": 0.0,
+    "risk": null,
+    "threshold": null
+  },
+  "scope": "conditional_on_A_B_C_D",
+  "split": "test",
+  "temperature": 8.0,
+  "threshold": null,
+  "validation": {
+    "count": 48,
+    "family_count": 16,
+    "refusal": {
+      "accepted_count": 0,
+      "accepted_family_count": 0,
+      "accuracy": null,
+      "correct_count": 0,
+      "coverage": 0.0,
+      "qualifies": false,
+      "risk": null,
+      "threshold": null
+    }
+  }
+}

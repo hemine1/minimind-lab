@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:8765/",
+  "model": {
+    "id": "scheduling.006.v1",
+    "model": "qkvo-r8",
+    "candidate": "D",
+    "greedy": "D",
+    "policy": "建议暂不采信",
+    "temperature": 8,
+    "reference_answer": "A",
+    "single_case_only": true
+  },
+  "tool": {
+    "algorithm": "FIFO",
+    "frames": 3,
+    "references": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      5,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "faults": 9,
+    "hits": 3,
+    "selected_step": 12,
+    "policy_order": [
+      5,
+      3,
+      4
+    ],
+    "slider_keyboard_end_verified": true
+  },
+  "mobile": {
+    "requested_width": 390,
+    "requested_height": 844,
+    "actual_width": 390,
+    "actual_height": 844,
+    "document_width": 375,
+    "stacked_cards_verified": true
+  },
+  "console_errors": [],
+  "screenshots": [
+    "workbench-model.jpg",
+    "workbench-tool.jpg",
+    "workbench-mobile.jpg"
+  ],
+  "limitations": [
+    "Visual checks cover the observed desktop and one 390px layout, not all devices",
+    "Screenshots show live integration output and are not latency benchmarks"
+  ]
+}

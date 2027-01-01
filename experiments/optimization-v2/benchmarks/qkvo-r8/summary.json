@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "weights_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "adapter_sha256": "5153d8203edda33d5a8ebac8132ddbbc701286bd0c1191918dd3deae61e7fceb",
+  "adapter_metadata_sha256": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "cuda_runtime": "12.4",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 617.42, 6144 MiB",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cuda_determinism": "Seeded, bitwise determinism across hardware is not guaranteed",
+    "threads": 4,
+    "source_hashes": {
+      "minimind_lab/__init__.py": "b83c334054b11cef7cd73779dd27338046a04ead3d4fa80d3b8656abe3bcdf02",
+      "minimind_lab/__main__.py": "308ede60b73884f97247410d16570baeee21389fc74da891ee748b57c55ceb81",
+      "minimind_lab/assistant_demo.py": "8f93855df26b72ae8124c517395ca76fc0ea8af1646b68102f3f77a6d5c8763f",
+      "minimind_lab/assisted.py": "fb17b1c3814f9397f61430dc0df76aa5c552d66538ea37b9d9740b0c6c076940",
+      "minimind_lab/calibration.py": "1b19f50384bbded5ac3b6cbb4a0b630597a86bac56e90bc30c3d87682f6f8f2e",
+      "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+      "minimind_lab/demo.py": "18716ba10297d05e9e58e736111d9ce60ff90f397ca1f792700b7a613b39e3d3",
+      "minimind_lab/evaluate.py": "2b134ff00c5a5cf2e112d80161c48f896c3fd8f824a7f1a4fce9042fccff9d69",
+      "minimind_lab/fast_inference.py": "b6b1abac1595ccedd05327b7144ebf93bb739d55943783746214abde414cbb92",
+      "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+      "minimind_lab/metrics.py": "6d32448f0968a26d07611abd56453a2c1c95d01ff2e553656f5df395e32cd7aa",
+      "minimind_lab/paging.py": "bf56fe27be38b672bd492a98f2585f809246f262f2728e01fc443189e12ac0a2",
+      "minimind_lab/report.py": "84f162abc0da0b949c2a52458bd25bb9747c74265f0572fac2b4fafa80c9acb0",
+      "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+      "minimind_lab/training.py": "0257a4aa81caaace81165ebd2b898f4bb30117494807c86411c66a3eb29f6954",
+      "vendor/minimind/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+      "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+      "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+    }
+  },
+  "source_hashes": {
+    "minimind_lab/evaluate.py": "2b134ff00c5a5cf2e112d80161c48f896c3fd8f824a7f1a4fce9042fccff9d69",
+    "minimind_lab/fast_inference.py": "b6b1abac1595ccedd05327b7144ebf93bb739d55943783746214abde414cbb92",
+    "minimind_lab/runtime.py": "3047ee39ca18a50d35210163ecd302ef235b4df6ddf15c2c32c18ab82d8cc035",
+    "minimind_lab/lora.py": "62fdc50f03fd227fbcf2569dbaffb002d86edc826d7860b15f0eeaae1524dafd",
+    "minimind_lab/data.py": "5ee2e6778fcab61a8f373c13b5a2188a610912d1039c549c9309646b0551c51e",
+    "vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110",
+    "scripts/benchmark_inference.py": "025e970501a90306702c25c19b3bb0b73cd51347e63ccc4200a4b440f44f1117"
+  },
+  "input_hashes": {
+    "data/validation.jsonl": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+    "data/test.jsonl": "199d013990f7e9685066cabcadc5f6083c1b4bcdcd02e6ae7f2d3aef1d256076",
+    "challenges/paging/test.jsonl": "824792b5319527ed3ad236f8c7596785485de47326518045a5e3acdd46f66749"
+  },
+  "identity": {
+    "captured_before_loading": true,
+    "checked_after_loading": true,
+    "checked_after_benchmark": true,
+    "source_data_model_and_sidecar_bound": true
+  },
+  "protocol": {
+    "timing_split": "validation",
+    "repeats": 3,
+    "warmups_per_implementation": 2,
+    "order": "alternating paired rows and repetitions",
+    "greedy_tokens": 6,
+    "temperature": null,
+    "score_absolute_tolerance": 1e-05,
+    "wall_scope": "tokenization, synchronized scoring and greedy generation, parsing; no model loading",
+    "model_scope": "sum of synchronized prefill/scoring and decoding; no tokenization",
+    "equivalence_splits": [
+      "validation",
+      "test",
+      "challenge"
+    ],
+    "labels_used_for_optimization": false,
+    "weights_modified": false
+  },
+  "summaries": {
+    "reference": {
+      "count": 144,
+      "wall_p50_ms": 71.47900003474206,
+      "wall_p95_ms": 91.90365500689948,
+      "model_p50_ms": 70.36725000943989,
+      "serial_questions_per_second": 13.475943377228296,
+      "peak_allocated_bytes": 311130112
+    },
+    "shared_prefill": {
+      "count": 144,
+      "wall_p50_ms": 49.213499994948506,
+      "wall_p95_ms": 72.39998998702502,
+      "model_p50_ms": 47.213500016368926,
+      "serial_questions_per_second": 19.082922454693957,
+      "peak_allocated_bytes": 308233728
+    }
+  },
+  "wall_median_speedup": 1.4524266723984065,
+  "equivalence": {
+    "pairs": 336,
+    "all_equal": true,
+    "max_score_error": 0.0
+  },
+  "limitations": [
+    "Single local GPU with desktop load and power management uncontrolled",
+    "Latency reflects this fixed short single-request workload",
+    "Equal outputs do not establish answer correctness",
+    "No retraining, knowledge improvement, throughput batching, or cross-device guarantee"
+  ]
+}

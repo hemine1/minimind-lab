@@ -1,0 +1,1037 @@
+{
+  "adapter_metadata_sha256": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6",
+  "adapter_sha256": "5153d8203edda33d5a8ebac8132ddbbc701286bd0c1191918dd3deae61e7fceb",
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "dtype": "bfloat16",
+  "fit": {
+    "count": 48,
+    "family_count": 16,
+    "family_ids": [
+      "cpu_cache.002",
+      "cpu_cache.005",
+      "files_io.005",
+      "files_io.012",
+      "page_replacement.004",
+      "page_replacement.005",
+      "processes_threads.003",
+      "processes_threads.011",
+      "scheduling.003",
+      "scheduling.004",
+      "storage.001",
+      "storage.011",
+      "synchronization_deadlock.001",
+      "synchronization_deadlock.008",
+      "virtual_memory.005",
+      "virtual_memory.010"
+    ],
+    "grid": {
+      "maximum": 8.0,
+      "minimum": 0.25,
+      "points": 121,
+      "spacing": "log"
+    },
+    "ids": [
+      "cpu_cache.002.v1",
+      "cpu_cache.002.v2",
+      "cpu_cache.002.v3",
+      "cpu_cache.005.v1",
+      "cpu_cache.005.v2",
+      "cpu_cache.005.v3",
+      "files_io.005.v1",
+      "files_io.005.v2",
+      "files_io.005.v3",
+      "files_io.012.v1",
+      "files_io.012.v2",
+      "files_io.012.v3",
+      "page_replacement.004.v1",
+      "page_replacement.004.v2",
+      "page_replacement.004.v3",
+      "page_replacement.005.v1",
+      "page_replacement.005.v2",
+      "page_replacement.005.v3",
+      "processes_threads.003.v1",
+      "processes_threads.003.v2",
+      "processes_threads.003.v3",
+      "processes_threads.011.v1",
+      "processes_threads.011.v2",
+      "processes_threads.011.v3",
+      "scheduling.003.v1",
+      "scheduling.003.v2",
+      "scheduling.003.v3",
+      "scheduling.004.v1",
+      "scheduling.004.v2",
+      "scheduling.004.v3",
+      "storage.001.v1",
+      "storage.001.v2",
+      "storage.001.v3",
+      "storage.011.v1",
+      "storage.011.v2",
+      "storage.011.v3",
+      "synchronization_deadlock.001.v1",
+      "synchronization_deadlock.001.v2",
+      "synchronization_deadlock.001.v3",
+      "synchronization_deadlock.008.v1",
+      "synchronization_deadlock.008.v2",
+      "synchronization_deadlock.008.v3",
+      "virtual_memory.005.v1",
+      "virtual_memory.005.v2",
+      "virtual_memory.005.v3",
+      "virtual_memory.010.v1",
+      "virtual_memory.010.v2",
+      "virtual_memory.010.v3"
+    ],
+    "objective": "minimum mean conditional NLL",
+    "split": "validation",
+    "temperature_evaluations": [
+      {
+        "nll": 1.6746245002082818,
+        "temperature": 0.25
+      },
+      {
+        "nll": 1.6605772405191712,
+        "temperature": 0.257325559160873
+      },
+      {
+        "nll": 1.647175621586183,
+        "temperature": 0.2648657735898238
+      },
+      {
+        "nll": 1.6343937406481843,
+        "temperature": 0.2726269331663144
+      },
+      {
+        "nll": 1.6222064514457624,
+        "temperature": 0.2806155120773433
+      },
+      {
+        "nll": 1.610589359078345,
+        "temperature": 0.28883817421806823
+      },
+      {
+        "nll": 1.5995188142278993,
+        "temperature": 0.2973017787506803
+      },
+      {
+        "nll": 1.5889719067014678,
+        "temperature": 0.30601338582616383
+      },
+      {
+        "nll": 1.5789264582573213,
+        "temperature": 0.3149802624737183
+      },
+      {
+        "nll": 1.5693610146917496,
+        "temperature": 0.32420988866275247
+      },
+      {
+        "nll": 1.5602548371752682,
+        "temperature": 0.33370996354250865
+      },
+      {
+        "nll": 1.5515878928381213,
+        "temperature": 0.3434884118645223
+      },
+      {
+        "nll": 1.5433408446152515,
+        "temperature": 0.3535533905932738
+      },
+      {
+        "nll": 1.5354950403703091,
+        "temperature": 0.3639132957105468
+      },
+      {
+        "nll": 1.528032501326651,
+        "temperature": 0.3745767692191704
+      },
+      {
+        "nll": 1.5209359098406583,
+        "temperature": 0.38555270635198524
+      },
+      {
+        "nll": 1.5141885965589894,
+        "temperature": 0.3968502629920499
+      },
+      {
+        "nll": 1.5077745270066136,
+        "temperature": 0.408478863310275
+      },
+      {
+        "nll": 1.501678287656679,
+        "temperature": 0.42044820762685725
+      },
+      {
+        "nll": 1.4958850715364458,
+        "temperature": 0.43276828050307153
+      },
+      {
+        "nll": 1.4903806634257641,
+        "temperature": 0.4454493590701697
+      },
+      {
+        "nll": 1.4851514247059296,
+        "temperature": 0.4585020216023356
+      },
+      {
+        "nll": 1.4801842779172838,
+        "temperature": 0.47193715634084676
+      },
+      {
+        "nll": 1.4754666910837364,
+        "temperature": 0.485765970576803
+      },
+      {
+        "nll": 1.4709866618615217,
+        "temperature": 0.5
+      },
+      {
+        "nll": 1.4667327015680767,
+        "temperature": 0.514651118321746
+      },
+      {
+        "nll": 1.4626938191449979,
+        "temperature": 0.5297315471796477
+      },
+      {
+        "nll": 1.4588595051066964,
+        "temperature": 0.5452538663326288
+      },
+      {
+        "nll": 1.4552197155236908,
+        "temperature": 0.5612310241546865
+      },
+      {
+        "nll": 1.4517648560865313,
+        "temperature": 0.5776763484361366
+      },
+      {
+        "nll": 1.4484857662932011,
+        "temperature": 0.5946035575013605
+      },
+      {
+        "nll": 1.4453737037995624,
+        "temperature": 0.6120267716523277
+      },
+      {
+        "nll": 1.4424203289690465,
+        "temperature": 0.6299605249474366
+      },
+      {
+        "nll": 1.4396176896543895,
+        "temperature": 0.6484197773255048
+      },
+      {
+        "nll": 1.436958206240837,
+        "temperature": 0.6674199270850173
+      },
+      {
+        "nll": 1.4344346569769029,
+        "temperature": 0.6869768237290447
+      },
+      {
+        "nll": 1.4320401636155198,
+        "temperature": 0.7071067811865475
+      },
+      {
+        "nll": 1.4297681773852813,
+        "temperature": 0.7278265914210937
+      },
+      {
+        "nll": 1.4276124653084679,
+        "temperature": 0.7491535384383409
+      },
+      {
+        "nll": 1.4255670968796945,
+        "temperature": 0.7711054127039704
+      },
+      {
+        "nll": 1.4236264311163227,
+        "temperature": 0.7937005259840998
+      },
+      {
+        "nll": 1.4217851039892584,
+        "temperature": 0.81695772662055
+      },
+      {
+        "nll": 1.4200380162404205,
+        "temperature": 0.8408964152537145
+      },
+      {
+        "nll": 1.4183803215909891,
+        "temperature": 0.8655365610061431
+      },
+      {
+        "nll": 1.4168074153425756,
+        "temperature": 0.8908987181403394
+      },
+      {
+        "nll": 1.4153149233716376,
+        "temperature": 0.9170040432046712
+      },
+      {
+        "nll": 1.4138986915158436,
+        "temperature": 0.9438743126816935
+      },
+      {
+        "nll": 1.412554775349623,
+        "temperature": 0.971531941153606
+      },
+      {
+        "nll": 1.4112794303448364,
+        "temperature": 1.0
+      },
+      {
+        "nll": 1.4100691024113596,
+        "temperature": 1.029302236643492
+      },
+      {
+        "nll": 1.4089204188113682,
+        "temperature": 1.0594630943592955
+      },
+      {
+        "nll": 1.4078301794402461,
+        "temperature": 1.0905077326652577
+      },
+      {
+        "nll": 1.4067953484663034,
+        "temperature": 1.122462048309373
+      },
+      {
+        "nll": 1.4058130463208707,
+        "temperature": 1.1553526968722732
+      },
+      {
+        "nll": 1.4048805420298207,
+        "temperature": 1.189207115002721
+      },
+      {
+        "nll": 1.4039952458771634,
+        "temperature": 1.2240535433046553
+      },
+      {
+        "nll": 1.403154702391035,
+        "temperature": 1.2599210498948734
+      },
+      {
+        "nll": 1.4023565836421625,
+        "temperature": 1.2968395546510096
+      },
+      {
+        "nll": 1.4015986828447293,
+        "temperature": 1.3348398541700346
+      },
+      {
+        "nll": 1.4008789082494553,
+        "temperature": 1.3739536474580893
+      },
+      {
+        "nll": 1.4001952773186823,
+        "temperature": 1.4142135623730951
+      },
+      {
+        "nll": 1.3995459111732602,
+        "temperature": 1.4556531828421875
+      },
+      {
+        "nll": 1.3989290293010903,
+        "temperature": 1.4983070768766817
+      },
+      {
+        "nll": 1.3983429445172852,
+        "temperature": 1.542210825407941
+      },
+      {
+        "nll": 1.3977860581660406,
+        "temperature": 1.5874010519681996
+      },
+      {
+        "nll": 1.3972568555544742,
+        "temperature": 1.6339154532411002
+      },
+      {
+        "nll": 1.3967539016088826,
+        "temperature": 1.6817928305074292
+      },
+      {
+        "nll": 1.3962758367440775,
+        "temperature": 1.7310731220122864
+      },
+      {
+        "nll": 1.3958213729366853,
+        "temperature": 1.781797436280679
+      },
+      {
+        "nll": 1.3953892899935472,
+        "temperature": 1.8340080864093422
+      },
+      {
+        "nll": 1.3949784320066014,
+        "temperature": 1.8877486253633873
+      },
+      {
+        "nll": 1.394587703985896,
+        "temperature": 1.9430638823072122
+      },
+      {
+        "nll": 1.3942160686626475,
+        "temperature": 1.9999999999999998
+      },
+      {
+        "nll": 1.39386254345453,
+        "temperature": 2.058604473286984
+      },
+      {
+        "nll": 1.3935261975856594,
+        "temperature": 2.1189261887185906
+      },
+      {
+        "nll": 1.393206149354,
+        "temperature": 2.1810154653305154
+      },
+      {
+        "nll": 1.392901563539206,
+        "temperature": 2.2449240966187465
+      },
+      {
+        "nll": 1.3926116489441698,
+        "temperature": 2.3107053937445454
+      },
+      {
+        "nll": 1.3923356560638231,
+        "temperature": 2.378414230005442
+      },
+      {
+        "nll": 1.3920728748749949,
+        "temperature": 2.44810708660931
+      },
+      {
+        "nll": 1.3918226327413892,
+        "temperature": 2.5198420997897464
+      },
+      {
+        "nll": 1.3915842924279955,
+        "temperature": 2.5936791093020197
+      },
+      {
+        "nll": 1.3913572502194955,
+        "temperature": 2.669679708340069
+      },
+      {
+        "nll": 1.3911409341374597,
+        "temperature": 2.747907294916178
+      },
+      {
+        "nll": 1.3909348022513655,
+        "temperature": 2.82842712474619
+      },
+      {
+        "nll": 1.3907383410786933,
+        "temperature": 2.9113063656843745
+      },
+      {
+        "nll": 1.3905510640695704,
+        "temperature": 2.996614153753363
+      },
+      {
+        "nll": 1.390372510171645,
+        "temperature": 3.084421650815882
+      },
+      {
+        "nll": 1.3902022424710758,
+        "temperature": 3.1748021039363996
+      },
+      {
+        "nll": 1.390039846905714,
+        "temperature": 3.267830906482199
+      },
+      {
+        "nll": 1.3898849310467487,
+        "temperature": 3.363585661014858
+      },
+      {
+        "nll": 1.389737122945257,
+        "temperature": 3.4621462440245723
+      },
+      {
+        "nll": 1.3895960700402843,
+        "temperature": 3.5635948725613575
+      },
+      {
+        "nll": 1.3894614381252366,
+        "temperature": 3.6680161728186857
+      },
+      {
+        "nll": 1.3893329103695309,
+        "temperature": 3.775497250726775
+      },
+      {
+        "nll": 1.3892101863926012,
+        "temperature": 3.886127764614423
+      },
+      {
+        "nll": 1.3890929813874986,
+        "temperature": 4.0
+      },
+      {
+        "nll": 1.3889810252914707,
+        "temperature": 4.117208946573968
+      },
+      {
+        "nll": 1.38887406200103,
+        "temperature": 4.237852377437181
+      },
+      {
+        "nll": 1.3887718486291534,
+        "temperature": 4.362030930661032
+      },
+      {
+        "nll": 1.3886741548023718,
+        "temperature": 4.489848193237493
+      },
+      {
+        "nll": 1.3885807619956294,
+        "temperature": 4.621410787489092
+      },
+      {
+        "nll": 1.3884914629028917,
+        "temperature": 4.756828460010884
+      },
+      {
+        "nll": 1.3884060608415976,
+        "temperature": 4.896214173218621
+      },
+      {
+        "nll": 1.388324369189143,
+        "temperature": 5.039684199579494
+      },
+      {
+        "nll": 1.388246210849677,
+        "temperature": 5.1873582186040395
+      },
+      {
+        "nll": 1.3881714177495887,
+        "temperature": 5.339359416680139
+      },
+      {
+        "nll": 1.3880998303601408,
+        "temperature": 5.495814589832356
+      },
+      {
+        "nll": 1.388031297245787,
+        "temperature": 5.656854249492381
+      },
+      {
+        "nll": 1.3879656746367988,
+        "temperature": 5.82261273136875
+      },
+      {
+        "nll": 1.3879028260248827,
+        "temperature": 5.993228307506727
+      },
+      {
+        "nll": 1.3878426217805546,
+        "temperature": 6.168843301631765
+      },
+      {
+        "nll": 1.3877849387910928,
+        "temperature": 6.3496042078728
+      },
+      {
+        "nll": 1.3877296601179612,
+        "temperature": 6.535661812964399
+      },
+      {
+        "nll": 1.387676674672648,
+        "temperature": 6.727171322029717
+      },
+      {
+        "nll": 1.3876258769099261,
+        "temperature": 6.9242924880491445
+      },
+      {
+        "nll": 1.3875771665375904,
+        "temperature": 7.127189745122716
+      },
+      {
+        "nll": 1.3875304482417825,
+        "temperature": 7.3360323456373715
+      },
+      {
+        "nll": 1.3874856314270572,
+        "temperature": 7.550994501453549
+      },
+      {
+        "nll": 1.3874426299703928,
+        "temperature": 7.772255529228849
+      },
+      {
+        "nll": 1.3874013619883891,
+        "temperature": 8.0
+      }
+    ],
+    "tie_break": "smaller temperature",
+    "validated_rows_sha256": "6c7c221deb062bc4b4197848a12b358416aac9b94f263fca75f0e16a1294d868"
+  },
+  "limitations": [
+    "Probabilities are conditional on the four supplied A/B/C/D options and are not full vocabulary output probabilities.",
+    "Positive temperature preserves the original score argmax and does not improve accuracy.",
+    "Validation was already used for model selection and is reused for temperature and refusal selection. This is adaptive.",
+    "Family-disjoint validation and test prevent shared families. Variants within one family are dependent, and distinct observed families do not prove independence.",
+    "The refusal requirement is row-weighted empirical accuracy at least 0.8 across at least 8 distinct accepted validation families. It provides no population or deployment risk guarantee.",
+    "Model identity inherits historical prediction metadata and the archived adapter.json sidecar, including its loading config. Calibration does not rerun the model or verify a newly loaded checkpoint and sidecar."
+  ],
+  "model": "qkvo-r8",
+  "provenance": {
+    "fresh_model_execution": false,
+    "identity_origin": "historical validation prediction metadata and archived adapter.json sidecar, without model rerun",
+    "input_sha256": {
+      "data/validation.jsonl": "499d0edf669304787dbd98a0245b823d3984018c9b3f7b3230a2a55bc759271b",
+      "experiments/local-3060-v1/artifact-manifest.json": "c6327b98b3f9c19d34dd09526f709d3b89219afda7b0491b7b921dda923d78eb",
+      "experiments/local-3060-v1/selection.json": "96951971778428dbff5c6e7c1bb361ee0c3e505ea90bccfc7d39f7796bdbafb8",
+      "experiments/local-3060-v1/training/qkvo-r8/adapter.json": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6",
+      "experiments/local-3060-v1/training/qkvo-r8/manifest.json": "d9c25e0de3955a1bd3a9e4d596ad04692c4577c677915e018039252a353ba177",
+      "experiments/local-3060-v1/validation/qkvo-r8-likelihood.jsonl": "4fe47d6ec43f6bb875e13e7afd261f72fca335ff14c7f56ca7fcc397093ce370",
+      "experiments/local-3060-v1/validation/qkvo-r8-metadata.json": "7a77e16cba716afae789f2e471c3fbade725bb1300467f12ee26d49763c4d51c"
+    },
+    "source_sha256": {
+      "minimind_lab/calibration.py": "1b19f50384bbded5ac3b6cbb4a0b630597a86bac56e90bc30c3d87682f6f8f2e",
+      "scripts/evaluate_calibration.py": "ef0731ee547f6538cae28428515cecd263398d7d2dc87971bccdb7085afc3629",
+      "tests/test_calibration.py": "bba9f5dac05de16fe2f8a0589a477549bfc16aef3c0deecd10c0ea3c1e150a36"
+    },
+    "test_labels_used": false
+  },
+  "refusal": {
+    "candidate_rule": "0, 1, sorted unique validation confidences, and null",
+    "comparison": ">=",
+    "confidence": "max conditional option probability",
+    "minimum_accuracy": 0.8,
+    "minimum_families": 8,
+    "selected_validation": {
+      "accepted_count": 0,
+      "accepted_family_count": 0,
+      "accuracy": null,
+      "correct_count": 0,
+      "coverage": 0.0,
+      "qualifies": false,
+      "risk": null,
+      "threshold": null
+    },
+    "selection_split": "validation",
+    "threshold_evaluations": [
+      {
+        "accepted_count": 48,
+        "accepted_family_count": 16,
+        "accuracy": 0.3125,
+        "correct_count": 15,
+        "coverage": 1.0,
+        "qualifies": false,
+        "risk": 0.6875,
+        "threshold": 0.0
+      },
+      {
+        "accepted_count": 48,
+        "accepted_family_count": 16,
+        "accuracy": 0.3125,
+        "correct_count": 15,
+        "coverage": 1.0,
+        "qualifies": false,
+        "risk": 0.6875,
+        "threshold": 0.25
+      },
+      {
+        "accepted_count": 46,
+        "accepted_family_count": 16,
+        "accuracy": 0.32608695652173914,
+        "correct_count": 15,
+        "coverage": 0.9583333333333334,
+        "qualifies": false,
+        "risk": 0.6739130434782609,
+        "threshold": 0.25195308526454024
+      },
+      {
+        "accepted_count": 43,
+        "accepted_family_count": 16,
+        "accuracy": 0.3023255813953488,
+        "correct_count": 13,
+        "coverage": 0.8958333333333334,
+        "qualifies": false,
+        "risk": 0.6976744186046512,
+        "threshold": 0.25244037506176276
+      },
+      {
+        "accepted_count": 42,
+        "accepted_family_count": 16,
+        "accuracy": 0.30952380952380953,
+        "correct_count": 13,
+        "coverage": 0.875,
+        "qualifies": false,
+        "risk": 0.6904761904761905,
+        "threshold": 0.25292573926158857
+      },
+      {
+        "accepted_count": 39,
+        "accepted_family_count": 15,
+        "accuracy": 0.28205128205128205,
+        "correct_count": 11,
+        "coverage": 0.8125,
+        "qualifies": false,
+        "risk": 0.717948717948718,
+        "threshold": 0.2533710401978124
+      },
+      {
+        "accepted_count": 38,
+        "accepted_family_count": 15,
+        "accuracy": 0.2631578947368421,
+        "correct_count": 10,
+        "coverage": 0.7916666666666666,
+        "qualifies": false,
+        "risk": 0.7368421052631579,
+        "threshold": 0.2534245506785592
+      },
+      {
+        "accepted_count": 37,
+        "accepted_family_count": 15,
+        "accuracy": 0.24324324324324326,
+        "correct_count": 9,
+        "coverage": 0.7708333333333334,
+        "qualifies": false,
+        "risk": 0.7567567567567568,
+        "threshold": 0.2539059321396022
+      },
+      {
+        "accepted_count": 36,
+        "accepted_family_count": 15,
+        "accuracy": 0.25,
+        "correct_count": 9,
+        "coverage": 0.75,
+        "qualifies": false,
+        "risk": 0.75,
+        "threshold": 0.2539214286972828
+      },
+      {
+        "accepted_count": 34,
+        "accepted_family_count": 15,
+        "accuracy": 0.23529411764705882,
+        "correct_count": 8,
+        "coverage": 0.7083333333333334,
+        "qualifies": false,
+        "risk": 0.7647058823529411,
+        "threshold": 0.2543168704129918
+      },
+      {
+        "accepted_count": 33,
+        "accepted_family_count": 15,
+        "accuracy": 0.24242424242424243,
+        "correct_count": 8,
+        "coverage": 0.6875,
+        "qualifies": false,
+        "risk": 0.7575757575757576,
+        "threshold": 0.25437024566597166
+      },
+      {
+        "accepted_count": 32,
+        "accepted_family_count": 15,
+        "accuracy": 0.25,
+        "correct_count": 8,
+        "coverage": 0.6666666666666666,
+        "qualifies": false,
+        "risk": 0.75,
+        "threshold": 0.2543854984570657
+      },
+      {
+        "accepted_count": 31,
+        "accepted_family_count": 14,
+        "accuracy": 0.25806451612903225,
+        "correct_count": 8,
+        "coverage": 0.6458333333333334,
+        "qualifies": false,
+        "risk": 0.7419354838709677,
+        "threshold": 0.2548939939988616
+      },
+      {
+        "accepted_count": 30,
+        "accepted_family_count": 13,
+        "accuracy": 0.26666666666666666,
+        "correct_count": 8,
+        "coverage": 0.625,
+        "qualifies": false,
+        "risk": 0.7333333333333333,
+        "threshold": 0.2549093692630194
+      },
+      {
+        "accepted_count": 27,
+        "accepted_family_count": 12,
+        "accuracy": 0.2962962962962963,
+        "correct_count": 8,
+        "coverage": 0.5625,
+        "qualifies": false,
+        "risk": 0.7037037037037037,
+        "threshold": 0.2553693142770748
+      },
+      {
+        "accepted_count": 26,
+        "accepted_family_count": 12,
+        "accuracy": 0.3076923076923077,
+        "correct_count": 8,
+        "coverage": 0.5416666666666666,
+        "qualifies": false,
+        "risk": 0.6923076923076923,
+        "threshold": 0.2558430525405639
+      },
+      {
+        "accepted_count": 25,
+        "accepted_family_count": 12,
+        "accuracy": 0.32,
+        "correct_count": 8,
+        "coverage": 0.5208333333333334,
+        "qualifies": false,
+        "risk": 0.68,
+        "threshold": 0.2558895318781671
+      },
+      {
+        "accepted_count": 24,
+        "accepted_family_count": 12,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 8,
+        "coverage": 0.5,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.25626910997800717
+      },
+      {
+        "accepted_count": 23,
+        "accepted_family_count": 11,
+        "accuracy": 0.30434782608695654,
+        "correct_count": 7,
+        "coverage": 0.4791666666666667,
+        "qualifies": false,
+        "risk": 0.6956521739130435,
+        "threshold": 0.25639993003074096
+      },
+      {
+        "accepted_count": 22,
+        "accepted_family_count": 10,
+        "accuracy": 0.2727272727272727,
+        "correct_count": 6,
+        "coverage": 0.4583333333333333,
+        "qualifies": false,
+        "risk": 0.7272727272727273,
+        "threshold": 0.25686188980200053
+      },
+      {
+        "accepted_count": 21,
+        "accepted_family_count": 10,
+        "accuracy": 0.2857142857142857,
+        "correct_count": 6,
+        "coverage": 0.4375,
+        "qualifies": false,
+        "risk": 0.7142857142857143,
+        "threshold": 0.2568928767814638
+      },
+      {
+        "accepted_count": 20,
+        "accepted_family_count": 9,
+        "accuracy": 0.3,
+        "correct_count": 6,
+        "coverage": 0.4166666666666667,
+        "qualifies": false,
+        "risk": 0.7,
+        "threshold": 0.25689675050225425
+      },
+      {
+        "accepted_count": 19,
+        "accepted_family_count": 9,
+        "accuracy": 0.3157894736842105,
+        "correct_count": 6,
+        "coverage": 0.3958333333333333,
+        "qualifies": false,
+        "risk": 0.6842105263157895,
+        "threshold": 0.25782641860807276
+      },
+      {
+        "accepted_count": 18,
+        "accepted_family_count": 9,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 6,
+        "coverage": 0.375,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.2578571546726192
+      },
+      {
+        "accepted_count": 16,
+        "accepted_family_count": 8,
+        "accuracy": 0.375,
+        "correct_count": 6,
+        "coverage": 0.3333333333333333,
+        "qualifies": false,
+        "risk": 0.625,
+        "threshold": 0.2583599491432329
+      },
+      {
+        "accepted_count": 15,
+        "accepted_family_count": 8,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 5,
+        "coverage": 0.3125,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.25878163335747983
+      },
+      {
+        "accepted_count": 14,
+        "accepted_family_count": 8,
+        "accuracy": 0.35714285714285715,
+        "correct_count": 5,
+        "coverage": 0.2916666666666667,
+        "qualifies": false,
+        "risk": 0.6428571428571429,
+        "threshold": 0.2588291866376502
+      },
+      {
+        "accepted_count": 12,
+        "accepted_family_count": 8,
+        "accuracy": 0.4166666666666667,
+        "correct_count": 5,
+        "coverage": 0.25,
+        "qualifies": false,
+        "risk": 0.5833333333333334,
+        "threshold": 0.2588407109437862
+      },
+      {
+        "accepted_count": 11,
+        "accepted_family_count": 7,
+        "accuracy": 0.36363636363636365,
+        "correct_count": 4,
+        "coverage": 0.22916666666666666,
+        "qualifies": false,
+        "risk": 0.6363636363636364,
+        "threshold": 0.25884504032469047
+      },
+      {
+        "accepted_count": 10,
+        "accepted_family_count": 7,
+        "accuracy": 0.3,
+        "correct_count": 3,
+        "coverage": 0.20833333333333334,
+        "qualifies": false,
+        "risk": 0.7,
+        "threshold": 0.25976066097604644
+      },
+      {
+        "accepted_count": 9,
+        "accepted_family_count": 7,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 3,
+        "coverage": 0.1875,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.2597933342124123
+      },
+      {
+        "accepted_count": 8,
+        "accepted_family_count": 6,
+        "accuracy": 0.375,
+        "correct_count": 3,
+        "coverage": 0.16666666666666666,
+        "qualifies": false,
+        "risk": 0.625,
+        "threshold": 0.25987125104357967
+      },
+      {
+        "accepted_count": 7,
+        "accepted_family_count": 5,
+        "accuracy": 0.2857142857142857,
+        "correct_count": 2,
+        "coverage": 0.14583333333333334,
+        "qualifies": false,
+        "risk": 0.7142857142857143,
+        "threshold": 0.25988698486083606
+      },
+      {
+        "accepted_count": 6,
+        "accepted_family_count": 5,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 2,
+        "coverage": 0.125,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.26089001956687746
+      },
+      {
+        "accepted_count": 5,
+        "accepted_family_count": 4,
+        "accuracy": 0.2,
+        "correct_count": 1,
+        "coverage": 0.10416666666666667,
+        "qualifies": false,
+        "risk": 0.8,
+        "threshold": 0.2613569705099455
+      },
+      {
+        "accepted_count": 4,
+        "accepted_family_count": 3,
+        "accuracy": 0.25,
+        "correct_count": 1,
+        "coverage": 0.08333333333333333,
+        "qualifies": false,
+        "risk": 0.75,
+        "threshold": 0.26280929177192236
+      },
+      {
+        "accepted_count": 3,
+        "accepted_family_count": 2,
+        "accuracy": 0.3333333333333333,
+        "correct_count": 1,
+        "coverage": 0.0625,
+        "qualifies": false,
+        "risk": 0.6666666666666666,
+        "threshold": 0.2628402447566683
+      },
+      {
+        "accepted_count": 2,
+        "accepted_family_count": 1,
+        "accuracy": 0.5,
+        "correct_count": 1,
+        "coverage": 0.041666666666666664,
+        "qualifies": false,
+        "risk": 0.5,
+        "threshold": 0.26440448427346624
+      },
+      {
+        "accepted_count": 1,
+        "accepted_family_count": 1,
+        "accuracy": 1.0,
+        "correct_count": 1,
+        "coverage": 0.020833333333333332,
+        "qualifies": false,
+        "risk": 0.0,
+        "threshold": 0.26581452570826497
+      },
+      {
+        "accepted_count": 0,
+        "accepted_family_count": 0,
+        "accuracy": null,
+        "correct_count": 0,
+        "coverage": 0.0,
+        "qualifies": false,
+        "risk": null,
+        "threshold": 1.0
+      },
+      {
+        "accepted_count": 0,
+        "accepted_family_count": 0,
+        "accuracy": null,
+        "correct_count": 0,
+        "coverage": 0.0,
+        "qualifies": false,
+        "risk": null,
+        "threshold": null
+      }
+    ],
+    "tie_break": "maximum accepted rows then smaller threshold"
+  },
+  "schema_version": 1,
+  "scope": "conditional_on_A_B_C_D",
+  "temperature": 8.0,
+  "threshold": null
+}

@@ -1,0 +1,995 @@
+{
+  "ok": true,
+  "origin": "http://127.0.0.1:8765",
+  "models": {
+    "models": [
+      "base",
+      "qkvo-r8"
+    ],
+    "current_model": null,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "weights_available": true
+  },
+  "example_count": 72,
+  "home": {
+    "status": 200,
+    "nonce_replaced": true
+  },
+  "fixed_model_case": {
+    "id": "scheduling.006.v1",
+    "reference_answer": "A",
+    "predictions": {
+      "base": {
+        "request": {
+          "model": "base",
+          "question": "打印转换服务按固定优先级调度CPU。持续到来的高优先级任务使一个低优先级转换任务长期就绪却得不到运行。以下哪项调度修改能直接缓解这种饥饿？",
+          "choices": {
+            "A": "随就绪等待时间增长逐步提高任务优先级",
+            "B": "永久禁止低优先级任务运行",
+            "C": "等待越久越降低其优先级",
+            "D": "只增加任务的磁盘配额"
+          }
+        },
+        "status": 200,
+        "client_wall_ms": 16987.389699963387,
+        "response": {
+          "model": "base",
+          "prediction": "D",
+          "output": "D. 只增加任务",
+          "generation_prediction": "INVALID",
+          "latency_ms": 673.4444000176154,
+          "token_count": 6,
+          "option_scores": {
+            "A": -1.4838725328445435,
+            "B": -3.671372413635254,
+            "C": -2.483872413635254,
+            "D": -0.9213725328445435
+          },
+          "option_probabilities": {
+            "A": 0.309106489294463,
+            "B": 0.03468079107277088,
+            "C": 0.1137139360998702,
+            "D": 0.5424987835328959
+          },
+          "generation_latency_ms": 142.35989999724552,
+          "prompt_tokens": 154,
+          "load_time_ms": 16119.436500011943,
+          "wall_time_ms": 16974.716200027615,
+          "reliability": {
+            "status": "unavailable",
+            "probabilities": null,
+            "temperature": null,
+            "accepted": false,
+            "policy_model": "qkvo-r8",
+            "scope": "仅在 A/B/C/D 四个选项内归一化，不能保证答案正确。",
+            "reason": "当前模型没有匹配的验证集校准，建议暂不采信候选答案。"
+          },
+          "implementation": "shared_prefill_kv_v1",
+          "timing_note": "评分使用共享 prefill，生成计时只包含后续解码。wall_time_ms 包含首次加载和本次请求处理。"
+        }
+      },
+      "qkvo-r8": {
+        "request": {
+          "model": "qkvo-r8",
+          "question": "打印转换服务按固定优先级调度CPU。持续到来的高优先级任务使一个低优先级转换任务长期就绪却得不到运行。以下哪项调度修改能直接缓解这种饥饿？",
+          "choices": {
+            "A": "随就绪等待时间增长逐步提高任务优先级",
+            "B": "永久禁止低优先级任务运行",
+            "C": "等待越久越降低其优先级",
+            "D": "只增加任务的磁盘配额"
+          }
+        },
+        "status": 200,
+        "client_wall_ms": 1387.1678999857977,
+        "response": {
+          "model": "qkvo-r8",
+          "prediction": "D",
+          "output": "D",
+          "generation_prediction": "D",
+          "latency_ms": 35.659799992572516,
+          "token_count": 2,
+          "option_scores": {
+            "A": -1.4933738708496094,
+            "B": -1.4933738708496094,
+            "C": -1.3683738708496094,
+            "D": -1.2433738708496094
+          },
+          "option_probabilities": {
+            "A": 0.22638909617011818,
+            "B": 0.22638909617011818,
+            "C": 0.25653245411636644,
+            "D": 0.2906893535433972
+          },
+          "generation_latency_ms": 28.31929997773841,
+          "prompt_tokens": 154,
+          "load_time_ms": 1194.3827999639325,
+          "wall_time_ms": 1366.612800047733,
+          "reliability": {
+            "status": "calibrated",
+            "probabilities": {
+              "A": 0.24706663246912106,
+              "B": 0.24706663246912106,
+              "C": 0.25095736579873856,
+              "D": 0.2549093692630194
+            },
+            "temperature": 8.0,
+            "accepted": false,
+            "policy_model": "qkvo-r8",
+            "scope": "四选项条件概率，经小规模验证集温度缩放，无统计风险保证。",
+            "reason": "验证集未找到满足要求的阈值，建议暂不采信候选答案。"
+          },
+          "implementation": "shared_prefill_kv_v1",
+          "timing_note": "评分使用共享 prefill，生成计时只包含后续解码。wall_time_ms 包含首次加载和本次请求处理。"
+        }
+      }
+    },
+    "selection_rule": "repeat the historical acceptance failure without choosing a favorable case",
+    "aggregate_accuracy_claim": false
+  },
+  "tool": {
+    "count": 120,
+    "all_correct": true,
+    "results": [
+      {
+        "id": "paging.47695f4b0aa8b7c77f91.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.47695f4b0aa8b7c77f91.v2",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.57fe70264e9b3178a765.v1",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.57fe70264e9b3178a765.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.30f8602318aebfdda3a9.v1",
+        "faults": 13,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.30f8602318aebfdda3a9.v2",
+        "faults": 12,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.1010b5b0bd174546c73f.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.1010b5b0bd174546c73f.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.14bfc03bd00c273562f7.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.14bfc03bd00c273562f7.v2",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.2bfc4e63ad38ab3d2b25.v1",
+        "faults": 9,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.2bfc4e63ad38ab3d2b25.v2",
+        "faults": 9,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.ccb15fdc9529861e669c.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.ccb15fdc9529861e669c.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.7f87cc1b52f933eb2127.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.7f87cc1b52f933eb2127.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.9d2f45c7dd24d67b77c1.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.9d2f45c7dd24d67b77c1.v2",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.77b241a543d4c8564c34.v1",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.77b241a543d4c8564c34.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.0fb46b63ea8fa5701514.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.0fb46b63ea8fa5701514.v2",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.d213ef702c345074adce.v1",
+        "faults": 11,
+        "algorithm": "FIFO",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.d213ef702c345074adce.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.80f4d00f42d0b5c620df.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.80f4d00f42d0b5c620df.v2",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.4a087501a1d68bd10632.v1",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.4a087501a1d68bd10632.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.38244122da3edc55afd8.v1",
+        "faults": 11,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.38244122da3edc55afd8.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.d1268ac127cdfe93886b.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.d1268ac127cdfe93886b.v2",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.5ea65872b2d1b5b4b8e3.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.5ea65872b2d1b5b4b8e3.v2",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.8c9d80e967156b2d7c2e.v1",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.8c9d80e967156b2d7c2e.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.6e18a5a0d737cd0d381f.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.6e18a5a0d737cd0d381f.v2",
+        "faults": 9,
+        "algorithm": "LRU",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.314999920bfb1e0c71d1.v1",
+        "faults": 5,
+        "algorithm": "FIFO",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.314999920bfb1e0c71d1.v2",
+        "faults": 4,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.7bc568f51e7e1019c149.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.7bc568f51e7e1019c149.v2",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.735a77f0ee0cd5b9fefb.v1",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.735a77f0ee0cd5b9fefb.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.8b379e8930ba0f983c95.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.8b379e8930ba0f983c95.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.994ce7b745daca76fe64.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.994ce7b745daca76fe64.v2",
+        "faults": 5,
+        "algorithm": "LRU",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.bbb3a1a14a8c2d30f839.v1",
+        "faults": 5,
+        "algorithm": "FIFO",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.bbb3a1a14a8c2d30f839.v2",
+        "faults": 5,
+        "algorithm": "FIFO",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.866ba56c34342623666c.v1",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.866ba56c34342623666c.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.8adc9806a68b922e4d64.v1",
+        "faults": 4,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.8adc9806a68b922e4d64.v2",
+        "faults": 3,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.8e3618e32734ab1683bc.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.8e3618e32734ab1683bc.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.48d8fefb2bb0b4ee0d22.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.48d8fefb2bb0b4ee0d22.v2",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.4a278f1626a9a2b023b4.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.4a278f1626a9a2b023b4.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.a4d99f8cf49d47475802.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.a4d99f8cf49d47475802.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.d60c16c8f3772a4f1674.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.d60c16c8f3772a4f1674.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.11addaad6d826edd8513.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.11addaad6d826edd8513.v2",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.b1739662cd57365c2f9a.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.b1739662cd57365c2f9a.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.e3bd32eb38b817cb083f.v1",
+        "faults": 5,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.e3bd32eb38b817cb083f.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.add294bfb5fafaef74bd.v1",
+        "faults": 11,
+        "algorithm": "FIFO",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.add294bfb5fafaef74bd.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.86b9fa3fed9f8d501ca3.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.86b9fa3fed9f8d501ca3.v2",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.0a872db5298a52e02cf6.v1",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.0a872db5298a52e02cf6.v2",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.b6d27fcb0c05dec61d15.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.b6d27fcb0c05dec61d15.v2",
+        "faults": 5,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.994622a60aa4cea248d2.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.994622a60aa4cea248d2.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 11,
+        "correct": true
+      },
+      {
+        "id": "paging.9d943ee6ab7d8d42dfd7.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.9d943ee6ab7d8d42dfd7.v2",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.65a0c522b6e7589f0d17.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.65a0c522b6e7589f0d17.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 15,
+        "correct": true
+      },
+      {
+        "id": "paging.7456a137ba9ffe5fc622.v1",
+        "faults": 11,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.7456a137ba9ffe5fc622.v2",
+        "faults": 12,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.41bf436e85f3f8d0bdeb.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.41bf436e85f3f8d0bdeb.v2",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 13,
+        "correct": true
+      },
+      {
+        "id": "paging.17f0d0100831f60e4f8a.v1",
+        "faults": 9,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.17f0d0100831f60e4f8a.v2",
+        "faults": 9,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.a8e89f75b268dfcfdff3.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.a8e89f75b268dfcfdff3.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.93ad0cfa5947913ea634.v1",
+        "faults": 7,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.93ad0cfa5947913ea634.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.2c7f215d2555d324b042.v1",
+        "faults": 4,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.2c7f215d2555d324b042.v2",
+        "faults": 5,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.59e5444f65cfb39a588f.v1",
+        "faults": 3,
+        "algorithm": "FIFO",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.59e5444f65cfb39a588f.v2",
+        "faults": 3,
+        "algorithm": "FIFO",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.d3220609f6cb16fee069.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.d3220609f6cb16fee069.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.f96ea061b86e08e66ddc.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.f96ea061b86e08e66ddc.v2",
+        "faults": 4,
+        "algorithm": "LRU",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.39b8187679cb9e662c69.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.39b8187679cb9e662c69.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.13acb566737bd2b51082.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.13acb566737bd2b51082.v2",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.619e820cda10255e03cc.v1",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.619e820cda10255e03cc.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 16,
+        "correct": true
+      },
+      {
+        "id": "paging.e50637db6bbacc2d1ac8.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.e50637db6bbacc2d1ac8.v2",
+        "faults": 6,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.f0bd7a720ba1725d98b3.v1",
+        "faults": 11,
+        "algorithm": "FIFO",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.f0bd7a720ba1725d98b3.v2",
+        "faults": 10,
+        "algorithm": "LRU",
+        "steps_checked": 14,
+        "correct": true
+      },
+      {
+        "id": "paging.a62445e9680a1d7c1d76.v1",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.a62445e9680a1d7c1d76.v2",
+        "faults": 8,
+        "algorithm": "FIFO",
+        "steps_checked": 9,
+        "correct": true
+      },
+      {
+        "id": "paging.0e3706edb3f3b89fc2ac.v1",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.0e3706edb3f3b89fc2ac.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 10,
+        "correct": true
+      },
+      {
+        "id": "paging.145f1cab673904417b2e.v1",
+        "faults": 6,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.145f1cab673904417b2e.v2",
+        "faults": 7,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.f6d4f3c308e6c006e742.v1",
+        "faults": 9,
+        "algorithm": "FIFO",
+        "steps_checked": 12,
+        "correct": true
+      },
+      {
+        "id": "paging.f6d4f3c308e6c006e742.v2",
+        "faults": 8,
+        "algorithm": "LRU",
+        "steps_checked": 12,
+        "correct": true
+      }
+    ],
+    "reference_labels_sent_to_service": false,
+    "language_model": false
+  },
+  "source_sha256": {
+    "minimind_lab/assistant_demo.py": "8f93855df26b72ae8124c517395ca76fc0ea8af1646b68102f3f77a6d5c8763f",
+    "minimind_lab/assisted.py": "fb17b1c3814f9397f61430dc0df76aa5c552d66538ea37b9d9740b0c6c076940",
+    "minimind_lab/fast_inference.py": "b6b1abac1595ccedd05327b7144ebf93bb739d55943783746214abde414cbb92",
+    "minimind_lab/calibration.py": "1b19f50384bbded5ac3b6cbb4a0b630597a86bac56e90bc30c3d87682f6f8f2e",
+    "web/assistant.html": "ed8f3f12a2a70b137f39a8efa9b55d62d0a4a60fca317b745a6ce1f3c101354e",
+    "scripts/accept_workbench.py": "1a88ecf0024fd9fbdfeee0090a3b414851c7fa6c05c83ca7d611b49ae47c193e",
+    "challenges/paging/families.json": "9469f7d1825266b8cd9c49c71029ba0347b7bc60924c4d3331f2690e020c08b4",
+    "challenges/paging/test.jsonl": "824792b5319527ed3ad236f8c7596785485de47326518045a5e3acdd46f66749",
+    "experiments/optimization-v2/calibration/calibration.json": "647628a099f6101b6cc39369d39c9593baf8ef23b1f839d0877f3e312a8c5702"
+  },
+  "limitations": [
+    "One model example is a live integration check, not an accuracy estimate",
+    "Tool inputs are structured parameters from the challenge catalog",
+    "Visual layout is reviewed separately",
+    "Client latency includes loading and is not a benchmark"
+  ]
+}

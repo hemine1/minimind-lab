@@ -1,0 +1,12 @@
+{
+  "historical_only": true,
+  "reason": "Preserve calibration evidence and producer source before historical input digest and replay consistency fixes",
+  "files": {
+    "calibration.json": "e34fdb31f73f0f0cdcb1dd7cf23a93c011bcf3ee696f1fc546c0a7012939cb17",
+    "report.json": "a631a9d46b352e9f55f1a9f9d02d40cce07d70381bab31f696bdd9c72260093b",
+    "report.md": "73c1ed3990f44c00049393014272eb914b6c57c711e6c91bb4d0c47519018cbc",
+    "evaluate_calibration.py.txt": "fff04f644a1bddae12bb867de82041da74a78191130c2201598055af4ea910ef",
+    "verify_optimization.py.txt": "4262c327c70f21c02bf0a0d0bc4afa350d3e06138e4f1f5f5fc004904941d28f",
+    "test_calibration.py.txt": "982f6ff947f2de5c47167dc43ce19d552c50829e1b93074ee7f94e6b4c0678cc"
+  }
+}

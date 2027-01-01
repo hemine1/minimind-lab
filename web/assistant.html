@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="MiniMind CSLab 本地可信推理工作台，展示模型候选、校准边界与页面置换算法轨迹。">
+  <title>MiniMind CSLab · 可信推理工作台</title>
+  <style nonce='__CSP_NONCE__'>
+    :root { color-scheme:light; --bg:#f2f5f9; --paper:#fff; --ink:#172b45; --muted:#586b80; --line:#dce4ed; --blue:#285db5; --pale:#edf3ff; --green:#286a59; --amber:#845315; --amber-bg:#fff7e9; --red:#a33135; --radius:17px; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button,select,input[type=range] { cursor:pointer; }
+    button { border:0; }
+    button:disabled,input:disabled,select:disabled { cursor:wait; opacity:.58; }
+    :focus-visible { outline:3px solid #4278d5; outline-offset:4px; }
+    a { color:var(--blue); }
+    .skip { position:absolute; top:-100px; left:20px; z-index:10; padding:10px 18px; background:#fff; border:2px solid var(--blue); border-radius:8px; }
+    .skip:focus { top:12px; }
+    .shell { width:min(1360px,calc(100% - 64px)); margin:auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:91px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font-size:19px; font-weight:750; letter-spacing:-.5px; }
+    .mark { display:grid; place-items:center; width:38px; height:38px; color:#fff; background:var(--ink); border-radius:11px; font-size:21px; font-weight:650; }
+    .brand small { margin-left:5px; padding-left:13px; border-left:1px solid #bdc9d8; font-size:10px; letter-spacing:2px; color:var(--muted); font-weight:600; }
+    .connection { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#8997a9; flex:none; }
+    .connection.online .dot { background:var(--green); }
+    .connection.failed .dot { background:var(--red); }
+    .hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:60px; padding:39px 0 30px; }
+    .eyebrow { margin:0 0 11px; color:var(--blue); font-size:10px; letter-spacing:2px; font-weight:750; }
+    h1 { margin:0; font-size:clamp(27px,3vw,40px); line-height:1.35; letter-spacing:-1px; font-weight:730; }
+    .hero-copy { margin:0 0 15px; color:var(--muted); max-width:550px; }
+    .tags { display:flex; gap:7px; flex-wrap:wrap; }
+    .tag,.badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:6px; font-size:11px; background:#e8eef6; color:#405873; }
+    .badge { background:var(--pale); color:var(--blue); }
+    .badge.tool { background:#eaf4ef; color:var(--green); }
+    .evidence { display:flex; align-items:center; gap:20px; margin:0 0 27px; padding:15px 21px; border:1px solid var(--line); border-radius:12px; background:#eaf0f7; }
+    .evidence strong { white-space:nowrap; font-size:14px; }
+    .evidence p { margin:0; font-size:12px; color:#4e6279; }
+    .tabs { display:flex; gap:8px; margin-bottom:21px; padding-bottom:13px; border-bottom:1px solid var(--line); }
+    [role=tab] { display:flex; align-items:center; gap:10px; padding:11px 19px; background:transparent; border-radius:9px; color:var(--muted); font-weight:650; }
+    [role=tab] .tab-index { font-size:10px; opacity:.65; }
+    [role=tab][aria-selected=true] { color:#fff; background:var(--ink); box-shadow:0 4px 12px #172b4514; }
+    .workspace { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:22px; align-items:start; }
+    .card { min-width:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); box-shadow:0 4px 20px #18355203; overflow:hidden; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:19px 23px; border-bottom:1px solid #e7edf4; }
+    h2,h3,p { overflow-wrap:anywhere; }
+    h2 { margin:0; font-size:15px; font-weight:700; }
+    h3 { margin:0; font-size:13px; font-weight:700; }
+    .card-body { padding:23px; }
+    .section-number { color:#8798ac; margin-right:9px; font-size:11px; font-weight:500; }
+    .muted { color:var(--muted); }
+    .small { font-size:12px; }
+    .tiny { font-size:11px; }
+    .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    label,.field-label { display:block; margin:0 0 7px; color:#354e6a; font-size:12px; font-weight:650; }
+    select,textarea,input[type=number] { display:block; width:100%; min-width:0; border:1px solid #cdd8e5; background:#fbfcfe; color:var(--ink); border-radius:9px; padding:10px 11px; transition:border-color .15s; }
+    select { min-height:43px; padding-right:23px; }
+    textarea { resize:vertical; line-height:1.65; }
+    textarea::placeholder { color:#7c8da1; }
+    select:hover,textarea:hover,input[type=number]:hover { border-color:#8da8ca; }
+    fieldset { min-width:0; margin:0; padding:0; border:0; }
+    .field { margin-top:18px; }
+    .field-top,.section-top { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .field-top label { margin:0; }
+    .source { margin:9px 0 0; color:var(--muted); font-size:11px; }
+    .choices { display:grid; gap:10px; }
+    .choice { display:grid; grid-template-columns:29px minmax(0,1fr); align-items:start; gap:9px; }
+    .choice label { display:grid; place-items:center; width:29px; min-height:39px; margin:0; color:var(--blue); font-size:12px; }
+    .choice textarea { min-height:43px; padding:8px 11px; }
+    .actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:22px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:9px; min-height:42px; padding:9px 16px; border-radius:9px; background:var(--blue); color:white; font-weight:650; font-size:12px; }
+    .button:hover { background:#204d98; }
+    .button.secondary { border:1px solid var(--line); color:#465c75; background:#fff; }
+    .button.secondary:hover { background:#f0f4f9; }
+    .button.quiet { padding:7px 0; background:transparent; color:var(--muted); }
+    .button[aria-busy=true]::before { content:""; width:12px; height:12px; border:2px solid #ffffff65; border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .hint { margin:11px 0 0; color:var(--muted); font-size:11px; }
+    .alert { margin:0 0 17px; padding:11px 13px; border:1px solid #ebc5c6; border-radius:9px; background:#fff2f2; color:var(--red); font-size:12px; overflow-wrap:anywhere; }
+    .notice { padding:12px 14px; border-radius:10px; background:var(--amber-bg); color:var(--amber); font-size:12px; }
+    .empty { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:390px; padding:30px; color:var(--muted); }
+    .empty-symbol { display:grid; place-items:center; width:57px; height:57px; margin-bottom:19px; border:1px solid #dbe5f1; border-radius:16px; background:#f4f7fc; color:#7390b7; font-size:24px; }
+    .empty h3 { margin-bottom:8px; font-size:16px; color:#354e6a; }
+    .empty p { max-width:310px; margin:0 0 12px; font-size:12px; }
+    .result-context { margin:0 0 16px; color:var(--muted); font-size:11px; }
+    .verdict-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:12px; margin-bottom:22px; }
+    .candidate { padding:16px; background:var(--pale); border:1px solid #dce7fa; border-radius:11px; }
+    .candidate h3 { color:#3c608e; font-size:11px; }
+    .candidate-letter { display:block; font-size:34px; line-height:1.5; font-weight:750; color:var(--blue); }
+    .candidate p { margin:0; font-size:12px; }
+    .verdict { padding:16px; background:var(--amber-bg); border:1px solid #ecd9b9; border-radius:11px; color:var(--amber); }
+    .verdict.accepted { background:#eff7f2; border-color:#cbded2; color:var(--green); }
+    .verdict h3 { margin:4px 0 8px; font-size:16px; line-height:1.5; }
+    .verdict p { margin:0; font-size:12px; }
+    .probability-head { display:grid; grid-template-columns:24px 1fr 1fr; gap:12px; margin:11px 0; color:var(--muted); font-size:10px; }
+    .probability-row { display:grid; grid-template-columns:24px 1fr 1fr; gap:12px; align-items:center; margin-bottom:14px; }
+    .option-key { font-weight:750; color:#48617f; }
+    .probability-value { display:block; margin-bottom:4px; font-size:12px; font-variant-numeric:tabular-nums; }
+    progress { display:block; width:100%; height:7px; appearance:none; border:0; border-radius:10px; overflow:hidden; background:#e8edf5; color:#6789bb; }
+    progress::-webkit-progress-bar { background:#e8edf5; border-radius:10px; }
+    progress::-webkit-progress-value { background:#6789bb; border-radius:10px; }
+    progress::-moz-progress-bar { background:#6789bb; border-radius:10px; }
+    progress.calibrated { color:var(--green); }
+    progress.calibrated::-webkit-progress-value { background:var(--green); }
+    progress.calibrated::-moz-progress-bar { background:var(--green); }
+    .probability-unavailable { color:#718297; font-size:11px; }
+    .log-scores { margin:0 0 13px; color:var(--muted); font:10px/1.7 Consolas,monospace; overflow-wrap:anywhere; }
+    .explain { margin:13px 0 0; padding:12px 13px; border-radius:9px; background:#f3f6fa; color:#536780; font-size:11px; }
+    .policy { display:grid; grid-template-columns:66px minmax(0,1fr); gap:5px 10px; margin:14px 0 0; font-size:11px; color:var(--muted); }
+    .policy dt,.policy dd { margin:0; overflow-wrap:anywhere; }
+    .divider { border-top:1px solid #e4eaf2; margin-top:20px; padding-top:18px; }
+    pre { margin:10px 0 0; padding:13px; min-height:54px; border:1px solid var(--line); background:#f8fafd; border-radius:9px; white-space:pre-wrap; overflow-wrap:anywhere; color:#354e6a; font:13px/1.7 Consolas,"Microsoft YaHei",monospace; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px; margin:0; }
+    .metrics dt { color:var(--muted); font-size:10px; margin-bottom:4px; }
+    .metrics dd { margin:0; font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; }
+    .limitations { display:grid; grid-template-columns:120px minmax(0,1fr); gap:20px; margin-top:23px; padding:18px 22px; border:1px solid var(--line); border-radius:12px; }
+    .limitations h2 { font-size:12px; }
+    .limitations p { margin:0; font-size:11px; color:var(--muted); }
+    .tool-intro { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:20px; }
+    .tool-intro p { margin:5px 0 0; color:var(--muted); font-size:12px; }
+    .tool-workspace { grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); }
+    .tool-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+    .stat { padding:13px 15px; border-radius:10px; background:#f2f6fb; }
+    .stat span { display:block; color:var(--muted); font-size:11px; }
+    .stat strong { display:block; margin-top:2px; font-size:25px; line-height:1.5; font-variant-numeric:tabular-nums; }
+    .queue-wrap { margin-top:17px; padding:17px; border:1px solid var(--line); border-radius:11px; }
+    .queue { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:49px; margin:14px 0; }
+    .page-chip { display:inline-flex; align-items:center; justify-content:center; min-width:33px; min-height:31px; padding:2px 7px; border:1px solid #d3ddeb; border-radius:6px; background:#f1f5fb; color:#365476; font-size:12px; font-variant-numeric:tabular-nums; }
+    .page-chip.current { border-color:#84a5d6; background:#dfeaff; color:#254f8c; }
+    .arrow { color:#7f91a5; font-size:12px; }
+    .slider-line { display:grid; grid-template-columns:auto minmax(60px,1fr) auto; align-items:center; gap:12px; margin-top:16px; }
+    input[type=range] { width:100%; min-width:0; margin:0; accent-color:var(--blue); }
+    .step-button { min-width:37px; min-height:35px; padding:4px 10px; border:1px solid var(--line); border-radius:7px; color:var(--ink); background:#fff; }
+    .step-description { min-height:42px; margin:0; color:#4c627d; font-size:12px; }
+    .trace-card { margin-top:22px; }
+    .table-scroll { overflow-x:auto; max-height:560px; overflow-y:auto; }
+    table { width:100%; border-collapse:collapse; min-width:790px; text-align:left; font-size:12px; }
+    caption { padding:14px 23px; text-align:left; color:var(--muted); font-size:11px; }
+    th,td { padding:11px 17px; border-top:1px solid #e6ecf3; vertical-align:middle; }
+    thead th { position:sticky; top:0; z-index:1; background:#f1f5fa; color:#46607c; font-weight:650; white-space:nowrap; }
+    tbody th { color:#60758e; font-weight:500; }
+    tbody tr.current-step { background:#edf3ff; outline:2px solid #8caedc; outline-offset:-2px; }
+    .cell-pages { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+    .hit,.fault { display:inline-block; padding:2px 8px; border-radius:5px; white-space:nowrap; font-size:11px; }
+    .hit { color:var(--green); background:#eaf4ed; }
+    .fault { color:var(--amber); background:#fff0dc; }
+    .verification { margin-top:14px; color:var(--muted); font-size:11px; }
+    .verification pre { font-size:11px; min-height:0; }
+    footer { display:flex; justify-content:space-between; gap:20px; padding:25px 0 30px; color:#667b92; font-size:10px; }
+    footer p { margin:0; }
+    noscript { display:block; padding:18px; background:#fff0da; text-align:center; }
+    @media(max-width:1100px) { .shell { width:calc(100% - 40px); } .hero { gap:28px; } .workspace { gap:17px; } .card-head,.card-body { padding:19px; } .verdict-grid { grid-template-columns:1fr; } .candidate { display:grid; grid-template-columns:45px 1fr; gap:0 10px; } .candidate h3 { grid-column:1/-1; } .candidate-letter { font-size:29px; } .candidate p { align-self:center; } }
+    @media(max-width:820px) { .workspace,.tool-workspace { grid-template-columns:1fr; } .hero { grid-template-columns:1fr; gap:17px; padding:28px 0 23px; } .hero-copy { max-width:none; } .evidence { align-items:flex-start; gap:12px; } .evidence strong { font-size:12px; } .verdict-grid { grid-template-columns:.8fr 1.2fr; } .candidate { display:block; } .empty { min-height:235px; } .tool-intro { align-items:flex-start; } }
+    @media(max-width:480px) { .shell { width:calc(100% - 28px); } .topbar { min-height:75px; gap:10px; } .brand { font-size:16px; gap:8px; } .brand small { display:none; } .mark { width:32px; height:32px; font-size:18px; } .connection { font-size:10px; gap:5px; } h1 { font-size:28px; } .evidence { display:block; padding:13px 15px; } .evidence p { margin-top:5px; } [role=tab] { padding:10px 13px; gap:7px; font-size:13px; } .card-head,.card-body { padding:17px; } .field-grid { grid-template-columns:1fr; gap:15px; } .verdict-grid { grid-template-columns:1fr; } .candidate { display:grid; } .limitations { grid-template-columns:1fr; gap:8px; padding:16px; } .tool-intro { display:block; } .tool-intro .badge { margin-top:10px; } .tool-stats { gap:7px; } .stat { padding:10px; } .stat strong { font-size:22px; } footer { flex-direction:column; gap:5px; } .section-top { flex-wrap:wrap; gap:5px; } .probability-head,.probability-row { gap:9px; grid-template-columns:18px 1fr 1fr; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到工作区</a>
+  <noscript>请启用 JavaScript 使用本地工作台。页面无需外网资源，交互需要本地演示服务。</noscript>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark" aria-hidden="true">M</span>MiniMind CSLab<small>LOCAL WORKSPACE</small></div>
+      <div id="connection" class="connection" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="connection-text">正在连接本地服务</span></div>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">MINIMIND CSLAB · LOCAL & TRANSPARENT</p><h1 id="page-title">MiniMind CSLab · 可信推理工作台</h1></div>
+      <div><p class="hero-copy">观察模型的真实输出，检查采信依据，逐步核对算法过程。<br>每一次展示，都保留能力边界。</p><div class="tags"><span class="tag">本地离线运行</span><span class="tag">候选与采信分开</span><span class="tag">算法轨迹可复核</span></div></div>
+    </section>
+    <aside class="evidence" aria-label="已有实验结果与限制"><strong>已有证据 · 26.39%</strong><p>原实验主候选在知识题测试集上答对 19 / 72 题，尚无显著改进证据。单题高分、格式有效与通过验证阈值均无准确率保证，校准不增加知识。</p></aside>
+    <main id="main" tabindex="-1">
+      <div class="tabs" role="tablist" aria-label="工作台功能">
+        <button id="tab-model" type="button" role="tab" aria-selected="true" aria-controls="panel-model" tabindex="0"><span class="tab-index" aria-hidden="true">01</span>模型实验</button>
+        <button id="tab-tool" type="button" role="tab" aria-selected="false" aria-controls="panel-tool" tabindex="-1"><span class="tab-index" aria-hidden="true">02</span>页面置换工具</button>
+      </div>
+      <section id="panel-model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
+        <div class="workspace">
+          <section class="card" aria-labelledby="editor-title">
+            <div class="card-head"><h2 id="editor-title"><span class="section-number">01</span>题目与模型</h2><span class="badge">真实模型推理</span></div>
+            <form id="predict-form" class="card-body">
+              <div id="setup-error" class="alert" role="alert" hidden></div>
+              <fieldset id="model-fields" aria-label="模型实验输入">
+                <div class="field-grid">
+                  <div><label for="example">已有测试题</label><select id="example"><option value="">手动填写题目</option></select></div>
+                  <div><label for="model">实验模型</label><select id="model" disabled><option value="">正在读取模型列表…</option></select></div>
+                </div>
+                <p id="source-note" class="source" aria-live="polite">正在读取题库，也可直接手动填写。</p>
+                <div class="field"><div class="field-top"><label for="question">中文题目</label><span id="question-count" class="muted tiny">0 / 2000</span></div><textarea id="question" rows="4" maxlength="2000" placeholder="选择一道已有题，或输入你的计算机系统问题…" aria-describedby="question-count" required></textarea></div>
+                <div class="field"><p class="field-label">四个候选选项</p><div class="choices">
+                  <div class="choice"><label for="choice-A">A<span hidden> 选项</span></label><textarea id="choice-A" rows="1" maxlength="500" placeholder="填写选项 A" required></textarea></div>
+                  <div class="choice"><label for="choice-B">B<span hidden> 选项</span></label><textarea id="choice-B" rows="1" maxlength="500" placeholder="填写选项 B" required></textarea></div>
+                  <div class="choice"><label for="choice-C">C<span hidden> 选项</span></label><textarea id="choice-C" rows="1" maxlength="500" placeholder="填写选项 C" required></textarea></div>
+                  <div class="choice"><label for="choice-D">D<span hidden> 选项</span></label><textarea id="choice-D" rows="1" maxlength="500" placeholder="填写选项 D" required></textarea></div>
+                </div></div>
+                <div id="predict-error" class="alert field" role="alert" hidden></div>
+                <div class="actions"><button id="clear-model" class="button quiet" type="button">清空题目</button><button id="predict-button" class="button" type="submit" disabled aria-busy="false"><span id="predict-button-text">运行模型实验</span><span aria-hidden="true">↗</span></button></div>
+              </fieldset>
+              <p id="runtime-note" class="hint">首次运行或切换模型时需要加载权重。</p>
+              <button id="reload" class="button quiet" type="button">重新连接服务与题库</button>
+            </form>
+          </section>
+          <section id="model-result-card" class="card" aria-labelledby="model-result-title" aria-busy="false">
+            <div class="card-head"><h2 id="model-result-title"><span class="section-number">02</span>输出与采信依据</h2><span class="muted tiny">保留原始输出</span></div>
+            <div class="card-body">
+              <div id="model-empty" class="empty"><div class="empty-symbol" aria-hidden="true">≋</div><h3 id="model-empty-title">等待一次真实推理</h3><p id="model-empty-copy">填写题目与四个选项后运行实验。模型候选和是否建议采信将分别显示。</p><span id="model-progress" class="tiny" role="status" aria-live="polite">不预填答案，不模拟模型输出</span></div>
+              <div id="model-result" hidden>
+                <p id="result-context" class="result-context"></p>
+                <div class="verdict-grid">
+                  <section class="candidate" aria-labelledby="candidate-title"><h3 id="candidate-title">模型候选</h3><span id="candidate-letter" class="candidate-letter"></span><p id="candidate-text"></p></section>
+                  <section id="verdict-box" class="verdict" aria-labelledby="verdict-title"><span class="tiny">当前验证策略</span><h3 id="verdict-title">建议暂不采信</h3><p id="verdict-reason"></p></section>
+                </div>
+                <div class="section-top"><h3>选项内概率分布</h3><span id="calibration-status" class="muted tiny"></span></div>
+                <div class="probability-head"><span></span><span>原始选项内概率</span><span>温度校准后</span></div>
+                <div id="probabilities"></div><p id="log-scores" class="log-scores"></p>
+                <p class="explain">原始概率仅在 A / B / C / D 内归一化，表示模型的相对偏好。温度校准调整分数与历史表现的对应关系，校准不增加知识。两种概率均无单题准确率保证，通过验证阈值也可能答错。</p>
+                <dl class="policy"><dt>校准温度</dt><dd id="temperature">—</dd><dt>策略模型</dt><dd id="policy-model">—</dd><dt>适用范围</dt><dd id="policy-scope">—</dd></dl>
+                <section class="divider" aria-labelledby="raw-title"><div class="section-top"><h3 id="raw-title">Greedy 原文</h3><span id="format-status" class="badge"></span></div><pre id="raw-output" aria-label="模型贪心生成原始文本"></pre><p id="generation-note" class="hint"></p></section>
+                <div class="divider"><dl class="metrics"><div><dt>候选评分 / ms</dt><dd id="latency">—</dd></div><div><dt>贪心生成 / ms</dt><dd id="generation-latency">—</dd></div><div><dt>服务端总计 / ms</dt><dd id="wall-time">—</dd></div><div><dt>加载权重 / ms</dt><dd id="load-time">—</dd></div><div><dt>提示 token</dt><dd id="prompt-tokens">—</dd></div><div><dt>生成 token</dt><dd id="token-count">—</dd></div></dl><p class="hint">计时口径按本地服务返回。共享 prefill 时，提示词的前向计算在候选评分与贪心生成之间复用，两项计时不应理解为两次独立完整推理。服务端总计含加载、排队与处理，不含浏览器网络耗时。</p></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <aside class="limitations"><h2>实验能力边界</h2><p>本页展示小规模计算机系统四选一实验。原知识题结果为 26.39%，无显著改进证据。合成题、单次训练与有限测试样本限制了结论的外推，题目尚缺少独立人类专家全面复核。候选排序和输出格式均不能证明事实正确或复杂推理能力，校准策略仅在其声明的范围内解释。</p></aside>
+      </section>
+      <section id="panel-tool" role="tabpanel" aria-labelledby="tab-tool" tabindex="0" hidden>
+        <div class="tool-intro"><div><h2>页面置换 · 可复核的算法过程</h2><p>使用 FIFO / LRU 确定性求解器，由本地工具接口计算。结果独立于模型实验。</p></div><span class="badge tool">无需 GPU · 不调用模型</span></div>
+        <div class="workspace tool-workspace">
+          <section class="card" aria-labelledby="tool-input-title"><div class="card-head"><h2 id="tool-input-title">访问串与策略</h2><span class="muted tiny">冷启动 · 初始为空</span></div><form id="tool-form" class="card-body"><fieldset id="tool-fields" aria-label="页面置换输入">
+            <div class="field-grid"><div><label for="algorithm">置换算法</label><select id="algorithm"><option value="FIFO">FIFO · 先进先出</option><option value="LRU">LRU · 最近最少使用</option></select></div><div><label for="frame-count">页框数量（1–32）</label><input id="frame-count" type="number" value="3" min="1" max="32" step="1" required></div></div>
+            <div class="field"><label for="references">页面访问串</label><textarea id="references" rows="4" aria-describedby="references-help" spellcheck="false" required>1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</textarea><p id="references-help" class="hint">输入 1–256 个页号，每个页号为 0–1000000 的整数，用英文逗号、中文逗号或空白分隔。不接受小数、负数或表达式。</p></div>
+            <p id="algorithm-help" class="explain">FIFO 按装入先后淘汰页面，命中不会改变队列顺序。</p>
+            <div id="tool-error" class="alert field" role="alert" hidden></div>
+            <div class="actions"><button id="classic" class="button quiet" type="button">恢复经典示例</button><button id="tool-button" class="button" type="submit" aria-busy="false"><span id="tool-button-text">计算置换轨迹</span><span aria-hidden="true">↗</span></button></div>
+          </fieldset><p class="hint">工具结果不能作为模型已掌握该算法的证据。</p></form></section>
+          <section id="tool-result-card" class="card" aria-labelledby="tool-result-title" aria-busy="false"><div class="card-head"><h2 id="tool-result-title">统计与逐步演示</h2><span class="badge tool">算法工具</span></div><div class="card-body">
+            <div id="tool-empty" class="empty"><div class="empty-symbol" aria-hidden="true">⇥</div><h3>从一次页面访问开始</h3><p>运行经典访问串，查看命中、缺页、被淘汰页和策略顺序。</p><span id="tool-progress" class="tiny" role="status" aria-live="polite">初始页框为空，首次装入计为缺页</span></div>
+            <div id="tool-result" hidden><p id="tool-context" class="result-context"></p><div class="tool-stats"><div class="stat"><span>缺页次数</span><strong id="faults">—</strong></div><div class="stat"><span>命中次数</span><strong id="hits">—</strong></div><div class="stat"><span>命中率</span><strong id="hit-rate">—</strong></div></div>
+              <p id="tool-explanation" class="small muted"></p>
+              <div class="queue-wrap"><div class="section-top"><h3 id="queue-title">策略顺序</h3><span id="step-position" class="muted tiny">初始状态</span></div><p id="queue-help" class="hint">左侧为下一淘汰候选，右侧为最新页面。</p><div id="queue" class="queue" aria-label="当前页面策略顺序"></div><p id="step-description" class="step-description" aria-live="polite" aria-atomic="true"></p><label class="field" for="step-slider">逐步查看访问过程</label><div class="slider-line"><button id="previous-step" class="step-button" type="button" aria-label="上一步">←</button><input id="step-slider" type="range" min="0" max="0" value="0" step="1" aria-describedby="queue-help"><button id="next-step" class="step-button" type="button" aria-label="下一步">→</button></div></div>
+              <details class="verification"><summary>查看服务器校验信息</summary><pre id="verification"></pre></details>
+            </div>
+          </div></section>
+        </div>
+        <section id="trace-card" class="card trace-card" aria-labelledby="trace-title" hidden><div class="card-head"><h2 id="trace-title">完整命中 / 缺页轨迹</h2><span class="muted tiny">滑块对应行会高亮</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="完整置换轨迹，可横向滚动"><table><caption>驻留页按页号展示集合，不代表物理页框位置。策略顺序从下一淘汰候选到最新装入页 / 最近使用页。</caption><thead><tr><th scope="col">步骤</th><th scope="col">访问页</th><th scope="col">结果</th><th scope="col">淘汰页</th><th scope="col">驻留页集合</th><th scope="col">策略顺序 →</th><th scope="col">累计缺页</th></tr></thead><tbody id="trace-body"></tbody></table></div></section>
+      </section>
+      <p id="announcer" class="hint" role="status" aria-live="polite" aria-atomic="true"></p>
+    </main>
+    <footer><p>MiniMind CSLab · 本地实验与算法演示 · 无外部字体、脚本或图片</p><p>让输出可见，让边界清楚。</p></footer>
+  </div>
+  <script nonce='__CSP_NONCE__'>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const LABELS = ["A", "B", "C", "D"];
+    const CLASSIC = "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5";
+    const TOPICS = { scheduling: "CPU 调度", processes_threads: "进程与线程", synchronization_deadlock: "同步与死锁", virtual_memory: "虚拟内存", page_replacement: "页面置换", files_io: "文件与 I/O", cpu_cache: "CPU 缓存", storage: "存储系统" };
+    let examples = [], modelReady = false, modelBusy = false, toolBusy = false, initializing = false;
+    let toolData = null, traceRows = [], ticker = null;
+    function element(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = String(text); return node; }
+    function message(id, text) { $(id).textContent = text; $(id).hidden = !text; }
+    function announce(text) { $("announcer").textContent = text; }
+    function display(value) { return typeof value === "string" ? value : value == null ? "未提供" : JSON.stringify(value, null, 2); }
+    function finite(value) { return typeof value === "number" && Number.isFinite(value); }
+    function integer(value) { return Number.isSafeInteger(value) && value >= 0; }
+    function metric(value, digits = 1) { return finite(value) && value >= 0 ? value.toFixed(digits) : "—"; }
+    function validProbabilities(value) { return value && typeof value === "object" && LABELS.every(key => finite(value[key]) && value[key] >= 0 && value[key] <= 1) && Math.abs(LABELS.reduce((sum, key) => sum + value[key], 0) - 1) < .02; }
+    async function request(path, payload, { timeoutMs = 10000 } = {}) {
+      if (location.protocol === "file:") throw new Error("请通过本地演示服务的 HTTP 地址打开本页，直接打开 HTML 文件无法访问接口。");
+      const controller = new AbortController();
+      let timer;
+      const deadline = new Promise((resolve, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error(`浏览器等待超过 ${timeoutMs / 1000} 秒，已停止等待。浏览器超时不代表后台计算已取消，后台可能仍在运行，请稍后重试。`));
+          controller.abort();
+        }, timeoutMs);
+      });
+      try {
+        const result = (async () => {
+          let response;
+          try { response = await fetch(path, { method: payload === undefined ? "GET" : "POST", credentials: "same-origin", cache: "no-store", signal: controller.signal, headers: payload === undefined ? { Accept: "application/json" } : { Accept: "application/json", "Content-Type": "application/json" }, ...(payload === undefined ? {} : { body: JSON.stringify(payload) }) }); }
+          catch { throw new Error("无法连接本地服务，请确认演示服务仍在运行，再重试。"); }
+          let data;
+          try { data = await response.json(); } catch { throw new Error("服务返回的内容不是有效 JSON，请检查服务终端。"); }
+          if (!response.ok) throw new Error(typeof data?.error === "string" ? data.error : `请求失败（HTTP ${response.status}），请检查输入或服务终端。`);
+          if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("服务返回的数据结构有误，无法展示。");
+          return data;
+        })();
+        return await Promise.race([result, deadline]);
+      } finally { clearTimeout(timer); }
+    }
+    const tabs = [$("tab-model"), $("tab-tool")];
+    function selectTab(index, focus = false) { tabs.forEach((tab, i) => { tab.setAttribute("aria-selected", String(i === index)); tab.tabIndex = i === index ? 0 : -1; $(tab.getAttribute("aria-controls")).hidden = i !== index; }); if (focus) tabs[index].focus(); }
+    tabs.forEach((tab, index) => { tab.addEventListener("click", () => selectTab(index)); tab.addEventListener("keydown", event => { let next; if (event.key === "ArrowRight") next = (index + 1) % tabs.length; if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length; if (event.key === "Home") next = 0; if (event.key === "End") next = tabs.length - 1; if (next !== undefined) { event.preventDefault(); selectTab(next, true); } }); });
+    function resetModelResult() { $("model-result").hidden = true; $("model-empty").hidden = false; $("model-empty-title").textContent = "等待一次真实推理"; $("model-empty-copy").textContent = "填写题目与四个选项后运行实验。模型候选和是否建议采信将分别显示。"; $("model-progress").textContent = "不预填答案，不模拟模型输出"; message("predict-error", ""); }
+    function countQuestion() { $("question-count").textContent = `${Array.from($("question").value).length} / 2000`; }
+    function customQuestion() { $("example").value = ""; $("source-note").textContent = "手动输入 · 编辑内容仅用于本次请求"; countQuestion(); resetModelResult(); }
+    [$("question"), ...LABELS.map(key => $("choice-" + key))].forEach(input => input.addEventListener("input", customQuestion));
+    $("example").addEventListener("change", () => { const row = examples.find(item => item.id === $("example").value); if (!row) { customQuestion(); return; } $("question").value = row.question; LABELS.forEach(key => { $("choice-" + key).value = row.choices[key]; }); $("source-note").textContent = `${TOPICS[row.topic] || row.topic} · ${row.id} · 测试题`; countQuestion(); resetModelResult(); });
+    $("model").addEventListener("change", resetModelResult);
+    $("clear-model").addEventListener("click", () => { $("question").value = ""; LABELS.forEach(key => { $("choice-" + key).value = ""; }); customQuestion(); $("question").focus(); });
+    function setModelBusy(value) {
+      modelBusy = value; $("model-fields").disabled = value; $("reload").disabled = value || initializing; $("model-result-card").setAttribute("aria-busy", String(value)); $("predict-button").setAttribute("aria-busy", String(value)); $("predict-button").disabled = value || !modelReady; $("predict-button-text").textContent = value ? "正在运行…" : "运行模型实验"; clearInterval(ticker);
+      if (value) { const start = performance.now(); $("model-empty-title").textContent = "正在执行真实推理"; $("model-empty-copy").textContent = "首次运行或切换模型可能需要加载权重，请稍候。"; $("model-progress").textContent = "请求已发送，正在等待本地服务"; ticker = setInterval(() => { $("model-progress").textContent = `已等待 ${Math.floor((performance.now() - start) / 1000)} 秒`; }, 5000); }
+    }
+    function probabilityCell(value, calibrated, key) { const cell = element("div"); if (value === null) { cell.append(element("span", "probability-unavailable", "不可用")); return cell; } const text = `${(value * 100).toFixed(1)}%`; const bar = element("progress", calibrated ? "calibrated" : "", text); bar.max = 1; bar.value = value; bar.setAttribute("aria-label", `选项 ${key} 的${calibrated ? "温度校准概率" : "原始选项内概率"} ${text}`); cell.append(element("span", "probability-value", text), bar); return cell; }
+    function renderModel(data, payload) {
+      if (!LABELS.includes(data.prediction) || typeof data.output !== "string" || !validProbabilities(data.option_probabilities)) throw new Error("模型返回的候选、原文或概率数据不完整，未展示本次结果。");
+      const reliability = data.reliability;
+      const calibrated = reliability?.status === "calibrated" && validProbabilities(reliability.probabilities) && finite(reliability.temperature) && reliability.temperature > 0;
+      const accepted = calibrated && reliability.accepted === true;
+      $("candidate-letter").textContent = data.prediction; $("candidate-text").textContent = payload.choices[data.prediction]; $("result-context").textContent = `${payload.model === "base" ? "MiniMind 基座" : payload.model} · 当前输入的选项评分候选`;
+      $("verdict-box").classList.toggle("accepted", accepted); $("verdict-title").textContent = accepted ? "达到当前验证阈值" : "建议暂不采信";
+      $("verdict-reason").textContent = typeof reliability?.reason === "string" && reliability.reason.trim() ? reliability.reason : "服务未提供完整、可用的校准与采信依据，请独立核对题目和候选。";
+      if (!calibrated && reliability?.accepted === true) $("verdict-reason").textContent = "服务返回的校准信息不完整，无法确认验证阈值，请独立核对候选。";
+      $("calibration-status").textContent = calibrated ? "服务器温度校准" : "校准不可用";
+      $("probabilities").replaceChildren(...LABELS.map(key => { const row = element("div", "probability-row"); row.append(element("span", "option-key", key), probabilityCell(data.option_probabilities[key], false, key), probabilityCell(calibrated ? reliability.probabilities[key] : null, true, key)); return row; }));
+      $("log-scores").textContent = "原始 log P · " + LABELS.map(key => `${key} ${finite(data.option_scores?.[key]) ? data.option_scores[key].toFixed(4) : "—"}`).join("  /  ");
+      $("temperature").textContent = calibrated ? reliability.temperature.toFixed(4) : "不可用"; $("policy-model").textContent = display(reliability?.policy_model); $("policy-scope").textContent = typeof reliability?.scope === "string" && reliability.scope.trim() ? reliability.scope : "服务未声明适用范围，不能据此外推到其他题目或模型。";
+      $("raw-output").textContent = data.output || "（未生成可见文本）";
+      const parsed = data.generation_prediction;
+      $("format-status").textContent = LABELS.includes(parsed) ? `格式有效 · 解析为 ${parsed}` : parsed === "DISABLED" ? "未启用贪心生成" : "格式无效 · 未解析为 A–D";
+      $("generation-note").textContent = LABELS.includes(parsed) ? `有效格式只说明输出符合选项格式，不保证正确。${parsed === data.prediction ? "贪心候选与评分候选一致。" : "贪心候选与评分候选不同。"}` : "保留服务返回的原文，不补写答案或解释。格式无效不影响查看候选评分。";
+      for (const [id, key, digits] of [["latency", "latency_ms", 1], ["generation-latency", "generation_latency_ms", 1], ["wall-time", "wall_time_ms", 1], ["load-time", "load_time_ms", 1], ["prompt-tokens", "prompt_tokens", 0], ["token-count", "token_count", 0]]) $(id).textContent = metric(data[key], digits);
+      $("model-empty").hidden = true; $("model-result").hidden = false; announce(`模型实验完成。候选 ${data.prediction}，${accepted ? "达到当前验证阈值，仍需核对" : "建议暂不采信"}。`);
+    }
+    $("predict-form").addEventListener("submit", async event => {
+      event.preventDefault(); if (modelBusy || !modelReady) return; resetModelResult();
+      const question = $("question").value.trim(), choices = Object.fromEntries(LABELS.map(key => [key, $("choice-" + key).value.trim()]));
+      if (!question || LABELS.some(key => !choices[key])) { message("predict-error", "请填写题目与全部四个选项，内容不能只有空白。"); return; }
+      if (new Set(Object.values(choices)).size !== 4) { message("predict-error", "四个选项的内容需要互不相同，请检查重复项。"); return; }
+      const payload = { model: $("model").value, question, choices }; setModelBusy(true);
+      try { renderModel(await request("/api/predict", payload, { timeoutMs: 120000 }), payload); } catch (error) { resetModelResult(); $("model-empty-title").textContent = "本次推理未完成"; message("predict-error", error.message); announce("模型请求失败，请检查输入区提示。"); } finally { setModelBusy(false); }
+    });
+    async function initialize() {
+      if (initializing || modelBusy) return; initializing = true;
+      try {
+        $("reload").disabled = true; $("reload").textContent = "正在连接…"; $("predict-button").disabled = true; modelReady = false; message("setup-error", "");
+        $("connection").className = "connection"; $("connection-text").textContent = "正在连接本地服务";
+        const results = await Promise.allSettled([request("/api/models"), request("/api/examples")]);
+        try {
+          if (results[0].status === "rejected") throw results[0].reason;
+          const data = results[0].value; if (!Array.isArray(data.models) || !data.models.every(name => typeof name === "string" && name.length > 0)) throw new Error("模型列表格式有误，请检查本地服务。");
+          const previous = $("model").value; $("model").replaceChildren(...data.models.map(name => { const option = element("option", "", name === "base" ? "MiniMind · 基座" : `LoRA · ${name}`); option.value = name; return option; }));
+          if (data.models.includes(previous)) $("model").value = previous; else if (data.models.includes(data.current_model)) $("model").value = data.current_model;
+          modelReady = data.models.length > 0 && data.weights_available === true; $("model").disabled = data.models.length === 0; $("connection").className = "connection online"; $("connection-text").textContent = "本地服务已连接";
+          $("runtime-note").textContent = `${display(data.device)} · ${display(data.dtype)} · 当前驻留模型 ${data.current_model || "尚未加载"} · 首次或切换时加载权重`;
+          if (!modelReady) message("setup-error", data.models.length ? "基础权重不可用，模型实验暂不能运行。页面置换工具无需模型权重，仍可使用。" : "服务未提供可用模型，页面置换工具仍可独立使用。");
+        } catch (error) { $("connection").className = "connection failed"; $("connection-text").textContent = "模型服务连接失败"; message("setup-error", error.message); }
+        const previousExample = $("example").value; examples = [];
+        $("example").replaceChildren(element("option", "", "手动填写题目")); $("example").firstElementChild.value = "";
+        try {
+          if (results[1].status === "rejected") throw results[1].reason;
+          const rows = results[1].value.examples; if (!Array.isArray(rows)) throw new Error("题库格式有误，仍可手动填写。");
+          examples = rows.filter(row => row && typeof row.id === "string" && typeof row.question === "string" && LABELS.every(key => typeof row.choices?.[key] === "string"));
+          examples.forEach((row, index) => { const option = element("option", "", `${String(index + 1).padStart(2, "0")} · ${TOPICS[row.topic] || row.topic || "其他"} · ${row.id}`); option.value = row.id; $("example").append(option); });
+          if (examples.some(row => row.id === previousExample)) $("example").value = previousExample;
+          $("source-note").textContent = examples.length ? `${examples.length} 道已有测试题可选，也可手动填写。` : "暂无可用题目，可以手动填写题目和选项。";
+        } catch (error) { $("source-note").textContent = `${error.message} 可以手动填写题目和选项。`; }
+      } finally { initializing = false; $("reload").disabled = false; $("reload").textContent = "重新连接服务与题库"; $("predict-button").disabled = !modelReady; }
+    }
+    $("reload").addEventListener("click", initialize);
+    function parseReferences(text) {
+      const trimmed = text.trim(); if (!trimmed) throw new Error("请至少输入一个非负整数页号。");
+      const groups = trimmed.split(/[,，]/); if (groups.some(group => !group.trim())) throw new Error("逗号之间缺少页号，请删除连续逗号或首尾逗号。");
+      const tokens = groups.flatMap(group => group.trim().split(/\s+/));
+      if (tokens.length > 256) throw new Error("页面访问串最多包含 256 个页号，请缩短后重试。");
+      return tokens.map((token, index) => { if (!/^\d+$/.test(token)) throw new Error(`第 ${index + 1} 项“${token}”不是非负整数，请使用逗号或空白分隔页号。`); const page = Number(token); if (!Number.isSafeInteger(page) || page > 1000000) throw new Error(`第 ${index + 1} 个页号超出范围，请输入 0–1000000 的整数。`); return page; });
+    }
+    function resetTool() { toolData = null; traceRows = []; $("tool-result").hidden = true; $("trace-card").hidden = true; $("tool-empty").hidden = false; $("tool-progress").textContent = "输入已就绪，运行后查看真实工具结果"; message("tool-error", ""); }
+    function algorithmHelp() { $("algorithm-help").textContent = $("algorithm").value === "FIFO" ? "FIFO 按装入先后淘汰页面，命中不会改变队列顺序。" : "LRU 淘汰最近最少使用的页面，每次命中都会更新最近使用顺序。"; }
+    ["algorithm", "frame-count", "references"].forEach(id => $(id).addEventListener(id === "algorithm" ? "change" : "input", () => { resetTool(); algorithmHelp(); }));
+    $("classic").addEventListener("click", () => { $("references").value = CLASSIC; $("frame-count").value = "3"; $("algorithm").value = "FIFO"; resetTool(); algorithmHelp(); });
+    function setToolBusy(value) { toolBusy = value; $("tool-fields").disabled = value; $("tool-button").setAttribute("aria-busy", String(value)); $("tool-result-card").setAttribute("aria-busy", String(value)); $("tool-button-text").textContent = value ? "正在计算…" : "计算置换轨迹"; if (value) $("tool-progress").textContent = "正在请求本地确定性求解器，无需 GPU"; }
+    function pages(nodes, currentPage, arrows = false) { const group = element("div", "cell-pages"); nodes.forEach((page, index) => { if (index && arrows) group.append(element("span", "arrow", "→")); group.append(element("span", "page-chip" + (page === currentPage ? " current" : ""), page)); }); if (!nodes.length) group.append(element("span", "muted tiny", "空")); return group; }
+    function validateTool(data, payload) {
+      if (!data || data.mode !== "verified-tool" || data.verification?.passed !== true || data.verification?.steps_checked !== payload.references.length) throw new Error("工具来源或完整轨迹校验标记无效，未展示本次结果。");
+      if (data.algorithm !== payload.algorithm || data.frame_count !== payload.frame_count || !Array.isArray(data.references) || data.references.length !== payload.references.length || data.references.some((page, index) => page !== payload.references[index]) || !integer(data.faults) || !integer(data.hits) || data.faults + data.hits !== data.references.length || !Array.isArray(data.steps) || data.steps.length !== data.references.length) throw new Error("工具响应与本次输入不匹配或数据不完整，未展示轨迹。");
+      data.steps.forEach((step, index) => { if (!step || step.index !== index + 1 || step.page !== data.references[index] || typeof step.hit !== "boolean" || !(step.evicted === null || integer(step.evicted)) || !Array.isArray(step.resident_pages) || !Array.isArray(step.policy_order) || !step.resident_pages.every(integer) || !step.policy_order.every(integer)) throw new Error("工具返回了无效的逐步轨迹，请检查服务终端。"); });
+      if (data.steps.filter(step => !step.hit).length !== data.faults) throw new Error("工具统计与轨迹不一致，未展示本次结果。");
+    }
+    function updateStep() {
+      if (!toolData) return; const position = Number($("step-slider").value), step = toolData.steps[position - 1];
+      $("step-position").textContent = `${position} / ${toolData.steps.length}`; $("queue").replaceChildren(pages(step ? step.policy_order : [], step?.page, true));
+      $("step-description").textContent = step ? `第 ${step.index} 步访问页 ${step.page}，${step.hit ? "命中" : "缺页"}。${step.evicted === null ? "未淘汰页面。" : `淘汰页 ${step.evicted}。`}` : "初始状态，所有页框为空，尚未访问任何页面。";
+      $("step-slider").setAttribute("aria-valuetext", step ? `第 ${position} 步，访问 ${step.page}，${step.hit ? "命中" : "缺页"}` : "第 0 步，初始状态");
+      $("previous-step").disabled = position === 0; $("next-step").disabled = position === toolData.steps.length; traceRows.forEach((row, index) => { row.classList.toggle("current-step", index === position - 1); if (index === position - 1) row.setAttribute("aria-current", "step"); else row.removeAttribute("aria-current"); });
+    }
+    function renderTool(data, payload) {
+      validateTool(data, payload); toolData = data;
+      $("faults").textContent = String(data.faults); $("hits").textContent = String(data.hits); $("hit-rate").textContent = `${(data.hits / data.references.length * 100).toFixed(1)}%`; $("tool-context").textContent = `${data.algorithm} · ${data.frame_count} 个页框 · ${data.references.length} 次访问 · ${display(data.mode)}`;
+      $("tool-explanation").textContent = display(data.explanation); $("verification").textContent = display(data.verification); $("queue-title").textContent = data.algorithm === "FIFO" ? "FIFO 装入队列" : "LRU 使用顺序"; $("queue-help").textContent = data.algorithm === "FIFO" ? "左侧最早装入，将优先淘汰。右侧最新装入。" : "左侧最久未使用，将优先淘汰。右侧最近使用（MRU）。";
+      let faults = 0; traceRows = data.steps.map(step => { const row = element("tr"); const indexCell = element("th", "", step.index); indexCell.scope = "row"; const state = element("td"); state.append(element("span", step.hit ? "hit" : "fault", step.hit ? "命中" : "缺页")); const resident = element("td"), order = element("td"); resident.append(pages(step.resident_pages, step.page)); order.append(pages(step.policy_order, step.page, true)); if (!step.hit) faults++; row.append(indexCell, element("td", "", step.page), state, element("td", "", step.evicted === null ? "—" : step.evicted), resident, order, element("td", "", faults)); return row; });
+      $("trace-body").replaceChildren(...traceRows); $("step-slider").max = String(data.steps.length); $("step-slider").value = "0"; $("tool-empty").hidden = true; $("tool-result").hidden = false; $("trace-card").hidden = false; updateStep(); announce(`${data.algorithm} 工具计算完成，缺页 ${data.faults} 次，命中 ${data.hits} 次。`);
+    }
+    $("step-slider").addEventListener("input", updateStep);
+    $("previous-step").addEventListener("click", () => { $("step-slider").value = String(Math.max(0, Number($("step-slider").value) - 1)); updateStep(); });
+    $("next-step").addEventListener("click", () => { if (!toolData) return; $("step-slider").value = String(Math.min(toolData.steps.length, Number($("step-slider").value) + 1)); updateStep(); });
+    $("tool-form").addEventListener("submit", async event => {
+      event.preventDefault(); if (toolBusy) return; resetTool(); let payload;
+      try { const frameText = $("frame-count").value.trim(); if (!/^\d+$/.test(frameText) || !Number.isSafeInteger(Number(frameText)) || Number(frameText) < 1 || Number(frameText) > 32) throw new Error("页框数量必须为 1–32 的整数。"); const algorithm = $("algorithm").value; if (!["FIFO", "LRU"].includes(algorithm)) throw new Error("请选择 FIFO 或 LRU 算法。"); payload = { algorithm, frame_count: Number(frameText), references: parseReferences($("references").value) }; } catch (error) { message("tool-error", error.message); return; }
+      setToolBusy(true); try { renderTool(await request("/api/tool/paging", payload), payload); } catch (error) { resetTool(); message("tool-error", error.message); announce("置换工具请求失败，请检查输入区提示。"); } finally { setToolBusy(false); }
+    });
+    initialize();
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "schema_version": 1,
+  "snapshot": "F:\\looking work\\minimind-lab\\experiments\\optimization-v2",
+  "requires_gpu": false,
+  "gpu_inference_rerun": false,
+  "selected": "qkvo-r8",
+  "identity": {
+    "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+    "adapter_sha256": "5153d8203edda33d5a8ebac8132ddbbc701286bd0c1191918dd3deae61e7fceb",
+    "dtype": "bfloat16",
+    "adapter_metadata_sha256": "6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6"
+  },
+  "dataset_rows": {
+    "validation": 48,
+    "test": 72,
+    "challenge": 120
+  },
+  "dataset_families": {
+    "validation": 16,
+    "test": 24,
+    "challenge": 60
+  },
+  "benchmarks": {
+    "base": {
+      "summaries": {
+        "reference": {
+          "count": 144,
+          "wall_p50_ms": 126.98375000036322,
+          "wall_p95_ms": 162.87628002464768,
+          "model_p50_ms": 125.9383000433445,
+          "serial_questions_per_second": 7.607944005846029,
+          "peak_allocated_bytes": 427828224
+        },
+        "shared_prefill": {
+          "count": 144,
+          "wall_p50_ms": 112.35335003584623,
+          "wall_p95_ms": 143.25273497670423,
+          "model_p50_ms": 110.34835001919419,
+          "serial_questions_per_second": 8.560443331508395,
+          "peak_allocated_bytes": 425283072
+        }
+      },
+      "recomputed_means": {
+        "reference": {
+          "wall_mean_ms": 131.44155625114865,
+          "model_mean_ms": 130.3909868046402
+        },
+        "shared_prefill": {
+          "wall_mean_ms": 116.81637986192881,
+          "model_mean_ms": 114.74679722313239
+        }
+      },
+      "wall_median_speedup": 1.1302177457089546,
+      "equivalence": {
+        "pairs": 336,
+        "all_equal": true,
+        "max_score_error": 0.0
+      },
+      "unique_questions": 240,
+      "timing_rows": 288,
+      "source_hashes_verified": 9,
+      "tokenizer_hashes_verified": 2
+    },
+    "qkvo-r8": {
+      "summaries": {
+        "reference": {
+          "count": 144,
+          "wall_p50_ms": 71.47900003474206,
+          "wall_p95_ms": 91.90365500689948,
+          "model_p50_ms": 70.36725000943989,
+          "serial_questions_per_second": 13.475943377228296,
+          "peak_allocated_bytes": 311130112
+        },
+        "shared_prefill": {
+          "count": 144,
+          "wall_p50_ms": 49.213499994948506,
+          "wall_p95_ms": 72.39998998702502,
+          "model_p50_ms": 47.213500016368926,
+          "serial_questions_per_second": 19.082922454693957,
+          "peak_allocated_bytes": 308233728
+        }
+      },
+      "recomputed_means": {
+        "reference": {
+          "wall_mean_ms": 74.20630764075516,
+          "model_mean_ms": 73.19528541524454
+        },
+        "shared_prefill": {
+          "wall_mean_ms": 52.402874998531644,
+          "model_mean_ms": 50.252722918634795
+        }
+      },
+      "wall_median_speedup": 1.4524266723984065,
+      "equivalence": {
+        "pairs": 336,
+        "all_equal": true,
+        "max_score_error": 0.0
+      },
+      "unique_questions": 240,
+      "timing_rows": 288,
+      "source_hashes_verified": 9,
+      "tokenizer_hashes_verified": 2
+    }
+  },
+  "total_equivalence_pairs": 672,
+  "calibration": {
+    "files": {
+      "calibration.json": {
+        "byte_equal": true,
+        "float_tolerance_fallback": false
+      },
+      "report.json": {
+        "byte_equal": true,
+        "float_tolerance_fallback": false
+      },
+      "report.md": {
+        "byte_equal": true,
+        "float_tolerance_fallback": false
+      }
+    },
+    "all_byte_equal": true,
+    "fit_split": "validation",
+    "test_source_unchanged": true,
+    "validation_count": 48,
+    "test_count": 72
+  },
+  "limitations": [
+    "Checks recorded evidence without rerunning GPU inference or training.",
+    "Checkpoint binaries are identified by historical digest metadata and are not loaded.",
+    "Calibration JSON permits only float/float tolerance of 1e-12 when bytes differ. Markdown remains exact."
+  ]
+}

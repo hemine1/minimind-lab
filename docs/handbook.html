@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniMind CSLab 项目全流程手册</title><style>
 :root{color-scheme:light;--ink:#15243a;--muted:#526278;--line:#d9e1eb;--accent:#145d74}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1f4f8;font:16px/1.85 'Microsoft YaHei','PingFang SC',sans-serif}main{max-width:1100px;margin:auto;padding:64px;background:white}header{padding:0 0 36px;border-bottom:2px solid var(--ink)}.eyebrow{font:700 12px/1.4 sans-serif;letter-spacing:.16em;color:var(--accent)}h1{font-size:38px;line-height:1.4;letter-spacing:-1px}h2{font-size:29px;margin-top:3rem}h3{font-size:22px;margin-top:2rem}h4{font-size:18px}p,li{max-width:90ch}nav{display:grid;gap:10px;margin:30px 0;padding:24px 0;border-bottom:1px solid var(--line)}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}pre{background:#f0f3f6;padding:20px;overflow:auto;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.88em}td code,li code{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;padding:11px 13px;vertical-align:top}th{background:#edf2f7}tbody tr:nth-child(even){background:#fafbfd}.table-scroll{overflow:auto}blockquote{margin-left:0;padding-left:18px;border-left:3px solid var(--line);color:var(--muted)}section{border-top:1px solid var(--line);padding-top:12px;margin-top:50px}img,svg{max-width:100%;height:auto}footer{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:13px}@media(max-width:700px){main{padding:26px 20px}h1{font-size:30px}h2{font-size:25px}table{min-width:650px}}@media print{body{background:white;font-size:10pt;line-height:1.7}main{padding:0;max-width:none}nav{display:none}section{break-before:page;border-top:0;margin-top:0}h2,h3,h4{break-after:avoid}tr,pre{break-inside:avoid}a{color:inherit}pre{font-size:8pt}.table-scroll{overflow:visible}table{font-size:8pt}footer{font-size:8pt}@page{size:A4;margin:20mm}}
-</style></head><body><main><header><p class="eyebrow">MINIMIND CSLAB / ENGINEERING PORTFOLIO</p><h1>MiniMind 领域适配项目全流程手册</h1><p>从原项目审查、数据与实现，到真实实验、复现验收和技术答辩。本手册由仓库中版本化 Markdown 章节生成，结果以原始预测和运行清单为依据。</p></header><nav><a href="#01-project-book">MiniMind-CSLab 项目设计与完成记录</a><a href="#02-architecture">MiniMind-CSLab 架构与代码导读</a><a href="#03-experiment-protocol">MiniMind-CSLab 实验协议</a><a href="#04-development-process">MiniMind-CSLab 开发流程与复现记录</a><a href="#05-demo-and-interview">MiniMind-CSLab 演示、求职表达与技术问答</a><a href="#06-results">实际实验结果与结论</a><a href="#07-acceptance">交付验收与复现证据</a></nav><svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160" role="img" aria-labelledby="title description">
+</style></head><body><main><header><p class="eyebrow">MINIMIND CSLAB / ENGINEERING PORTFOLIO</p><h1>MiniMind 领域适配项目全流程手册</h1><p>从原项目审查、数据与实现，到真实实验、复现验收和技术答辩。本手册由仓库中版本化 Markdown 章节生成，结果以原始预测和运行清单为依据。</p></header><nav><a href="#01-project-book">MiniMind-CSLab 项目设计与完成记录</a><a href="#02-architecture">MiniMind-CSLab 架构与代码导读</a><a href="#03-experiment-protocol">MiniMind-CSLab 实验协议</a><a href="#04-development-process">MiniMind-CSLab 开发流程与复现记录</a><a href="#05-demo-and-interview">MiniMind-CSLab 演示、求职表达与技术问答</a><a href="#06-results">实际实验结果与结论</a><a href="#07-acceptance">交付验收与复现证据</a><a href="#08-optimization-v2">第二轮推理效率与可靠性交付</a><a href="#09-technical-reference">MiniMind CSLab 技术参考</a><a href="#10-development-log">开发日志与问题处理记录</a><a href="#11-review-and-roadmap">多维复核与后续优化路线</a></nav><svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160" role="img" aria-labelledby="title description">
   <title id="title">MiniMind-CSLab 架构与实验隔离边界</title>
   <desc id="description">继承 MiniMind 模型与 tokenizer，使用本地 full SFT 权重。数据按场景族 ID 切分为训练、验证、测试。三个 LoRA 配置均已完成三轮、63 次更新，按最低验证答案与 EOS 的 token NLL 选出 qkvo-r8，测试前保存 selection.json。base 与三个配置均已完成 likelihood 与最多六个新 token 的 greedy 评测。图示对应本轮实测流程，结果与验收证据保存在发布快照及实验结果、验收记录中。短输出格式改善已观察到，尚无稳定知识提升证据。</desc>
   <defs>
@@ -411,6 +411,7 @@ $BaseWeights = &#x27;E:/MiniMindProject/weights-pytorch/full_sft_768.pth&#x27;
 <h3>复现与未覆盖范围</h3>
 <p>运行 README 中的完整实验命令可在新目录重跑。预测文件和训练记录可在没有 GPU 的环境重新生成统计报告，精确哈希见发布快照的 artifact-manifest.json。机器负载未隔离，跨硬件不保证逐位一致。</p>
 <p>本轮没有完整从零预训练，没有生产并发服务、真实考试数据、人类盲评、多训练种子、Linux GPU 验证或已执行的云端 CI 结果。模型权重和 adapter 位于本机 runs 中，没有纳入源码 Git 提交。</p></section><section id="07-acceptance"><h2>交付验收与复现证据</h2>
+<p>本章保留首轮交付验收。第二轮实测见<a href="#08-optimization-v2">优化记录</a>，最新复核、364 项 Python 测试、52 项前端测试和交付边界见<a href="#11-review-and-roadmap">多维复核</a>。</p>
 <p>本轮交付 MiniMind CSLab 的源码、数据、实验、报告、演示与全流程文档。基于已有计算机基础方向，将任务收窄为中文计算机系统四选一领域适配。新增实现与文档使用 AI 辅助开发和多子任务交叉审阅，模型架构、tokenizer 和基座权重归上游。</p>
 <h3>交付清单</h3>
 <div class="table-scroll"><table><thead><tr><th>范围</th><th>已交付内容</th><th>证据入口</th></tr></thead><tbody><tr><td>立项与解构</td><td>原实现审查、问题优先级、目标及贡献边界</td><td><a href="#01-project-book">项目书</a>、<a href="audits/original-code-audit.md">原代码审计</a></td></tr><tr><td>项目本体</td><td>数据、LoRA、训练恢复、独立评测、统计报告、本机 HTTP 演示</td><td><a href="#02-architecture">架构说明</a>、仓库 <code>minimind_lab/</code></td></tr><tr><td>数据</td><td>168/48/72 行，56/16/24 个场景族，整族留出与答案均衡</td><td><a href="../data/DATA_CARD.md">数据卡</a>、<a href="audits/data-review-resolution.md">修订记录</a></td></tr><tr><td>正式训练</td><td>qo-r4、qo-r8、qkvo-r8 三组各三轮，单训练种子 42</td><td><a href="../experiments/local-3060-v1/artifact-manifest.json">快照摘要</a>、<a href="#06-results">实际结果</a></td></tr><tr><td>独立挑战</td><td>120 道页面置换题，60 族，精确算法单独计分</td><td><a href="../challenges/paging/README.md">挑战说明</a>、<a href="../experiments/local-3060-v1/challenge-report/index.html">挑战报告</a></td></tr><tr><td>过程记录</td><td>数据修订、真实断点恢复、集成缺陷与回归检查</td><td><a href="#04-development-process">开发过程</a>、<a href="audits/integration-review.md">集成审阅</a></td></tr><tr><td>展示与答辩</td><td>真实模型页面、可打印手册、演示顺序及问答</td><td><a href="#05-demo-and-interview">演示与答辩</a>、<a href="handbook.html">全流程手册</a></td></tr></tbody></table></div>
@@ -437,4 +438,533 @@ python scripts/verify_release.py --output runs/release-verification.json</code><
 <p>原 <code>E:/MiniMindProject</code> 作为只读来源保留。最终复核其内层上游仓库 <code>minimind</code> 的 HEAD 为 <code>6c774d858ac7069e89c45c9968420438df8d0bb8</code>，porcelain、暂存与未暂存 diff 均为空，见<a href="../experiments/acceptance/original-source-state.json">原源码状态</a>。外层目录没有 Git 仓库，未对其全部大数据和历史输出建立前后字节快照。</p>
 <p>新仓库位于 <code>F:/looking work/minimind-lab</code>，复用电脑已有 Git 身份进行本地提交。未配置远端、未推送、未上传模型或数据。<code>runs/</code> 中保留实际 adapter、恢复文件和原始运行记录，源码 Git 排除大权重与二进制训练产物。复制文件的上游许可和摘要保存在 <a href="../THIRD_PARTY_NOTICES.md">第三方说明</a>及 <code>vendor/minimind/provenance.json</code>。新增代码与合成数据的对外发布许可仍待所有者选择。</p>
 <p>上游模型文件保留两处既有行尾空白，以维持已记录的来源与训练源码摘要。<code>.gitattributes</code> 仅对该文件豁免行尾空白检查，其余提交内容执行正常空白检查。</p>
-<p>Windows 本机测试与 GPU 实验已执行。GitHub Actions 已配置 Windows/Ubuntu CPU 检查，云端尚未运行。未宣称 Linux GPU 验证、生产鉴权、外网服务、完整从零预训练或通用问答质量。</p></section><footer>MiniMind 模型实现与基座权重归属上游项目。新增工程与小规模合成实验的能力范围详见正文。使用浏览器打印功能可导出本手册。</footer></main></body></html>
+<p>Windows 本机测试与 GPU 实验已执行。GitHub Actions 已配置 Windows/Ubuntu CPU 检查，云端尚未运行。未宣称 Linux GPU 验证、生产鉴权、外网服务、完整从零预训练或通用问答质量。</p></section><section id="08-optimization-v2"><h2>第二轮推理效率与可靠性交付</h2>
+<h3>1. 目标、基线与交付范围</h3>
+<p>本轮在既有 MiniMind CSLab 上增加共享 prefill 推理、四选项温度校准、候选答案采信策略和确定性 FIFO/LRU 工具。原始 baseline commit <code>6c2886bd1e619792f8f2359016b159e7d82ac33c</code> 保留。训练、数据构建、<code>runtime.py</code>、<code>lora.py</code>、<code>evaluate.py</code> 和 <code>vendor/</code> 沿用原实现，既有权重、adapter、数据与首轮报告保持原样。本轮没有重训。固定配置见<a href="../configs/optimization-v2.json">优化配置</a>。</p>
+<p>优先优化推理效率与可靠性，依据来自已有实验。验证集预选的 qkvo-r8 在主测试上为 19/72、26.39%，基座为 17/72、23.61%，差值 +2.78 个百分点，配对题族 bootstrap 95% 区间为 −4.17 至 +9.72 个百分点，尚未证明显著或稳定的知识能力提升。原有评测同时调用选项评分与独立生成，重复处理同一提示，存在可以直接验证的计算开销。原始四选项归一化分数也需要明确概率范围与采信条件。首轮证据见<a href="#06-results">主测试结果</a>和<a href="../experiments/local-3060-v1/test-report/summary.json">主测试原始汇总</a>。</p>
+<p>本轮把耗时、输出等价、校准指标与知识准确率分别报告。速度提升只说明固定本机请求的处理效率。正温度保持选项排序。确定性工具结果有独立来源，不能计为模型答题收益。</p>
+<h3>2. 共享 prefill、KV cache 与最后位置输出</h3>
+<p><a href="../minimind_lab/evaluate.py">原评测入口</a>先对完整提示做一次 forward，取得最后位置的 A/B/C/D 分数，随后独立调用 <code>model.generate(..., do_sample=False, use_cache=True)</code>。生成调用会再次 prefill 同一提示，vendor 生成入口默认还会计算所有输入位置的词表投影。</p>
+<p><a href="../minimind_lab/fast_inference.py">新推理入口</a>通过公开 forward 接口完成以下步骤。</p>
+<ol><li>使用原 <code>chat_prefix</code> 构造提示，保留相同的 512-token 实验窗口和默认 6 个新 token 预算。</li><li>首次 forward 传入 <code>past_key_values=None</code>、<code>use_cache=True</code>、<code>logits_to_keep=1</code>，同时取得最后位置 logits 和各层 KV cache。提示的上下文计算仍然完整执行，<code>lm_head</code> 只投影最后位置的隐藏状态。</li><li>对该位置的全词表 logits 转为 float32，再执行全词表 <code>log_softmax</code>，从中取 A/B/C/D 原始分数并排序。四个字母必须各对应一个互不相同的 token。</li><li>直接复用首次 forward 的 logits 选择第一个生成 token。后续每步只输入一个新 token，并传回上一轮 cache。缓存按 vendor 的 GQA 布局验证，单层 K/V 形状为 <code>[1, 已处理长度, KV头数, head_dim]</code>。</li><li>遇到 EOS 或耗尽预算即结束。EOS 计入预算与 <code>token_count</code>，文本解码可以隐藏 EOS。缓存仅供当前请求使用。</li></ol>
+<p>生成每步都在原始全词表 logits 上执行 <code>argmax</code>，保留 vendor 的 greedy 语义和最小 token ID 平局顺序。生成没有 A/B/C/D 词表限制，也没有采样或为了通过解析而改写输出。选项分数平局按 A/B/C/D 顺序处理。原始文本继续使用原 <code>parse_generation</code>，只接受单个大写选项及允许的一个结尾标点，其他输出保留为 <code>INVALID</code>。</p>
+<p>等价检查逐项比较 <code>prediction</code>、<code>output</code>、<code>generation_prediction</code>、<code>token_count</code> 和 <code>prompt_tokens</code>，要求完全相同。A/B/C/D 四个分数必须有限，最大绝对误差上限为 <code>1e-5</code>。字符串与计数检查覆盖当前公开输出字段，原始生成 token 序列的对照另见<a href="../tests/test_fast_inference.py">推理回归测试</a>。这些检查只覆盖已测配置与输入。</p>
+<p>输入或运行状态不满足约束时会显式失败，包括训练模式、设备不匹配、非有限 logits、非法 token ID、超长提示和不支持的 cache 结构。实现使用 <code>torch.inference_mode()</code>，不会替调用方切换模型模式或修改权重。</p>
+<h3>3. validation 专用校准与验证集接受阈值</h3>
+<p><a href="../minimind_lab/calibration.py">校准实现</a>只处理原始 A/B/C/D scores。对四项执行带正温度的 softmax，得到给定四个选项内的条件概率。完整词表中其他 token 的概率质量不在这个分布内，因此不能把最大选项概率解释成通用正确率保证。</p>
+<p>温度只使用历史<a href="../experiments/local-3060-v1/validation/qkvo-r8-likelihood.jsonl">validation 预测</a>拟合。固定对数网格从 0.25 到 8，共 121 个温度，选择四选项条件 NLL 最小的一项，精确平局时选择较小温度。正温度保留原始 argmax 与平局顺序，预测字母和准确率随之保持。</p>
+<p>接受阈值同样只由 validation 选择。候选包括 0、1 和所有不同的校准后验证集最大选项概率，另记录 <code>null</code>，表示对全部候选建议暂不采信。最大条件概率大于等于阈值时接受，接受集合必须同时覆盖至少 8 个不同 <code>family_id</code>，且按样本加权的经验准确率至少为 80%。在合格候选中选择接受样本最多的一项，平局时选择较小阈值。8 个 family 按不同题族计数，同族的多个变体不能重复计为多个 family。</p>
+<p>所有数值阈值都不合格时，最终 <code>threshold=null</code>，对全部模型候选设置 <code>accepted=false</code>。工作台继续保留真实候选字母、原始分数和全词表 greedy 文本，明确显示建议暂不采信。该处理不把错误候选隐藏，也不把未接受集合的准确率写成 100%。接受样本为零时，选择性准确率和经验风险均为 <code>null</code>，非空测试集覆盖率为 0。</p>
+<p><a href="../scripts/evaluate_calibration.py">离线校准脚本</a>先按历史选择记录锁定 qkvo-r8，校验 validation 预测、数据与 metadata，拟合后在内存中完成策略的确定性序列化，再打开 test 标签。测试阶段只报告冻结策略的表现，不重新拟合温度或阈值。脚本复用首轮预测，不加载模型，也不发起模型推理。validation 与 test 的 ID 和 family 必须隔离。</p>
+<p>策略通过必需字段 <code>adapter_metadata_sha256</code> 绑定<a href="../experiments/local-3060-v1/training/qkvo-r8/adapter.json">归档 adapter 旁车 JSON</a>的完整字节。alpha 决定 LoRA 增量的缩放，仅检查 adapter 张量文件无法识别 alpha 变化。离线脚本先按<a href="../experiments/local-3060-v1/artifact-manifest.json">首轮文件摘要</a>核对旁车 JSON 和<a href="../experiments/local-3060-v1/training/qkvo-r8/manifest.json">训练 manifest</a>，再检查完整 config、目标模块、基座与 adapter 身份的一致性。</p>
+<p>服务加载实际基座、adapter 及相邻的 <code>adapter.json</code> 时计算三个文件的 SHA256，并用加载前后的文件状态检查发现加载期间的变化。应用策略前核对模型名、三个摘要、dtype 与 CUDA 运行条件。旁车配置与策略不一致时返回未校准状态和 <code>accepted=false</code>。策略缺失或其他身份不匹配时同样建议暂不采信，也不冒用其他模型的校准概率。base 没有套用 qkvo-r8 策略。策略格式损坏会导致启动失败，应先核查输入文件。</p>
+<p>validation 已用于首轮模型选择，又用于本轮温度和阈值选择，存在适应性。family 内变体相关，不同 family 之间的独立性也未获证明。至少 8 个 family 与 80% 经验准确率是本项目的经验条件，不提供总体风险、线上风险或分布变化后的保证。</p>
+<h3>4. 确定性 FIFO/LRU 工具</h3>
+<p><a href="../minimind_lab/assisted.py">工具入口</a>只接受显式结构化请求，请求必须且只能包含 <code>algorithm</code>、<code>frame_count</code>、<code>references</code>。算法取大写 <code>FIFO</code> 或 <code>LRU</code>，页框数为 1 至 32 的整数，引用串包含 1 至 256 个页号，页号范围为 0 至 1000000。整数项拒绝布尔值与浮点数。工具不会从自由题干猜测参数。</p>
+<p>工具将不可变输入快照同时交给<a href="../minimind_lab/paging.py">页面置换实现</a>中的 <code>solve_paging</code> 与 <code>naive_reference</code>。核对算法、页框数、引用串、缺页和命中总数，并逐步比较索引、访问页、是否命中、淘汰页、驻留页集合和置换顺序。任一步不一致或返回结构损坏，均拒绝给出已核验结果。两个实现共享输入校验与数据类，交叉核验的范围不包含形式化证明。</p>
+<p>成功响应带有 <code>mode=verified-tool</code>、<code>verification.passed=true</code> 和完整 <code>steps</code>。FIFO 命中保持入队顺序，LRU 命中更新最近使用顺序。驻留页按页号排序，<code>policy_order</code> 从下一个淘汰候选排到最新页，页框初始为空，首次装入计缺页。</p>
+<p>该结果来自本地确定性计算。工具不读取数据集或参考答案，不调用模型或网络，也不依赖权重文件。模型候选、是否建议采信和工具计算结果有各自的字段与来源。工具成功不能用来宣称模型学会了 FIFO/LRU，也不追加到原模型知识准确率。</p>
+<h3>5. 测量协议与 latency 字段</h3>
+<p>正式性能测量由<a href="../scripts/benchmark_inference.py">配对基准脚本</a>执行。两套模型分别固定为 base 与已选 qkvo-r8，沿用既有权重和 adapter，在每套模型内部比较 <code>reference</code> 与 <code>shared_prefill</code>。本机环境为 Windows、Python 3.11.9、PyTorch 2.6.0+cu124、Transformers 4.57.6、CUDA 12.4、RTX 3060 Laptop GPU 6 GiB，配置为 CUDA 与 bfloat16 autocast，Torch CPU 线程数为 4。精确环境、输入与源码摘要以正式 summary 为准。</p>
+<p>每种实现先预热 2 次。正式计时使用 48 道 validation 题，重复 3 轮，每种实现取得 144 条计时。每题把两个实现配对，按题目索引与重复轮次之和的奇偶交替执行顺序。脚本解析 <code>--device</code> 并设置实际 CUDA 设备，<code>synchronize</code>、<code>reset_peak_memory_stats</code> 和 <code>max_memory_allocated</code> 均显式传入该设备。重复测量仍来自同一批题，不能解释成新增独立样本。</p>
+<p>主留出 test 的 72 题和 paging challenge 的 120 题只进行输出等价检查，不进入性能汇总，不参与温度、阈值或实现选择。这里的“只做等价”指新 GPU 基准，第三节的校准评估另行复用既有 test 预测报告冻结后的概率指标。每模型等价记录为 <code>48 × 3 + 72 + 120 = 336</code> 对，不同题目为 <code>48 + 72 + 120 = 240</code> 道。两模型共 672 对检查，包含重复 validation，不能表述成 672 道独立题目。</p>
+<p>正式基准在模型加载和推理前固定 <code>source_hashes</code> 与 <code>input_hashes</code> 列出的文件以及基座、adapter、旁车配置的 SHA256。源码范围包含评分与推理入口、runtime、LoRA、数据读取、vendor 模型、tokenizer 文件和基准脚本。数据范围包含 validation、主 test 与 paging challenge。加载前、加载后和完整测量结束后再次检查，发现变化即抛错。正式 summary 的 <code>identity</code> 记录检查阶段，adapter 配置摘要单列为 <code>adapter_metadata_sha256</code>。这些检查比较指定阶段的文件摘要。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>原实现的计时范围</th><th>共享 prefill 实现的计时范围</th></tr></thead><tbody><tr><td><code>latency_ms</code></td><td>首次评分 prefill、最后位置全词表 log-softmax 与四项分数传回主机</td><td>唯一一次带 cache 的共享 prefill、float32 全词表 log-softmax、有效性检查与分数传回主机</td></tr><tr><td><code>generation_latency_ms</code></td><td>独立生成中的再次 prefill 与后续 greedy 解码</td><td>从已有 logits 开始的 token 选择、增量解码、EOS/cache 检查与 token 传回主机，共享 prefill 已计入上一字段</td></tr><tr><td><code>total_latency_ms</code></td><td>原返回值没有此字段，基准脚本累加两个阶段</td><td><code>latency_ms + generation_latency_ms</code></td></tr><tr><td>基准的 <code>model_ms</code> 与 <code>model_p50_ms</code></td><td>累加评分和生成阶段后逐条汇总</td><td>以相同累加规则汇总，共享 prefill 只计算一次</td></tr><tr><td>基准的 <code>wall_ms</code>、<code>wall_p50_ms</code> 与 <code>wall_p95_ms</code></td><td>模型已加载后，一次完整 <code>predict_one</code> 调用及外层 CUDA 同步</td><td>相同调用边界，包含分词、输入校验与放置、模型计算、文本解码和解析，排除模型加载</td></tr><tr><td>工作台的 <code>wall_time_ms</code> 与 <code>load_time_ms</code></td><td>本轮报告不使用原网页耗时作性能依据</td><td>服务请求的 <code>wall_time_ms</code> 包含首次或切换模型的加载，<code>load_time_ms</code> 单列加载耗时</td></tr></tbody></table></div>
+<p>本轮主要报告 <code>wall_p50_ms</code>。它包含分词与模型推理，排除模型加载，能覆盖新增输入检查等调用开销。两个实现的 <code>generation_latency_ms</code> 承担的 prefill 工作不同，单独拿该字段计算加速比会遗漏工作转移。<code>total_latency_ms</code> 排除分词、输入校验与放置、文本解码以及加载，也不能替代完整调用 wall 指标。工作台响应继承的公开字段包含两个分阶段 latency，函数直接返回的 <code>total_latency_ms</code> 与 <code>tokens_per_second</code> 未直接透传到 HTTP 响应。</p>
+<p><code>wall_median_speedup</code> 为原实现 wall 中位数除以共享 prefill wall 中位数。<code>serial_questions_per_second</code> 为计时请求数除以所有 wall 耗时之和，按全部 wall 耗时累计计算。它描述逐题串行调用，不能据此推出批处理或并发吞吐。函数级 <code>tokens_per_second</code> 则以包含 EOS 的新 token 数除以模型两个阶段总时长，生成关闭时为 0。</p>
+<h3>6. 实测对照与结果限制</h3>
+<h4>6.1 同模型推理对照</h4>
+<p>下表来自增强身份与完整性检查后重新运行的正式<a href="../experiments/optimization-v2/benchmarks/base/summary.json">base 汇总</a>与<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/summary.json">qkvo-r8 汇总</a>，按显示精度四舍五入。两模型的每种实现均有 144 条 validation 计时，精确值以 JSON 为准。正式数值已取代开发期间的第一次测量，修正过程见<a href="audits/optimization-v2-review.md">独立审阅与修正记录</a>。</p>
+<div class="table-scroll"><table><thead><tr><th>模型</th><th>原实现 wall p50 / ms</th><th>共享 prefill wall p50 / ms</th><th>wall 中位加速比</th><th>原实现 wall p95 / ms</th><th>共享 prefill wall p95 / ms</th><th>原实现串行题/秒</th><th>共享 prefill 串行题/秒</th></tr></thead><tbody><tr><td>base</td><td>126.98375</td><td>112.35335</td><td>1.13022×</td><td>162.87628</td><td>143.25273</td><td>7.60794</td><td>8.56044</td></tr><tr><td>qkvo-r8</td><td>71.47900</td><td>49.21350</td><td>1.45243×</td><td>91.90366</td><td>72.39999</td><td>13.47594</td><td>19.08292</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>模型</th><th>原实现 model p50 / ms</th><th>共享 prefill model p50 / ms</th><th>等价记录数</th><th>所有记录等价</th><th>最大选项分数绝对误差</th></tr></thead><tbody><tr><td>base</td><td>125.93830</td><td>110.34835</td><td>336</td><td>true</td><td>0</td></tr><tr><td>qkvo-r8</td><td>70.36725</td><td>47.21350</td><td>336</td><td>true</td><td>0</td></tr></tbody></table></div>
+<p>逐条耗时与执行顺序可查<a href="../experiments/optimization-v2/benchmarks/base/timings.jsonl">base timings</a>和<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/timings.jsonl">qkvo-r8 timings</a>。记录同时保存 <code>prefill_ms</code>、<code>generation_ms</code> 和 <code>model_ms</code>，前两项分别对应推理返回的 <code>latency_ms</code> 与 <code>generation_latency_ms</code>。逐题对照可查<a href="../experiments/optimization-v2/benchmarks/base/equivalence.jsonl">base equivalence</a>和<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/equivalence.jsonl">qkvo-r8 equivalence</a>。各自的<a href="../experiments/optimization-v2/benchmarks/base/artifact-manifest.json">base 文件摘要</a>与<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/artifact-manifest.json">qkvo-r8 文件摘要</a>覆盖该次写出的证据文件。</p>
+<p>两套正式 summary 的 <code>identity</code> 检查项均为 true。qkvo-r8 的 <code>adapter_metadata_sha256</code> 与正式校准策略一致，绑定实际参与加载的旁车 JSON。两模型合计 672 对记录全部通过等价检查，最大选项分数绝对误差均为 0。</p>
+<p>加速比来自同一套模型的实现配对。base 与 qkvo-r8 的生成长度和输出内容可以不同，两套实验也在不同时间运行，因此不能从两行绝对耗时推出 adapter 使模型本身更快。已测输入上的行为保持不能证明候选答案正确。</p>
+<h4>6.2 qkvo-r8 校准与采信结果</h4>
+<p><a href="../experiments/optimization-v2/calibration/calibration.json">正式校准策略</a>在 48 条、16 个 family 的 validation 上选出 <code>temperature=8</code>，达到固定网格上边界。所有数值接受阈值均未同时达到至少 8 个 family 与 80% 经验准确率，最终为 <code>threshold=null</code>。没有继续扩大网格，也没有按 test 重新选择温度。</p>
+<p>下表来自<a href="../experiments/optimization-v2/calibration/report.json">冻结策略测试报告</a>，使用历史 72 条、24 个 family 的 qkvo-r8 test 预测。正式产物已包含 <code>adapter_metadata_sha256</code>，校准重放没有重新运行模型。</p>
+<div class="table-scroll"><table><thead><tr><th>测试指标</th><th>原始 T=1</th><th>校准后 T=8</th></tr></thead><tbody><tr><td>四选项条件 NLL</td><td>1.400007363</td><td>1.385755365</td></tr><tr><td>四类总和 Brier</td><td>0.757415484</td><td>0.749745414</td></tr><tr><td>10 等宽区间 ECE</td><td>0.044988185</td><td>0.006764605</td></tr><tr><td>候选准确率</td><td>19/72，26.39%</td><td>19/72，26.39%</td></tr></tbody></table></div>
+<p>NLL 按样本取平均，使用稳定 log-sum-exp。Brier 对四类误差平方求和后按样本平均。ECE 使用十个等宽区间，左闭右开，最后一区间包含 1。测试接受数为 0、接受 family 数为 0、覆盖率为 0%，对全部候选均建议暂不采信，选择性准确率和风险均为 <code>null</code>。完整验证阈值表见<a href="../experiments/optimization-v2/calibration/report.md">校准文字报告</a>。</p>
+<p>校准后四选项概率更接近均匀分布，72 条测试样本全部落在 ECE 的同一个 0.2 至 0.3 区间。较低 ECE 因而需要结合低准确率和分箱粒度解读，不能表述成模型获得高置信度正确作答能力。全部候选均不接受也不能表述成风险为零或答题成功率 100%。</p>
+<h4>6.3 适用范围</h4>
+<p>本轮只测单台本地 GPU 上的短提示、batch size 1、固定最多 6 个新 token 请求。桌面负载、GPU 功耗和温度没有受控，48 题的三次重复共享题目及运行环境，当前没有独立运行之间的性能置信区间。p95 是这 144 条调用的插值分位数，无法代表生产长尾 SLA。</p>
+<p>没有批量推理、并发压测、长上下文、其他 GPU 或跨平台性能保证。bfloat16 配置沿用既有 autocast 策略，不能由该配置推断全部模型参数都按 bfloat16 存储。显存字段仅记录当前进程的 CUDA allocator 峰值，包含驻留模型，不等同于整机显存或新增 cache 的独立成本。</p>
+<p>原主测试知识能力仍为 26.39%，差值区间包含零。本轮的速度和校准结果都不提供知识能力显著提升证据。工具交叉核验、CPU 回归、真实 GPU 等价与网页交互验收各自覆盖不同执行范围，不能互相替代。</p>
+<h3>7. 可复现命令</h3>
+<p>在现有工作目录直接执行以下 PowerShell 命令，使用本机已存在的 Python、基座权重和已选 adapter。命令不启动训练。</p>
+<pre><code>Set-Location -LiteralPath &#x27;F:/looking work/minimind-lab&#x27;
+$ProjectPython = &#x27;E:/MiniMindProject/.venv/Scripts/python.exe&#x27;
+$BaseWeights = &#x27;E:/MiniMindProject/weights-pytorch/full_sft_768.pth&#x27;
+$SelectedAdapter = &#x27;runs/main/qkvo-r8/adapter.pt&#x27;</code></pre>
+<p>下列目录专门承接新的复现输出，不覆盖正式报告。每个输出目录可以尚不存在，也可以已经存在且为空。如果已有结果，应换一个空目录保留两次运行证据。正式报告路径用于阅读，无需为了复现删除。</p>
+<pre><code>&amp; $ProjectPython -B scripts/benchmark_inference.py --weights $BaseWeights --device cuda --dtype bfloat16 --repeats 3 --output runs/reproduction-optimization-v2/base
+&amp; $ProjectPython -B scripts/benchmark_inference.py --weights $BaseWeights --adapter $SelectedAdapter --device cuda --dtype bfloat16 --repeats 3 --output runs/reproduction-optimization-v2/qkvo-r8</code></pre>
+<p>基准的 <code>--adapter</code> 接收一个 adapter 文件路径。每次运行加载对应模型后，内部配对调用两个实现。脚本固定读取 validation、主 test 与 paging challenge，并写出 summary、逐条计时、等价记录和文件摘要。输出等价失败时仍保留对照证据，并以错误结束。复现耗时会随本机状态波动。</p>
+<p>校准命令使用 Python 标准库读取首轮归档预测，不占用 GPU，也不要求权重路径。<code>--selected</code> 固定为已选 qkvo-r8。<code>--output</code> 可指定任意新的或已有空目录，脚本没有限制必须位于正式 calibration 目录。</p>
+<pre><code>&amp; $ProjectPython -B scripts/evaluate_calibration.py --selected qkvo-r8 --output runs/reproduction-optimization-v2/calibration</code></pre>
+<p>该命令写出 <code>calibration.json</code>、<code>report.json</code> 和 <code>report.md</code>。比较结果时先核对模型身份、输入与源码 SHA256，再核对温度、阈值和指标。历史预测与数据不一致、模型身份不一致或输入在执行中变化都会使计算失败。</p>
+<h3>8. 工作台启动与使用</h3>
+<p>使用正式策略启动<a href="../minimind_lab/assistant_demo.py">工作台服务</a>。这里的 <code>--adapter</code> 接收 <code>NAME=PATH</code>，与基准脚本的路径参数格式不同。模型按需加载，切换模型会重新加载。</p>
+<pre><code>&amp; $ProjectPython -B -m minimind_lab.assistant_demo --weights $BaseWeights --adapter &quot;qkvo-r8=$SelectedAdapter&quot; --device cuda --dtype bfloat16 --calibration experiments/optimization-v2/calibration/calibration.json --port 8765</code></pre>
+<p>服务只监听本机 <code>127.0.0.1</code>。浏览器访问 <code>http://127.0.0.1:8765</code>，在<a href="../web/assistant.html">新版工作台页面</a>提交题干和四个不同选项后，可查看模型候选、greedy 原文与采信状态。正式策略下 qkvo-r8 仍显示候选，采信状态为“建议暂不采信”。base 显示没有匹配校准。首次加载与切换模型时的网页 wall 耗时不能填入第六节性能对照表。</p>
+<p>如使用上一节新复现的策略，启动时可把 <code>--calibration</code> 改为 <code>runs/reproduction-optimization-v2/calibration/calibration.json</code>。省略该参数也可启动模型服务，此时对全部候选均建议暂不采信。模型请求仅允许一个在处理，工具请求有两个处理名额，超额返回 HTTP 429。</p>
+<p>工具可直接通过本机 API 使用。以下请求在服务启动后执行，权重缺失不影响这个工具接口。</p>
+<pre><code>$PagingBody = @{
+    algorithm = &#x27;FIFO&#x27;
+    frame_count = 3
+    references = @(1, 2, 3, 1, 4)
+} | ConvertTo-Json -Compress
+Invoke-RestMethod -Method Post -Uri &#x27;http://127.0.0.1:8765/api/tool/paging&#x27; -ContentType &#x27;application/json&#x27; -Body $PagingBody</code></pre>
+<p>检查返回的工具来源、<code>verification.passed</code> 与完整步骤，再解释命中、缺页和淘汰顺序。工具不会自动代替模型回答四选一题，也不会把计算结果写回模型预测或主测试报告。</p>
+<h3>9. 失败处理</h3>
+<div class="table-scroll"><table><thead><tr><th>现象或条件</th><th>实际处理与排查方式</th></tr></thead><tbody><tr><td>基准中任何等价项失败或分数误差超过 <code>1e-5</code></td><td>基准写出对照证据后抛错。检查对应 ID 的原文、计数、分数、dtype 与源码摘要，停止使用本次优化结论</td></tr><tr><td>基准发现源码、数据、模型或旁车文件在执行中变化</td><td>抛错并停止写出正式结果。保留现场，核对输入身份后在新的空目录重跑</td></tr><tr><td><code>threshold=null</code></td><td>对全部候选建议暂不采信，保留候选与原始生成。接受部分准确率和风险保持 <code>null</code></td></tr><tr><td>校准缺失或模型身份、dtype、设备条件不匹配</td><td>返回未校准状态和 <code>accepted=false</code>。核对启动参数与已有文件身份，包括参与加载的 adapter 旁车配置</td></tr><tr><td>策略 JSON 损坏或格式不合要求</td><td>启动失败。检查策略来源与完整性，需要复现时写入新的空目录</td></tr><tr><td>权重、adapter 缺失或加载身份检查失败</td><td>模型请求返回 HTTP 503。检查本机路径、相邻 metadata 与摘要，工具接口可独立使用</td></tr><tr><td>训练模式、非有限 logits、cache 结构错误或超长输入</td><td>推理函数显式拒绝。工作台将输入相关 <code>ValueError</code> 映射为 HTTP 422，详细原因查看终端，不能仅按页面的通用提示判断根因</td></tr><tr><td>工具请求字段、类型或范围错误</td><td>返回 HTTP 400，按显式结构化参数修正，不从题干补猜参数</td></tr><tr><td>工具求解器异常、返回结构损坏或任一步交叉核验失败</td><td>抛出 <code>ToolVerificationError</code>，接口返回 HTTP 503，不返回带已核验标记的计算结果，原因查看服务终端</td></tr><tr><td>模型或工具处理名额耗尽</td><td>立即返回 HTTP 429，等待现有请求完成后再试</td></tr><tr><td>主页资源缺失或无法读取</td><td><code>/</code> 返回 HTTP 503。检查服务终端与页面资源，不能据模型基准通过就声称页面验收完成</td></tr><tr><td>基准或校准输出目录已有文件</td><td>拒绝覆盖。选择另一个空目录，保留已有证据</td></tr><tr><td>GPU 不可用或 bfloat16 不受支持</td><td>核对原环境。CPU float32 可用于功能排查，无法复现本次 GPU 性能数字，现有 CUDA/bfloat16 策略也不会自动建议采信</td></tr></tbody></table></div>
+<h3>10. 源码与验证映射</h3>
+<div class="table-scroll"><table><thead><tr><th>交付内容</th><th>源码或配置</th><th>已有验证入口</th></tr></thead><tbody><tr><td>共享 prefill、GQA cache、最后位置 <code>lm_head</code>、全词表 greedy</td><td><a href="../minimind_lab/fast_inference.py">fast_inference.py</a>及保留的<a href="../vendor/minimind/model/model_minimind.py">vendor forward/generate</a></td><td><a href="../tests/test_fast_inference.py">test_fast_inference.py</a>覆盖真实小型 vendor 模型、原始 token、EOS、平局、预算、cache 与失败分支</td></tr><tr><td>配对顺序、wall 范围、文件身份与逐题等价</td><td><a href="../scripts/benchmark_inference.py">benchmark_inference.py</a></td><td><a href="../tests/test_benchmark_inference.py">test_benchmark_inference.py</a>覆盖分位数、等价字段、分数有限性和输入文件变化，第六节保留两套真实 GPU 逐题证据</td></tr><tr><td>条件概率、121 点网格、阈值与冻结评估</td><td><a href="../minimind_lab/calibration.py">calibration.py</a>、<a href="../scripts/evaluate_calibration.py">evaluate_calibration.py</a></td><td><a href="../tests/test_calibration.py">test_calibration.py</a>覆盖边界、题族隔离、测试标签不参与决策、任意空输出目录与身份校验</td></tr><tr><td>FIFO/LRU 结构化请求与完整轨迹核验</td><td><a href="../minimind_lab/assisted.py">assisted.py</a>与<a href="../minimind_lab/paging.py">paging.py</a></td><td><a href="../tests/test_assisted.py">test_assisted.py</a>覆盖枚举小轨迹、输入边界、结果篡改与无文件/模型依赖</td></tr><tr><td>模型身份、采信状态、工具 HTTP 与过载</td><td><a href="../minimind_lab/assistant_demo.py">assistant_demo.py</a>及沿用的<a href="../minimind_lab/demo.py">demo.py</a></td><td><a href="../tests/test_assistant_demo.py">test_assistant_demo.py</a>覆盖身份不匹配、旁车 alpha 变化、加载中变化、全部候选暂不采信、保留候选和 loopback HTTP</td></tr><tr><td>固定实验约束</td><td><a href="../configs/optimization-v2.json">optimization-v2.json</a></td><td>与正式基准 summary 的 protocol、校准策略的 fit/refusal 字段核对</td></tr></tbody></table></div>
+<p>第二轮首次集成的完整 CPU 测试共 326 项全部通过，运行时间为 124.994 秒，包含真实本机 HTTP 回环请求和隔离模型替身。新增离线验收通过 672 对记录、计时摘要、输入与源码身份核验，三个校准文件逐字节重放一致。原有 53 个发布产物和三份报告再生成检查仍通过。</p>
+<p>实际服务另完成 base 与 qkvo-r8 两次真实推理，以及全部 120 道结构化页面置换请求。保留原验收失败题 scheduling.006.v1，模型候选 D，参考答案 A，页面提示暂不采信。页面置换工具的 120 个结果均与挑战标签一致，标签仅由验收端用于评分，没有发送给工具接口。工具成绩单独报告。</p>
+<p>浏览器验收覆盖桌面模型结果、FIFO 完整轨迹、滑块键盘跳到第 12 步，以及实际 390 × 844 视口下的卡片堆叠布局。当前浏览器未记录控制台错误。响应式检查只覆盖这一窄屏尺寸，桌面 GPU 测量、HTTP 集成和视觉验收分别保留证据。</p>
+<div class="table-scroll"><table><thead><tr><th>验收范围</th><th>证据</th></tr></thead><tbody><tr><td>326 项完整测试</td><td><a href="../experiments/optimization-v2/acceptance/unit-tests.txt">unit-tests.txt</a></td></tr><tr><td>新增 GPU 记录与校准重放核验</td><td><a href="../experiments/optimization-v2/acceptance/verification.json">verification.json</a></td></tr><tr><td>原有实验与报告保留核验</td><td><a href="../experiments/optimization-v2/acceptance/baseline-verification.json">baseline-verification.json</a></td></tr><tr><td>真实模型与 120 个工具 HTTP 请求</td><td><a href="../experiments/optimization-v2/acceptance/live-http.json">live-http.json</a></td></tr><tr><td>实际页面交互与尺寸记录</td><td><a href="../experiments/optimization-v2/acceptance/browser.json">browser.json</a></td></tr><tr><td>桌面模型、工具与窄屏画面</td><td><a href="../experiments/optimization-v2/acceptance/workbench-model.jpg">模型截图</a>、<a href="../experiments/optimization-v2/acceptance/workbench-tool.jpg">工具截图</a>、<a href="../experiments/optimization-v2/acceptance/workbench-mobile.jpg">窄屏截图</a></td></tr></tbody></table></div>
+<p>Windows/Ubuntu CPU CI 已增加新版离线核验步骤，云端运行尚未执行。</p>
+<h3>11. 简历与面试表述</h3>
+<p>以下表述需按个人实际参与范围使用，并明确 AI 辅助。只认领能够独立解释、定位源码和复核证据的工作。</p>
+<blockquote>在 AI 辅助下完成 MiniMind CSLab 第二轮推理工程优化，复用既有权重与 adapter，实现共享 prefill、GQA KV cache 和最后位置词表投影。在 RTX 3060 Laptop GPU 的 48 道验证题、3 轮交替配对测量中，qkvo-r8 完整推理调用 wall 中位数从 71.47900 ms 降至 49.21350 ms，加速比为 1.45243×，计时包含分词并排除模型加载。</blockquote>
+<blockquote>为 base 与 qkvo-r8 保留 672 组成对等价证据，其中包含重复 validation，每模型覆盖 240 道不同题目，已测输出字段完全一致且最大选项分数误差为 0。基于 validation 的 121 点温度网格和验证集接受阈值实现候选采信策略，未达到至少 8 个 family 与 80% 经验准确率时建议暂不采信，继续保留全部候选。集成带完整轨迹交叉核验的确定性 FIFO/LRU 工具。</blockquote>
+<blockquote>原主候选的知识准确率仍为 19/72、26.39%，相对基座的配对区间包含零，尚无显著提升证据。正温度不改变选项排序，工具计算结果也不计入模型知识能力。</blockquote>
+<p>面试中解释加速时，应说明原调用重复 prefill、新调用如何共享 logits 与 cache，以及 <code>generation_latency_ms</code> 的工作分配变化。解释可靠性时，应说明四选项条件概率、validation 复用、网格边界温度 8 和最终对全部候选建议暂不采信的实际结果。解释工具时，应沿显式输入与两套求解器的逐步核验过程说明结果来源。不得把本轮描述为重新训练出更强模型、生产并发优化或统计风险保证。</p>
+<h3>12. 后续多维复核</h3>
+<p>本轮补充审阅修正了历史预测、metadata 与 selection 的归档摘要覆盖，以及校准数值容差路径中的报告关联摘要。保留复核前的三个校准文件和对应源码文本，使用相同预测重建当前版本。统计、温度和采信策略完全相同，report.md 仍逐字节相同，两个 JSON 仅来源字段更新。详见<a href="../experiments/optimization-v2/acceptance/calibration-rebuild.json">重建记录</a>与<a href="../experiments/optimization-v2/acceptance/review-verification.json">当前重放核验</a>。正式基准源码、逐题计时和推理算法保持不变，本轮没有重新测量 GPU 加速比。</p>
+<p>前端增加请求期限、工具来源与核验标记检查、输入上限。最新完整工作区回归为 364 项 Python 测试通过，另有 52 项前端脚本测试通过。服务重新加载当前校准后再次完成两个模型请求和全部 120 个工具请求。浏览器首次访问曾因缺少来源授权被自动审批拒绝。用户明确授权后，已通过当前工作台的模型错例、FIFO 轨迹、下一步交互和 390 × 844 窄屏复验，手册的 11 章导航及新增三章也已检查，详见<a href="../experiments/optimization-v2/acceptance/review-browser-approved.json">新浏览器记录</a>。</p>
+<p><a href="#09-technical-reference">技术参考</a>给出接口与实现，<a href="#10-development-log">开发日志</a>记录问题与处理，<a href="#11-review-and-roadmap">多维复核</a>列出后续优化和最新交付边界。现有 672 对正式记录支持已保存输出字段的一致性，未保存原始生成 token ID 与停止原因，不扩展为逐 token 序列等价证明。</p></section><section id="09-technical-reference"><h2>MiniMind CSLab 技术参考</h2>
+<p>本文面向源码阅读、接口集成和实验复核，整理现有实现的模块边界、数据流、算法、配置、HTTP 契约及交付方式。项目定位见<a href="#01-project-book">项目书</a>，结构导读见<a href="#02-architecture">架构说明</a>，选择规则见<a href="#03-experiment-protocol">实验协议</a>，历史实施过程见<a href="#04-development-process">开发记录</a>。演示材料、首轮结果、验收与第二轮优化分别见<a href="#05-demo-and-interview">第 05 章</a>、<a href="#06-results">第 06 章</a>、<a href="#07-acceptance">第 07 章</a>和<a href="#08-optimization-v2">第 08 章</a>。</p>
+<p>本文依据当前源码与版本化实验产物编写，包含历史输入摘要核验、校准重放中的关联摘要处理，以及前端超时、工具标记和输入上限修正。问题处理过程见<a href="#10-development-log">开发日志</a>，后续优化与证据边界见<a href="#11-review-and-roadmap">多维复核</a>。</p>
+<p>主候选仍为验证集预选的 <code>qkvo-r8</code>。主测试准确率为 <strong>19/72，即 26.39%</strong>。归档校准温度为 <code>8</code>，接受阈值为 <strong><code>null</code></strong>，测试接受数为 <code>0</code>，覆盖率为 <strong>0</strong>。知识准确率没有因共享 prefill、温度缩放或页面置换工具而提高。对应证据为<a href="../experiments/local-3060-v1/test-report/summary.json">主测试汇总</a>和<a href="../experiments/optimization-v2/calibration/report.json">校准报告</a>。</p>
+<h3>1. 系统边界与代码地图</h3>
+<h4>1.1 源码目录是当前支持的运行入口</h4>
+<p>核心包为 <code>minimind_lab</code>。运行时还需要包外的 <code>vendor/minimind/model/</code>、<code>data/</code> 和 <code>web/</code> 资源。当前按源码目录运行和复现，命令从仓库根目录执行。独立 wheel 的资源打包尚未验收，不能依据 <code>pyproject.toml</code> 中声明了包名就声称安装 wheel 后具有完整功能。</p>
+<p>上游模型结构、tokenizer 和基础权重具有独立来源。<a href="../vendor/minimind/provenance.json">vendor 来源记录</a>与<a href="../THIRD_PARTY_NOTICES.md">第三方说明</a>记录来源和许可。本项目以已有 full SFT 基座进行领域适配，没有在此完成从零预训练或全量 SFT。</p>
+<h4>1.2 数据、模型与评测模块</h4>
+<ul><li><a href="../minimind_lab/data.py">data.py</a>定义主数据字段、提示词、确定性题族切分、构建和审计。它只依赖 Python 标准库。</li><li><a href="../minimind_lab/runtime.py">runtime.py</a>加载本地模型与 tokenizer，构造监督张量，管理精度、摘要和环境记录。</li><li><a href="../minimind_lab/lora.py">lora.py</a>负责目标层注入、基座冻结、A/B 导出、严格加载和一次性合并。</li><li><a href="../minimind_lab/training.py">training.py</a>负责监督 token 加权训练、验证 NLL、最佳 adapter 和 epoch 边界恢复。</li><li><a href="../minimind_lab/evaluate.py">evaluate.py</a>保留首轮选项评分与独立 greedy 生成，负责模型身份检查及逐题记录。</li><li><a href="../minimind_lab/metrics.py">metrics.py</a>和<a href="../minimind_lab/report.py">report.py</a>消费已有预测，计算题族区间和配对差值，生成离线报告。</li><li><a href="../scripts/run_experiments.py">run_experiments.py</a>串行编排三组配置，检查完成状态，在测试前写入选择记录。</li></ul>
+<h4>1.3 第二轮模块</h4>
+<ul><li><a href="../minimind_lab/fast_inference.py">fast_inference.py</a>通过 vendor 公开 forward 共享 prefill，复用 logits 和 GQA KV cache。</li><li><a href="../minimind_lab/calibration.py">calibration.py</a>用历史 validation 的四选项分数拟合温度与接受阈值，并提供只接收分数的推理策略。</li><li><a href="../scripts/evaluate_calibration.py">evaluate_calibration.py</a>核对历史预测身份，冻结策略后报告 test 指标。该脚本不运行模型。</li><li><a href="../minimind_lab/paging.py">paging.py</a>实现 FIFO/LRU、独立朴素参考与探索性挑战集。</li><li><a href="../minimind_lab/assisted.py">assisted.py</a>限制结构化工具请求，对两套求解器的完整轨迹进行交叉核验。</li><li><a href="../minimind_lab/assistant_demo.py">assistant_demo.py</a>集成共享 prefill、校准采信状态、模型处理名额和工具 HTTP 接口。</li></ul>
+<h4>1.4 旧演示和新工作台独立启动</h4>
+<p>旧入口 <code>python -m minimind_lab.demo</code> 提供 <a href="../web/index.html">web/index.html</a>，默认调用 <code>evaluate.predict_one</code>。新入口 <code>python -m minimind_lab.assistant_demo</code> 提供 <a href="../web/assistant.html">web/assistant.html</a>，默认调用 <code>fast_inference.predict_one</code>，并增加 <code>reliability</code> 与 <code>/api/tool/paging</code>。两个入口都必须传 <code>--weights</code>。</p>
+<p>新服务继承旧服务的 HTTP 校验与模型管理基础设施。代码复用不意味着两个进程共享驻留模型、锁或运行状态。旧入口不会自动切换为工作台，旧入口也没有页面置换工具路由。两个服务默认都使用端口 <code>8765</code>，同时运行时需为其中一个指定其他端口。</p>
+<h3>2. 数据契约与端到端流向</h3>
+<h4>2.1 主数据字段</h4>
+<p>每行 JSONL 必须包含以下字段，具体检查由 <code>data.load_rows</code> 与 <code>audit_dataset</code> 执行。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>含义与约束</th></tr></thead><tbody><tr><td><code>id</code></td><td>唯一题目 ID，用于逐题追踪和配对</td></tr><tr><td><code>family_id</code></td><td>命名场景族 ID，同族变体整体分配到一个 split</td></tr><tr><td><code>topic</code></td><td>八个固定计算机系统主题之一</td></tr><tr><td><code>question</code></td><td>非空题干</td></tr><tr><td><code>choices</code></td><td>恰好包含 A/B/C/D，选项在规范化后互不重复</td></tr><tr><td><code>answer</code></td><td>A/B/C/D 中的一个大写字母</td></tr><tr><td><code>rationale</code></td><td>审阅用解析，不进入模型提示词</td></tr><tr><td><code>source_ids</code></td><td>非空且无重复的来源 ID 列表</td></tr><tr><td><code>split</code></td><td><code>train</code>、<code>validation</code> 或 <code>test</code></td></tr></tbody></table></div>
+<p>主数据有 96 个命名场景族，每族三个变体，共 288 行。每主题 12 族，按 <code>42:split:{family_id}</code> 的 SHA256 排序，在主题内部按 7/2/3 族分配。train 为 168 行、56 族，validation 为 48 行、16 族，test 为 72 行、24 族。三份数据的 A/B/C/D 全局均衡，完整分布和摘要见<a href="../data/manifest.json">数据 manifest</a>。</p>
+<p>审计检查字段、ID、命名空间、题族交集、规范化题干、选项、来源、数据清单与确定性重建结果。结构审计不能证明标签知识正确，也不能排除语义或预训练污染。数据由 AI 编写并经过二次 AI 审阅，尚无独立人类专家全面验证，见<a href="../data/DATA_CARD.md">数据卡</a>。</p>
+<h4>2.2 训练、选择和报告流</h4>
+<pre><code>data/families.json + sources.json + 固定生成规则
+  -&gt; train.jsonl / validation.jsonl / test.jsonl
+  -&gt; render_prompt -&gt; chat_prefix
+  -&gt; prefix + answer + EOS
+  -&gt; 只监督 answer 与 EOS
+  -&gt; 干净基座 + LoRA A/B -&gt; 训练与 validation NLL
+  -&gt; adapter.pt + adapter.json + latest.pt + history.json
+  -&gt; 三候选完成性与身份检查 -&gt; selection.json
+  -&gt; 冻结候选的逐题评测 -&gt; likelihood / generation JSONL
+  -&gt; summarize / compare -&gt; summary.json / summary.md / index.html</code></pre>
+<p><code>render_prompt</code> 只消费题干与四个选项。<code>answer</code> 在训练编码阶段追加，评测时由评分侧读取。<code>rationale</code>、来源、split 和题族字段不会被拼入提示词。test 可以进入结构与摘要审计，其标签不进入参数更新或模型选择。</p>
+<h4>2.3 工作台和工具流</h4>
+<pre><code>模型表单 -&gt; POST /api/predict
+  -&gt; HTTP 与字段检查 -&gt; 单模型处理名额
+  -&gt; 按需加载 base 或 adapter -&gt; 共享 prefill 与 greedy
+  -&gt; 公开结果字段检查 -&gt; 模型身份匹配 -&gt; 校准与 accepted
+  -&gt; 候选字母、原文、两套概率、采信状态
+
+工具表单 -&gt; POST /api/tool/paging
+  -&gt; HTTP 检查 -&gt; 工具处理名额 -&gt; 结构化参数检查
+  -&gt; 不可变输入快照 -&gt; solve_paging + naive_reference
+  -&gt; 两套结果和每步字段核验 -&gt; verified-tool 完整轨迹</code></pre>
+<p>工具链路不读取模型、权重、数据集标签或网络。校准离线流程只读取已归档预测，既不训练模型，也不生成新的模型答案。</p>
+<h3>3. 模型加载与张量约定</h3>
+<p><code>runtime.load_model</code> 构造 <code>MiniMindConfig(hidden_size=768, num_hidden_layers=8, use_moe=False)</code>，严格加载可信本地 state dict。vendor 默认词表为 6400，query heads 为 8，KV heads 为 4，head dimension 为 96。代码只兼容删除两个可重算的历史 RoPE buffer 名称，其他缺失或多余权重键由 strict load 拒绝。</p>
+<p>输入 ID 的形状为 <code>[B,T]</code>，embedding 输出为 <code>[B,T,768]</code>。每层按 Pre-Norm 残差结构执行注意力和门控前馈。q/o 权重形状为 <code>[768,768]</code>，k/v 为 <code>[384,768]</code>。Q/K 逐头归一化并应用 RoPE，缓存保存扩展到 query heads 之前的 K/V。前馈计算为 <code>down_proj(SiLU(gate_proj(x)) * up_proj(x))</code>。结构依据为<a href="../vendor/minimind/model/model_minimind.py">vendor 模型源码</a>。</p>
+<p>基础参数保持 float32，CUDA 的 float16/bfloat16 通过显式 autocast 使用。<code>--dtype bfloat16</code> 不意味着所有参数均以 bfloat16 存储。CPU 路径要求 <code>float32</code>，CUDA 不可用或设备不支持 bfloat16 时显式失败。tokenizer 由本地路径加载，使用 <code>local_files_only=True</code> 和 <code>trust_remote_code=False</code>。</p>
+<p><code>encode_example</code> 为 prefix labels 填充 <code>-100</code>，保留答案与 EOS。<code>collate_examples</code> 在右侧 padding，padding labels 为 <code>-100</code>，attention mask 为零。超出 <code>max_length</code> 直接报错，代码不静默截断题干、选项或答案。训练自行计算 loss 时先移除 batch 中的 labels，再执行一次 causal shift，避免与 vendor 内置 loss 重复位移。</p>
+<h3>4. LoRA 算法与生命周期</h3>
+<h4>4.1 低秩支路</h4>
+<p>对 <code>[d_out,d_in]</code> 的基座权重 W，<code>LoRALinear</code> 注册 A 与 B 两个可训练参数。A 的形状为 <code>[r,d_in]</code>，B 为 <code>[d_out,r]</code>。</p>
+<pre><code>s = alpha / rank
+y = base(x) + s * linear(linear(dropout(x), A), B)
+W_merged = W + s * B @ A
+adapter_parameter_count = r * (d_in + d_out)</code></pre>
+<p>A 使用 Kaiming uniform 初始化，B 初始化为零，因此初始旁路输出为零。首步 A 梯度可能为零，B 更新后 A 才能获得非零梯度。注入时冻结所有既有参数并清除残留梯度，包含目标层以外的参数和 bias。</p>
+<h4>4.2 显式目标与参数量</h4>
+<p><code>inject_lora</code> 要求 targets 为非空 tuple，按完整路径或带点边界的模块后缀匹配。<code>k_proj</code> 可以匹配 <code>layers.0.self_attn.k_proj</code>，不会误匹配 <code>other_k_proj</code>。目标必须命中 Linear，缺失、重叠目标和被多路径共享的模块会在替换前拒绝。该规则覆盖 GQA 的矩形 k/v。</p>
+<p>三组配置的 <code>alpha/rank</code> 都为 2。qo-r4 适配 q/o，rank 为 4，alpha 为 8，新增 98,304 参数。qo-r8 的 rank 为 8，alpha 为 16，新增 196,608 参数。qkvo-r8 适配 q/k/v/o，rank 为 8，alpha 为 16，新增 344,064 参数。数值可在三个<a href="../configs/qkvo-r8.json">配置文件</a>和对应的<a href="../experiments/local-3060-v1/training/qkvo-r8/manifest.json">训练清单</a>中核对。</p>
+<p>qo-r8 与 qkvo-r8 同时改变位置和参数预算，不能单独归因于 k/v 的贡献。</p>
+<h4>4.3 保存、加载与合并</h4>
+<p><code>adapter_state_dict</code> 导出命名为 <code>&lt;完整模块路径&gt;.A</code> 和 <code>.B</code> 的独立 CPU 张量副本。加载要求完整键集合、精确形状、稠密且已分配的有限浮点张量，并检查 dtype 转换后仍有限。全部验证与转换完成后才复制到参数，减少部分写入风险。</p>
+<p>推理加载还检查基座摘要、adapter 摘要、vendor/tokenizer/LoRA 兼容摘要，以及注入返回的完整目标路径。adapter 张量文件与相邻 <code>adapter.json</code> 必须配套。alpha 位于 JSON 中，它决定增量缩放，只有张量文件摘要不足以标识实际加载配置。</p>
+<p><code>merge_lora</code> 先计算所有合并结果，拒绝非有限结果、共享基座存储和训练态有效 dropout。半精度权重的增量在 float32 中累计，再转换回基座 dtype。合并后包装层被普通冻结 Linear 替换，该模型对象不能再次注入、合并或导出/加载 adapter。正式第二轮推理继续加载已有 adapter，没有为了加速重新训练或合并权重。</p>
+<h3>5. 训练、恢复与配置</h3>
+<h4>5.1 监督 token 加权累积</h4>
+<p><code>token_loss</code> 对 <code>logits[:, :-1]</code> 与 <code>labels[:, 1:]</code> 做交叉熵，使用 <code>ignore_index=-100</code> 和 <code>reduction=&#x27;sum&#x27;</code>，返回 loss 总和与监督 token 数。每个累积窗口执行以下次序。</p>
+<ol><li>累加各 micro-batch 的 loss 和及有效 token 数，分别反向传播。</li><li>在窗口结束或 epoch 的尾窗口执行 <code>scaler.unscale_</code>。</li><li>用窗口实际监督 token 总数除梯度。</li><li>检查并裁剪梯度，设置当前学习率。</li><li>执行 optimizer step、scaler update 和清空梯度。</li></ol>
+<p>目标为 <code>sum(loss_sums) / sum(supervised_tokens)</code>。尾窗口不满八个 micro-batch 时沿用实际 token 总数。validation 也汇总 token loss 与数量后求比值，不平均各 batch 的均值。</p>
+<p>优化器为 AdamW，weight decay 为 <code>0.01</code>。学习率先线性 warmup，之后 cosine 衰减到峰值的约 0.1。CUDA float16 启用 GradScaler，bfloat16 路径不启用该缩放器。非有限 loss 或梯度会显式失败。</p>
+<h4>5.2 训练 JSON</h4>
+<p>以下为 qkvo-r8 的实际配置。训练器要求键集合精确匹配，未知或缺失字段会失败。</p>
+<pre><code>{
+  &quot;name&quot;: &quot;qkvo-r8&quot;,
+  &quot;seed&quot;: 42,
+  &quot;rank&quot;: 8,
+  &quot;alpha&quot;: 16.0,
+  &quot;targets&quot;: [&quot;q_proj&quot;, &quot;k_proj&quot;, &quot;v_proj&quot;, &quot;o_proj&quot;],
+  &quot;dropout&quot;: 0.0,
+  &quot;epochs&quot;: 3,
+  &quot;batch_size&quot;: 1,
+  &quot;accumulation_steps&quot;: 8,
+  &quot;max_length&quot;: 384,
+  &quot;learning_rate&quot;: 0.0003,
+  &quot;warmup_ratio&quot;: 0.1,
+  &quot;grad_clip&quot;: 1.0,
+  &quot;dtype&quot;: &quot;bfloat16&quot;
+}</code></pre>
+<p><code>name</code> 标识实验，<code>seed</code> 固定初始化与次序，<code>targets/rank/alpha/dropout</code> 控制 LoRA。<code>epochs/batch_size/accumulation_steps</code> 决定更新预算，<code>max_length</code> 限制完整训练输入，其他标量控制优化与精度。正式三配置均完成 3 轮、63 次更新和 1,008 个监督 token，见<a href="../experiments/local-3060-v1/execution.json">执行记录</a>。</p>
+<h4>5.3 检查点和选择</h4>
+<p><code>adapter.pt</code> 保存最低 validation answer+EOS token NLL 的 adapter，<code>adapter.json</code> 保存配置、基座/adapter/数据摘要、兼容摘要、epoch、NLL 和目标路径。<code>latest.pt</code> 保存最新 epoch 的 adapter、优化器、scaler、epoch、global step、最佳值、history 与 Python/Torch/CUDA RNG。最佳 adapter 与最新恢复状态可能对应不同 epoch。</p>
+<p>恢复检查配置、三份数据摘要、基座、训练源码以及最佳 adapter 的完整性。支持范围为完整 epoch 边界，没有任意 micro-batch 中断恢复承诺，也没有多文件发布事务保证。CPU tiny model 测试覆盖 dropout 0.15 和不完整累积尾窗口，真实 GPU qo-r4 完成过首轮停止后续训。真实 GPU 没有另跑不中断逐位对照。</p>
+<p>单组以严格小于比较更新最佳 NLL，平局保留较早 epoch。三候选之间按 qo-r4、qo-r8、qkvo-r8 的固定顺序处理 NLL 平局。编排先确认候选全部完成及身份一致，再写 <code>selection.json</code>，随后执行 test。已选 qkvo-r8 的验证 NLL 四舍五入为 <code>0.711422</code>，完整值以<a href="../experiments/local-3060-v1/selection.json">选择记录</a>为准。qo-r8 的 test 分数较高不改变主候选。</p>
+<h4>5.4 第二轮配置的作用</h4>
+<p><a href="../configs/optimization-v2.json">optimization-v2.json</a>登记 greedy 预算 6、validation 三轮计时、每实现两次预热、分数容差 <code>1e-5</code>、121 点温度网格、至少 8 个接受题族和至少 0.8 经验准确率，以及工具资源上限。离线核验脚本检查这些协议。服务与算法中的默认值和常量仍以对应 Python 实现为准，不能假定修改这个 JSON 会动态改变运行逻辑。</p>
+<h3>6. 选项评分与共享 prefill 推理</h3>
+<h4>6.1 首轮推理语义</h4>
+<p><code>evaluate.predict_one</code> 使用统一 chat prefix，对末位置 logits 做 float32 全词表 <code>log_softmax</code>，提取四个单 token 字母的 log probability。<code>prediction</code> 取最高分，平局按 A/B/C/D 顺序。EOS 不计入选项评分。</p>
+<p>生成单独调用 vendor <code>generate(do_sample=False, use_cache=True)</code>，每步在完整词表选择最大 token。生成文本清理两端空白后，只允许一个大写 A/B/C/D 和零个或一个结尾标点 <code>。</code>、<code>.</code>、<code>!</code>、<code>！</code>。其他文本记为 <code>INVALID</code>，不能搜索解释中的第一个字母。生成关闭时为 <code>DISABLED</code>。</p>
+<p>首轮两次调用重复处理提示。旧演示和归档模型评测保留这一入口，第二轮使用它作为同模型对照。</p>
+<h4>6.2 优化算法</h4>
+<p><code>fast_inference.predict_one</code> 的核心过程如下。</p>
+<pre><code>outputs = model(
+    input_ids=prompt_ids,
+    past_key_values=None,
+    use_cache=True,
+    logits_to_keep=1,
+)
+logits = outputs.logits[0, -1]
+cache = outputs.past_key_values
+scores = logits.float().log_softmax(-1)
+# 提取 A/B/C/D 分数后，复用同一 logits 选择首个生成 token
+next_token = logits.argmax()
+# 后续 forward 仅输入新增 token，并继续传入 cache</code></pre>
+<p><code>logits_to_keep=1</code> 只减少 lm_head 的位置投影，完整提示仍经过模型上下文计算。首次 logits 同时服务于评分和第一个 greedy token，后续增量计算复用每层 cache。cache 只存在于当前请求中。</p>
+<p>函数要求 batch 1、所有模块已处于 eval 态、模型参数与 buffer 位于指定设备。每层 cache 必须是 K/V 对，形状为 <code>[1,已处理长度,KV头数,head_dim]</code>。还检查模型配置、token ID、互不相同的四个答案 token 和全词表分数有限性。它使用 <code>torch.inference_mode()</code>，不替调用方切换模型模式。</p>
+<p><code>greedy_tokens</code> 为 0 至 32 的整数，拒绝布尔值。实验窗口要求 <code>prefix_length + max(greedy_tokens,1) &lt;= 512</code>，默认六 token 时 prefix 最多 506。还检查实际需要 forward 的位置不超模型 context。EOS 计入预算和 <code>token_count</code>，解码时可以隐藏 EOS。无约束 greedy 的平局保持最小 token ID 语义。</p>
+<h4>6.3 返回字段与等价条件</h4>
+<p>函数返回候选 <code>prediction</code>、原始 <code>option_scores</code>、生成原文 <code>output</code>、<code>generation_prediction</code>、<code>prompt_tokens</code>、<code>token_count</code> 和两个阶段耗时。优化函数另有 <code>implementation</code>、<code>generation_mode</code>、<code>total_latency_ms</code>、<code>tokens_per_second</code>、<code>timing_scope</code>。HTTP 通过白名单选取公开字段，不会自动透传函数返回的全部内容。</p>
+<p><a href="../scripts/benchmark_inference.py">benchmark_inference.py</a>要求候选、生成原文、生成解析、prompt token 数与生成 token 数完全一致，四项有限分数最大绝对误差不超过 <code>1e-5</code>。CPU 的<a href="../tests/test_fast_inference.py">真实小型 vendor 回归</a>还比较原始生成 token。输出等价只证明已测输入下的实现行为保持，不证明答案正确。</p>
+<h3>7. 校准与候选采信算法</h3>
+<h4>7.1 条件概率与温度</h4>
+<p>校准只对原始四项 scores 运算。设最高 score 为 m，稳定计算为</p>
+<pre><code>p_T(c) = exp((score(c) - m) / T) / sum_j exp((score(j) - m) / T)
+confidence = max_c p_T(c)</code></pre>
+<p>分布只在给定 A/B/C/D 内归一化。正温度保持 score 排序及原平局顺序，因此不会改变候选字母与准确率。输入必须为恰含四个字母的有限数值映射，布尔值不能代替分数，温度必须为正。</p>
+<p>拟合将 validation 行按 ID 排序，在 0.25 至 8 的固定 121 点对数网格上最小化四选项条件 NLL，精确平局选择较小温度。NLL 使用稳定 log-sum-exp，概率下溢时不通过裁剪伪造有限目标，无法表示的 NLL 显式失败。</p>
+<h4>7.2 阈值选择</h4>
+<p>候选数值阈值包含 0、1 和所有不同的校准后 validation confidence，并另记录 <code>null</code> 全拒绝项。数值阈值采用 <code>confidence &gt;= threshold</code>。接受集合必须覆盖至少 8 个不同 <code>family_id</code>，且按样本加权的经验准确率至少为 0.8。实现用 <code>correct_count * 5 &gt;= accepted_count * 4</code> 判断准确率条件。</p>
+<p>合格候选中选择接受行数最多的一项，平局选择较小阈值。全部不合格时选择 <code>threshold=null</code>。此时所有模型候选仍然展示，<code>accepted=false</code>，不把接受部分准确率或风险填成 0 或 100%。非空 test 覆盖率为 0，选择性准确率和风险为 <code>null</code>。</p>
+<h4>7.3 策略 artifact 与模型身份</h4>
+<p><code>calibration.json</code> 记录 <code>schema_version</code>、<code>model</code>、<code>base_sha256</code>、<code>adapter_sha256</code>、<code>adapter_metadata_sha256</code>、<code>dtype</code>、<code>scope</code>、<code>temperature</code>、<code>threshold</code>、<code>fit</code>、<code>refusal</code>、<code>provenance</code> 和限制。<code>fit</code> 保存 validation ID/题族、输入摘要、网格及全部温度评估，<code>refusal</code> 保存候选阈值表和选择结果。</p>
+<p>加载检查 schema、摘要格式、scope、固定网格、NLL 最优温度、阈值计数与经验指标的一致性。服务应用策略前，还要求模型名、基座摘要、adapter 摘要、相邻 adapter JSON 摘要、dtype 一致，并要求 CUDA 运行条件。服务加载前计算文件摘要和文件状态，加载后比较状态。摘要身份不匹配时不应用该策略。</p>
+<p>匹配状态为 <code>calibrated</code>，没有策略或身份不匹配时为 <code>unavailable</code>，此时校准概率和温度为 <code>null</code>，<code>accepted=false</code>。格式损坏的策略会使启动失败。base 不套用 qkvo-r8 策略，修改旁车中的 alpha 也不能继续沿用原身份。</p>
+<p>离线脚本先核对 validation 数据、预测、metadata、选择记录和 adapter 旁车身份，再拟合并在内存中序列化冻结策略，之后才读取 test 标签。validation/test 的 ID 和题族都必须隔离。生成脚本对七个历史输入逐项核对归档摘要，离线验证器对依赖的十一个历史文件核对摘要。两者同时保留数据、身份与记录字段的语义检查。</p>
+<p>重放时先严格核对保存报告与重放报告各自绑定的实际策略文件 SHA256，再允许两份数值等价的策略具有不同字节摘要。只有 JSON 浮点数适用 <code>1e-12</code> 容差，字符串、来源摘要、字段类型与 Markdown 仍严格比较。旧校准文件和对应源码保存在<a href="../experiments/optimization-v2/acceptance/calibration-before-review/README.md">复核前记录</a>。<a href="../experiments/optimization-v2/acceptance/calibration-rebuild.json">重建记录</a>确认新旧统计和策略相同，仅来源记录更新。</p>
+<h4>7.4 已归档结果</h4>
+<p>归档策略在 48 行、16 族 validation 上得到 <code>T=8</code>，达到网格上边界。没有继续扩大网格，也没有依据 test 重新选温度。测试报告为 72 行、24 族。</p>
+<div class="table-scroll"><table><thead><tr><th>指标</th><th>原始 T=1</th><th>校准 T=8</th></tr></thead><tbody><tr><td>四选项条件 NLL</td><td>1.400007363</td><td>1.385755365</td></tr><tr><td>四类总和 Brier</td><td>0.757415484</td><td>0.749745414</td></tr><tr><td>10 等宽区间 ECE</td><td>0.044988185</td><td>0.006764605</td></tr><tr><td>候选正确数</td><td>19/72</td><td>19/72</td></tr></tbody></table></div>
+<p>Brier 对四类平方误差求和后按行平均，ECE 使用十个等宽区间，左闭右开，最后一区间包含 1。全部 72 行校准 confidence 落在 0.2 至 0.3 区间，较低 ECE 应结合接近均匀的分布和低准确率解读。最终阈值 <code>null</code>，接受行与题族数均为 0，覆盖率 0，选择性准确率与风险均为 <code>null</code>。</p>
+<p>validation 已参与模型选择，又被用于温度和阈值选择，存在适应性。至少 8 族与 80% 是经验条件，不构成总体或上线风险保证。指标依据为<a href="../experiments/optimization-v2/calibration/report.json">版本化校准报告</a>。</p>
+<h3>8. FIFO/LRU 工具及完整轨迹核验</h3>
+<h4>8.1 请求边界</h4>
+<p><code>assisted.solve_request</code> 只接受普通 dict，必须且只能包含 <code>algorithm</code>、<code>frame_count</code> 和 <code>references</code>。算法为大写 <code>FIFO</code> 或 <code>LRU</code>，页框数为 1 至 32 的整数，引用串为包含 1 至 256 个页号的 list，页号为 0 至 1,000,000 的整数。布尔值和浮点数不被接受。</p>
+<p>直接调用 <code>paging.solve_paging</code> 的底层接口更宽松，例如可以处理空引用串。HTTP 工具应以 <code>assisted.solve_request</code> 的边界为准。工具不从题干推断算法、页框或引用串。</p>
+<h4>8.2 两套求解器</h4>
+<p>主 FIFO 使用 deque 和 set。命中保持装入次序，缺页且满框时淘汰队首。主 LRU 使用 OrderedDict，命中将页面移到最近使用端，满框缺页时淘汰最久未使用端。页框初始为空，首次装入计缺页。</p>
+<p>朴素参考 FIFO 根据装入时间选择受害页，LRU 扫描引用历史查找最近一次访问位置。两套实现共享输入校验与冻结数据类，策略更新的实现路径不同。主策略更新具有期望常数开销，完整轨迹还需复制和排序驻留集合，不能将包含轨迹输出的总成本写为纯 O(n)。</p>
+<p>工具先将输入 list 复制为 tuple，再把相同快照交给两个求解器。<code>_snapshot</code> 检查结果类型、算法、页框数、引用串、缺页范围、轨迹长度和每步字段。驻留集合必须等于策略顺序排序后的结果，不允许重复页，当前访问页必须驻留，淘汰页必须满足状态约束，缺页数必须等于未命中步数。最后比较两套快照的全部字段。</p>
+<p>成功结果包含 <code>mode=&#x27;verified-tool&#x27;</code> 和 <code>verification.passed=true</code>。求解器异常、结构损坏或逐步不一致均抛出 <code>ToolVerificationError</code>，接口不返回已核验结果。交叉核验的范围受共享数据类和校验逻辑限制，没有形式化证明结论。</p>
+<h4>8.3 工具结果字段</h4>
+<p>顶层字段包括 <code>version</code>、<code>mode</code>、<code>algorithm</code>、<code>frame_count</code>、<code>references</code>、<code>faults</code>、<code>hits</code>、<code>steps</code>、<code>explanation</code> 和 <code>verification</code>。每步恰有以下六个业务字段。</p>
+<pre><code>{
+  &quot;index&quot;: 1,
+  &quot;page&quot;: 1,
+  &quot;hit&quot;: false,
+  &quot;evicted&quot;: null,
+  &quot;resident_pages&quot;: [1],
+  &quot;policy_order&quot;: [1]
+}</code></pre>
+<p><code>index</code> 从 1 起，<code>resident_pages</code> 按页号升序，<code>policy_order</code> 从下一淘汰候选排到最新页。<code>verification</code> 包含 <code>passed</code>、<code>method</code>、<code>solver</code>、<code>reference</code>、<code>steps_checked</code> 和 <code>details</code>。页面可以额外显示第 0 步初始状态，该步骤不属于服务返回轨迹。</p>
+<p>独立挑战为 120 行、60 族。基座和主候选均为 30/120，参考求解器为 120/120，见<a href="../experiments/local-3060-v1/challenge-report/summary.json">挑战报告</a>。已有工作台 HTTP 验收的 120 个工具请求也全部匹配挑战标签，标签只由验收端用于评分，见<a href="../experiments/optimization-v2/acceptance/live-http.json">live-http.json</a>。工具成绩独立于模型知识准确率。</p>
+<h3>9. HTTP API 参考</h3>
+<h4>9.1 路由和通用传输</h4>
+<p>服务使用标准库 ThreadingHTTPServer，只绑定 IPv4 <code>127.0.0.1</code>。路由对 <code>self.path</code> 做精确比较，不能假定带查询参数的路径也会匹配。</p>
+<div class="table-scroll"><table><thead><tr><th>方法与路径</th><th>响应内容</th></tr></thead><tbody><tr><td><code>GET /</code></td><td>对应入口的独立 HTML 页面</td></tr><tr><td><code>GET /api/models</code></td><td>配置的模型名、当前驻留模型、设备与 dtype</td></tr><tr><td><code>GET /api/examples</code></td><td>test 样例的公开字段投影</td></tr><tr><td><code>POST /api/predict</code></td><td>实际模型候选与生成，新工作台附校准状态</td></tr><tr><td><code>POST /api/tool/paging</code></td><td>新工作台的结构化页面置换工具</td></tr></tbody></table></div>
+<p>POST 要求单个有效 <code>Content-Length</code> 和 UTF-8 <code>application/json</code>，最大请求体为 16,384 字节。传输编码和压缩请求体被拒绝，重复 JSON key、非有限数值、非法 UTF-8、缺失字节也会失败。连接读取超时为 10 秒，该常量不能解释成模型计算时限。</p>
+<p>Host 必须精确匹配服务给出的 <code>127.0.0.1:端口</code>，端口 80 另允许不带端口的 Host。Origin 存在时要求同源，Sec-Fetch-Site 存在时只允许 <code>same-origin</code> 或 <code>none</code>。响应设置 no-store、内容类型、连接关闭及 CSP 等头，主页每次注入新的 nonce。此处描述的是已实现校验，本地演示没有生产鉴权或公网部署验收。</p>
+<h4>9.2 模型列表和样例</h4>
+<p><code>GET /api/models</code> 的字段为 <code>models</code>、<code>current_model</code>、<code>device</code>、<code>dtype</code> 和 <code>weights_available</code>。未加载时 <code>current_model=null</code>。<code>weights_available</code> 只说明指定基座文件存在，不证明 adapter 存在、模型可加载或 GPU 可用。客户端只能发送注册模型名，不能通过 HTTP 指定文件路径。</p>
+<p><code>GET /api/examples</code> 返回 <code>{&quot;examples&quot;:[...]}</code>，每行只含 <code>id</code>、<code>topic</code>、<code>question</code> 和 <code>choices</code>。接口读取 <code>test.jsonl</code>，不暴露标准答案、解析或来源。题库缺失或损坏返回 503，手动输入不依赖题库读取成功。</p>
+<h4>9.3 模型请求</h4>
+<p>请求必须且只能包含以下三个字段。</p>
+<pre><code>{
+  &quot;model&quot;: &quot;qkvo-r8&quot;,
+  &quot;question&quot;: &quot;页框初始为空时，首次装入一个页面是否计缺页？&quot;,
+  &quot;choices&quot;: {
+    &quot;A&quot;: &quot;计一次缺页&quot;,
+    &quot;B&quot;: &quot;计两次缺页&quot;,
+    &quot;C&quot;: &quot;不计缺页&quot;,
+    &quot;D&quot;: &quot;只在命中时计缺页&quot;
+  }
+}</code></pre>
+<p><code>model</code> 为 <code>base</code> 或启动参数注册的名称。名称长度 1 至 64，首字符为字母或数字，其余可含字母、数字、下划线和连字符。注册 adapter 时名称不能为 <code>base</code>，也不能重复。</p>
+<p>题干为非空文本，最长 2000 字符。每项最长 500 字符，choices 恰含四个键，strip 后选项互不相同。除换行、回车、制表符外的低位控制字符被拒绝。字符限制与 token 窗口分别检查，满足字符上限仍可能因完整提示超过 512 token 窗口而失败。</p>
+<p>成功响应的核心字段含义如下。</p>
+<ul><li><code>model</code> 与 <code>prediction</code> 分别为模型名和选项排序候选。</li><li><code>option_scores</code> 是四个字母的原始全词表 log probability。</li><li><code>option_probabilities</code> 是原始 scores 在四项内以 T=1 归一化的展示值。</li><li><code>output</code> 保留 greedy 原文，<code>generation_prediction</code> 为字母、<code>INVALID</code> 或 <code>DISABLED</code>。</li><li><code>token_count</code> 包括生成 EOS，<code>prompt_tokens</code> 为完整 chat prefix token 数。</li><li><code>latency_ms</code>、<code>generation_latency_ms</code> 为推理阶段耗时，后两节给出范围。</li><li><code>load_time_ms</code> 为本次模型加载耗时，同模型复用时为 0。</li><li><code>wall_time_ms</code> 为模型管理器记录的处理耗时，包含本次加载。</li></ul>
+<p>新工作台额外返回 <code>implementation</code>、<code>timing_note</code> 和 <code>reliability</code>。默认实现标识为 <code>shared_prefill_kv_v1</code>。<code>reliability</code> 的字段为 <code>status</code>、<code>probabilities</code>、<code>temperature</code>、<code>accepted</code>、<code>policy_model</code>、<code>scope</code> 和 <code>reason</code>。HTTP 没有直接透传策略的 <code>threshold</code> 字段，阈值应从策略 artifact 查阅。</p>
+<p>原始 <code>option_probabilities</code> 与 <code>reliability.probabilities</code> 具有不同温度。身份不匹配时后者为 <code>null</code>。<code>accepted=false</code> 仍然返回真实候选和原文，不能把它解析为没有进行推理。<code>status=&#x27;calibrated&#x27;</code> 也不等于 <code>accepted=true</code>。</p>
+<h4>9.4 工具请求</h4>
+<pre><code>{
+  &quot;algorithm&quot;: &quot;FIFO&quot;,
+  &quot;frame_count&quot;: 3,
+  &quot;references&quot;: [1, 2, 3, 1, 4]
+}</code></pre>
+<p>该输入共有 4 次缺页、1 次命中。FIFO 在访问页 1 时不更新队列，最后访问页 4 淘汰页 1，最终策略顺序为 <code>[2,3,4]</code>。完整响应结构按第 8 节读取。这里只给出算法示例，不作为额外模型评测结果。</p>
+<h4>9.5 状态码与错误体</h4>
+<p>业务异常返回 JSON 对象，形状为 <code>{&quot;error&quot;:&quot;可读错误信息&quot;}</code>。不能依赖错误文本稳定不变，也不能从通用提示反推唯一根因。</p>
+<div class="table-scroll"><table><thead><tr><th>状态码</th><th>已实现触发条件</th></tr></thead><tbody><tr><td>200</td><td>页面、列表、样例、推理或工具成功</td></tr><tr><td>400</td><td>字段集合、类型、取值、JSON、长度头、控制字符或工具范围不合法</td></tr><tr><td>403</td><td>Host、Origin 或 Sec-Fetch-Site 校验失败</td></tr><tr><td>404</td><td>未知路径，包含旧服务上的工具路径</td></tr><tr><td>405</td><td>已知接口使用了不支持的方法</td></tr><tr><td>408</td><td>已进入请求体读取后发生读取超时</td></tr><tr><td>411</td><td>缺少 Content-Length</td></tr><tr><td>413</td><td>请求体超过 16 KiB</td></tr><tr><td>415</td><td>Content-Type 或字符集不符合要求</td></tr><tr><td>422</td><td>predictor 抛出 ValueError，包括超长输入等约束失败</td></tr><tr><td>429</td><td>新工作台的模型或工具处理名额已满</td></tr><tr><td>500</td><td>predictor 公开结果格式错误或未预期的服务异常</td></tr><tr><td>503</td><td>页面/题库不可读、服务关闭、模型加载或执行失败、工具核验失败</td></tr></tbody></table></div>
+<p>训练态、非有限 logits 或 cache 结构错误也可能通过 ValueError 映射到 422。页面提示主要引导缩短输入，具体原因仍需查看终端。模型加载阶段的异常映射到 503。无匹配校准策略属于成功响应中的 <code>unavailable</code>，不会单独返回错误状态码。</p>
+<h4>9.6 驻留状态与并发</h4>
+<p>模型管理器同一时间只保留一套模型。首次请求或切换名称时释放旧模型，加载新模型后推理，同名后续请求复用当前模型。关闭服务会释放引用，CUDA 已初始化时清理缓存。</p>
+<p>旧管理器用锁串行处理模型工作。新管理器在外层增加容量为 1 的非阻塞 semaphore，已有模型工作时立即返回 429。工具有独立容量为 2 的 semaphore，在 finally 中释放，失败也归还名额。线程化 HTTP 不代表 GPU 并发推理。模型列表 describe 仍读取同一管理器锁，可能等待正在进行的模型工作。</p>
+<h3>10. 性能证据与统计报告</h3>
+<h4>10.1 计时范围</h4>
+<p>优化函数的 <code>latency_ms</code> 包括共享 cached prefill、float32 全词表 log-softmax、结果检查及分数传回主机。<code>generation_latency_ms</code> 从已有 logits 开始，包含 token 选择、增量解码、EOS/cache 检查和 token 传回主机。<code>total_latency_ms</code> 为两者之和，排除分词、输入校验/放置、文本解码和模型加载。</p>
+<p><code>tokens_per_second</code> 用含 EOS 的生成 token 数除两个模型阶段总秒数，生成关闭时为 0。旧实现的生成阶段包含第二次 prefill，不能单独比较两实现的 <code>generation_latency_ms</code> 来报告完整加速。</p>
+<p>基准 <code>wall_ms</code> 包括一次完整 predict_one 及外层 CUDA 同步，覆盖分词、校验、模型计算、解码和解析，排除加载。网页 <code>wall_time_ms</code> 包含首次或切换模型的加载，另有客户端网络和渲染开销，两类 wall 不能互换。</p>
+<h4>10.2 配对协议和实测值</h4>
+<p>正式基准使用 validation 48 题，重复 3 轮，每实现预热 2 次，按题索引与重复轮次奇偶交替执行顺序。每个模型、每种实现有 144 条计时。主 test 72 题和挑战 120 题只进入该基准的等价检查，不进入性能汇总。</p>
+<p>每模型等价对数为 <code>48*3+72+120=336</code>，覆盖 240 道不同题。base 与 qkvo-r8 合计 672 对全部通过，最大 score 误差为 0。重复 validation 不能算为新独立题。</p>
+<p>qkvo-r8 的完整调用 wall p50 从 <code>71.47900 ms</code> 降至 <code>49.21350 ms</code>，中位数比值为 <code>1.45243</code>。base 从 <code>126.98375 ms</code> 降至 <code>112.35335 ms</code>，比值为 <code>1.13022</code>。证据分别为<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/summary.json">qkvo-r8 summary</a>和<a href="../experiments/optimization-v2/benchmarks/base/summary.json">base summary</a>，同目录保存 timings、equivalence 和 artifact manifest。</p>
+<p>正式环境为 Windows、Python 3.11.9、PyTorch 2.6.0+cu124、Transformers 4.57.6、CUDA 12.4、RTX 3060 Laptop 6 GiB，线程数为 4。两套模型输出长度不同且在不同时段测量，不从绝对耗时推导 adapter 本身更快。桌面负载、功耗和温度未受控，没有批处理、长上下文、生产 p95 或跨硬件保证。显存字段为当前进程 CUDA allocator 峰值，包含驻留模型。</p>
+<h4>10.3 指标和配对方向</h4>
+<p><code>summarize</code> 要求单一 mode，非法预测保留在分母中并计错。总体准确率按行加权，主题宏平均对已出现主题等权。空输入的率、均值和区间为 <code>null</code>。</p>
+<p>bootstrap 使用 seed 42 和 5,000 次整族有放回抽样，每个被抽中的 family 携带全部行，计算行加权准确率，再取插值 2.5%/97.5% 分位数。<code>compare(a,b)</code> 要求相同 ID 集合、答案、主题和题族，返回方向为 <code>b-a</code>，两模式复用相同题族抽样。</p>
+<p>主候选相对 base 的差值为 +2.78 个百分点，配对 95% 区间为 −4.17 至 +9.72 个百分点，包含零。两者共同正确 7 题、共同错误 43 题，主候选改善 12 题、退化 10 题。区间没有覆盖训练随机性、标签系统错误或更高层共享概念相关性，不能证明稳定知识提升，也不能证明模型等价。</p>
+<p>报告按 mode 分组，保存全量逐题审阅信息。HTML 对文本转义，CSV 的公式样式单元格增加前导单引号。报告只需已有预测和标准库，不重新运行模型。</p>
+<h3>11. 运行与复现命令</h3>
+<h4>11.1 本机环境与离线检查</h4>
+<p>以下是命令参考。本次文档任务没有执行 GPU 测试、训练或真实模型服务。路径均为代码文字，本机资源不随源码归档分发。</p>
+<pre><code>Set-Location -LiteralPath &#x27;F:/looking work/minimind-lab&#x27;
+$ProjectPython = &#x27;E:/MiniMindProject/.venv/Scripts/python.exe&#x27;
+$BaseWeights = &#x27;E:/MiniMindProject/weights-pytorch/full_sft_768.pth&#x27;
+$SelectedAdapter = &#x27;runs/main/qkvo-r8/adapter.pt&#x27;
+&amp; $ProjectPython -B -m minimind_lab audit-data
+&amp; $ProjectPython -B scripts/build_paging_challenge.py --audit-only
+&amp; $ProjectPython -B scripts/verify_release.py
+&amp; $ProjectPython -B scripts/verify_optimization.py</code></pre>
+<p>主数据审计仅需标准库，挑战审计还使用本地 tokenizer。<code>verify_release.py</code> 核对首轮发布快照与三份报告再生成。<code>verify_optimization.py</code> 核对配对记录、计时汇总、身份与校准重放，不能重新证明历史 GPU 测量已经实际执行。<a href="../experiments/optimization-v2/acceptance/review-verification.json">当前核验记录</a>确认 672 对已保存字段一致，更新来源后的三个校准文件重放逐字节相同。</p>
+<p>CPU 测试可显式屏蔽 CUDA。运行者应记录所测试源码版本及日志，不将旧日志与新结果数量相加。</p>
+<pre><code>$env:CUDA_VISIBLE_DEVICES = &#x27;-1&#x27;
+&amp; $ProjectPython -B -m unittest discover -s tests -v</code></pre>
+<p>如需在同一 PowerShell 会话继续使用 CUDA，应先恢复该环境变量的原值。</p>
+<h4>11.2 校准和报告重放</h4>
+<pre><code>&amp; $ProjectPython -B scripts/evaluate_calibration.py --selected qkvo-r8 --output runs/reproduction-optimization-v2/calibration
+&amp; $ProjectPython -B -m minimind_lab.report --input experiments/local-3060-v1/test/base-likelihood.jsonl --input experiments/local-3060-v1/test/qkvo-r8-likelihood.jsonl --output runs/reproduction-optimization-v2/report --csv</code></pre>
+<p>校准输出目录必须尚不存在或为空，写出 <code>calibration.json</code>、<code>report.json</code> 和 <code>report.md</code>。已有正式目录用于阅读，复现应选择新的输出位置。报告示例只比较两个 likelihood 模式，不会重建全部八模式主报告。</p>
+<h4>11.3 新旧服务</h4>
+<pre><code>&amp; $ProjectPython -B -m minimind_lab.assistant_demo --weights $BaseWeights --adapter &quot;qkvo-r8=$SelectedAdapter&quot; --device cuda --dtype bfloat16 --calibration experiments/optimization-v2/calibration/calibration.json --port 8765</code></pre>
+<p>访问 <code>http://127.0.0.1:8765/</code>。省略 <code>--calibration</code> 仍能启动模型服务，所有候选缺少匹配校准时不建议采信。工具接口无需加载模型，即使权重不可用仍可独立处理合法工具请求。CLI 仍要求提供 <code>--weights</code> 参数。</p>
+<p>旧演示可以另开终端启动，显式传入权重并使用不同端口。</p>
+<pre><code>&amp; $ProjectPython -B -m minimind_lab.demo --weights $BaseWeights --adapter &quot;qkvo-r8=$SelectedAdapter&quot; --device cuda --dtype bfloat16 --port 8766</code></pre>
+<p>模型相关两个入口的 <code>--adapter</code> 都采用可重复的 <code>NAME=PATH</code>。基准脚本的 <code>--adapter</code> 只接受单个文件路径，不能混用格式。<code>--data</code> 指向题库目录，<code>--port</code> 允许 0 至 65535，0 由系统分配端口，实际地址以终端输出为准。</p>
+<h4>11.4 工具调用</h4>
+<pre><code>$PagingPayload = @{
+    algorithm = &#x27;FIFO&#x27;
+    frame_count = 3
+    references = @(1, 2, 3, 1, 4)
+} | ConvertTo-Json -Compress
+Invoke-RestMethod -Method Post -Uri &#x27;http://127.0.0.1:8765/api/tool/paging&#x27; -ContentType &#x27;application/json&#x27; -Body $PagingPayload</code></pre>
+<p>前端展示服务返回的候选、采信状态、greedy 原文和工具轨迹。请求期限覆盖 fetch 和 JSON 读取，初始化与工具默认 10 秒，模型 120 秒。超时后恢复控件并提示后台可能继续计算，服务器没有因此获得取消推理的能力。展示工具结果前检查 <code>mode</code>、核验标记和步数，提交前执行后端同样的三项数值范围限制。对应<a href="../tests/frontend/workbench.test.cjs">前端测试</a>实际执行页面函数和事件处理。</p>
+<h4>11.5 GPU 复现命令参考</h4>
+<p>以下命令会执行 GPU 工作，本次文档编写没有运行。输出目录应采用新的复现位置，保留正式记录。</p>
+<pre><code>&amp; $ProjectPython -B scripts/benchmark_inference.py --weights $BaseWeights --device cuda --dtype bfloat16 --repeats 3 --output runs/reproduction-optimization-v2/base
+&amp; $ProjectPython -B scripts/benchmark_inference.py --weights $BaseWeights --adapter $SelectedAdapter --device cuda --dtype bfloat16 --repeats 3 --output runs/reproduction-optimization-v2/qkvo-r8</code></pre>
+<p>需要重跑首轮矩阵时，使用下面的独立输出目录。该命令会训练三组配置、按 validation NLL 选型，再评测和生成报告。</p>
+<pre><code>&amp; $ProjectPython -B scripts/run_experiments.py --weights $BaseWeights --output runs/reproduction-v1 --device cuda --phase all
+&amp; $ProjectPython -B -m minimind_lab.training --weights $BaseWeights --config configs/qo-r4.json --output runs/recovery-reproduction-v1 --device cuda --stop-after-epoch 1
+&amp; $ProjectPython -B -m minimind_lab.training --weights $BaseWeights --config configs/qo-r4.json --output runs/recovery-reproduction-v1 --device cuda --resume</code></pre>
+<h3>12. 测试映射与证据边界</h3>
+<h4>12.1 数据、训练和 LoRA</h4>
+<ul><li><a href="../tests/test_data.py">test_data.py</a>覆盖规模、题族隔离、确定性构建、摘要、提示词排除审阅字段和损坏输入。</li><li><a href="../tests/test_runtime.py">test_runtime.py</a>覆盖 padding/答案屏蔽、超长拒绝、尾窗口归一化、调度和 tiny model cache。</li><li><a href="../tests/test_lora.py">test_lora.py</a>覆盖零初始增量、矩形投影、参数冻结、首步梯度、严格重载、原子校验、合并和重复操作。</li><li><a href="../tests/test_training_resume.py">test_training_resume.py</a>用真实训练函数验证带 dropout 和尾窗口的 CPU 恢复等价。</li><li><a href="../tests/test_acceptance_regressions.py">test_acceptance_regressions.py</a>覆盖完成性、证据覆盖保护、恢复身份、训练/评测元数据冲突和仅更新 adapter。</li></ul>
+<h4>12.2 推理、校准和工具</h4>
+<ul><li><a href="../tests/test_evaluate.py">test_evaluate.py</a>覆盖原评分与生成分离、解析器和加载前身份检查。</li><li><a href="../tests/test_fast_inference.py">test_fast_inference.py</a>覆盖真实小型 vendor logits/token 对照、单次 prefill、cache 复用、EOS、平局、预算、设备和异常。</li><li><a href="../tests/test_benchmark_inference.py">test_benchmark_inference.py</a>覆盖分位数、等价字段、有限分数和执行中输入身份变化。</li><li><a href="../tests/test_calibration.py">test_calibration.py</a>覆盖稳定概率、固定网格、阈值平局、题族计数、空接受集合、测试标签不改变决策和策略身份。</li><li><a href="../tests/test_paging.py">test_paging.py</a>覆盖策略次序、独立参考、随机轨迹、LRU 容量性质和挑战完整性。</li><li><a href="../tests/test_assisted.py">test_assisted.py</a>覆盖精确 schema、边界、小轨迹枚举、逐字段篡改及不访问文件/模型/网络。</li></ul>
+<h4>12.3 服务、报告与交付</h4>
+<ul><li><a href="../tests/test_demo.py">test_demo.py</a>使用真实 loopback 连接和模型替身，覆盖公开字段、输入限制、HTTP 校验、模型切换与异常。</li><li><a href="../tests/test_assistant_demo.py">test_assistant_demo.py</a>覆盖校准身份、alpha 变化、加载期间文件变化、全部候选不采信、工具独立运行与处理名额。</li><li><a href="../tests/test_metrics.py">test_metrics.py</a>和<a href="../tests/test_report.py">test_report.py</a>覆盖 mode 隔离、非法分母、整族重采样、配对方向、文本转义及 CSV。</li><li><a href="../tests/test_release_verification.py">test_release_verification.py</a>和<a href="../tests/test_optimization_verification.py">test_optimization_verification.py</a>覆盖归档身份、字段一致性、计时重算、证据覆盖和校准重放。</li><li><a href="../tests/test_handbook.py">test_handbook.py</a>覆盖手册转义、图片嵌入、链接处理以及第 10、100 章的发现和生成。</li><li><a href="../tests/test_package_source.py">test_package_source.py</a>在临时 Git 仓库测试 blob 打包、脏工作区拒绝、忽略文件排除、覆盖保护与损坏归档检测。</li></ul>
+<h4>12.4 日志批次</h4>
+<p>首轮 161 项、第二轮既有 326 项，以及补充交付检查后的 337 项，是不同阶段的验收快照。<a href="../experiments/optimization-v2/acceptance/unit-tests.txt">unit-tests.txt</a>记录第二轮最初 326 项通过，<a href="../experiments/optimization-v2/acceptance/followup-unit-tests.txt">followup-unit-tests.txt</a>记录 337 项通过。最新修正的完整日志为 <a href="../experiments/optimization-v2/acceptance/review-unit-tests.txt">review-unit-tests.txt</a>，各数量不跨阶段累加。52 项前端回归另存于<a href="../experiments/optimization-v2/acceptance/review-frontend-tests.txt">前端日志</a>。</p>
+<p>HTTP 替身测试、真实 GPU 离线评测、真实工作台 HTTP 验收与浏览器视觉检查具有各自证据。已有<a href="../experiments/optimization-v2/acceptance/browser.json">browser.json</a>记录模型错例、FIFO 轨迹、滑块键盘操作和 390×844 视口。本轮获用户本机来源授权后的<a href="../experiments/optimization-v2/acceptance/review-browser-approved.json">浏览器复验</a>核对当前工作台、390×844 窄屏、FIFO 下一步交互，以及整合手册的 11 章导航和新增三章。截图和单题模型请求不能替代统计准确率或性能基准。</p>
+<h3>13. 源码归档与可交付内容</h3>
+<h4>13.1 从已提交 blob 打包</h4>
+<p><a href="../scripts/package_source.py">package_source.py</a>要求工作区通过 <code>git status --porcelain=v1 --untracked-files=normal</code> 的干净检查。默认 revision 为 <code>HEAD</code>，可用 <code>--commit</code> 显式指定。此条件来自打包脚本实现，文档编辑阶段不为生成归档擅自提交或清理其他工作。</p>
+<pre><code>python scripts/package_source.py --output runs/deliverables/MiniMind-CSLab-optimization-v2-source.zip</code></pre>
+<p>脚本解析提交，使用 <code>git ls-tree -rz --full-tree</code> 枚举普通已提交文件，使用 <code>git cat-file --batch</code> 读取对应 blob。ZIP 内容来源为提交对象，不依赖工作树的换行转换。它拒绝符号链接、子模块等非普通文件条目及非法成员路径。</p>
+<p>生成后重新读取 ZIP，要求成员名集合与 blob 集合相同、没有重复成员、每个成员字节都与对应 blob 一致，并执行 CRC 检查。ZIP 时间取提交时间，保存普通文件权限，在相同环境下可对同提交重复生成一致归档。压缩库和环境变化下的字节一致性不在这里扩展保证。</p>
+<h4>13.2 交付记录</h4>
+<p>归档旁边写出 <code>runs/deliverables/MiniMind-CSLab-optimization-v2-source.delivery.json</code>，已有 ZIP 或记录时拒绝覆盖。记录包含 <code>ok</code>、<code>commit</code>、<code>archive</code>、<code>archive_sha256</code>、<code>archive_bytes</code>、<code>file_count</code>、<code>all_members_equal_committed_blobs</code>、逐路径 SHA256 的 <code>files</code> 以及限制。记录本身在 ZIP 之外。</p>
+<p><code>.gitignore</code> 排除本机 <code>runs/</code>、虚拟环境、权重与 adapter 等未跟踪资源。打包只包含选定提交中的普通文件，不额外收集忽略资源，也不执行外部上传或 Git push。已提交文件是否在 ignore 规则中不会改变 blob 枚举行为，归档内容仍以实际提交为准。</p>
+<p><code>runs/main/qkvo-r8/adapter.pt</code>、基座权重和本机归档均只以代码路径记录。源码 ZIP 不携带这些本机资源。归档逐文件验证证明源码交付与提交一致，不代表依赖安装成功或 GPU 实验再现。实际 commit 与 ZIP 摘要由独立的交付 JSON 给出，避免在提交内部重复写入自身提交号。</p>
+<h4>13.3 手册与环境复现边界</h4>
+<p><a href="../scripts/build_handbook.py">build_handbook.py</a>发现名称匹配 <code>[0-9]{2,}-.+\.md</code> 的章节，按数字前缀排序，支持 10 和 100 等后续章节，并重写章节间链接。执行 <code>python scripts/build_handbook.py</code> 会写 <code>docs/handbook.html</code>。生成手册应与当前全部编号章节一并交付。</p>
+<p>直接依赖固定为 PyTorch <code>2.6.0</code> 与 Transformers <code>4.57.6</code>，已测完整环境另存于<a href="../environment/constraints-tested.txt">constraints-tested.txt</a>。<a href="../.github/workflows/ci.yml">CI 配置</a>包含 Windows/Ubuntu CPU 流程，读取实际 requirements 与 constraints，并运行 <a href="../scripts/check_project_config.py">check_project_config.py</a>检查直接依赖和源码资源。完整实验已测 Python 3.11。新的隔离环境联网安装、云端 CI 与独立 wheel 均未完成验收。</p>
+<h3>14. 已知限制与排查顺序</h3>
+<p>数据规模小、单训练 seed、AI 合成且尚无独立人类专家全面审阅，族间共享算法与基座预训练污染均未排除。模型只监督答案与 EOS，没有长解释正确性、真实考试、开放问答或通用助手质量证据。主候选知识准确率保持 19/72，温度和工具不改变这一事实。</p>
+<p>校准复用已参与选择的 validation，温度达到网格上边界，阈值最终为 null。零覆盖没有提供非空接受集合的正确率，也不能表述为经验风险为零。模型身份不匹配时保留候选并返回未校准状态，不能冒用其他模型的概率。</p>
+<p>性能证据只覆盖本机短提示、batch 1 和最多六个新 token。未验收多 GPU、Linux GPU、并发吞吐、长上下文或生产 SLA。HTTP 连接读取超时、前端请求期限和模型计算中断是不同机制，不能由其中一个推导另两个已实现。</p>
+<p>遇到异常时先定位所属链路，再按以下顺序核对。</p>
+<ol><li>输入错误先查 HTTP 状态、字段集合、字符上限、请求字节数和 token 窗口。</li><li>模型 503 先查基座、adapter、相邻 JSON、设备与 dtype，再查终端异常。</li><li><code>unavailable</code> 先查策略是否提供，再查模型名及三个文件摘要、dtype 和 CUDA 条件。</li><li>工具 400 查结构与范围，工具 503 查两套求解器和完整轨迹核验。</li><li>等价失败查逐题 equivalence、原文、token 数、四项分数及输入/源码身份，不继续使用该次速度结论。</li><li>离线发布核验失败先保留当前证据，定位摘要、覆盖范围、metadata 与报告关联关系，使用最新核验记录确认实际失败阶段。</li><li>打包失败查工作区是否干净、revision 是否存在、目标路径是否已使用，不能删除其他人的工作来满足打包条件。</li></ol>
+<p>全部运行结论应绑定源码、数据、权重配置和对应 artifact 版本。历史验收日志继续保留，最新验收与交付状态见<a href="#11-review-and-roadmap">多维复核</a>。</p></section><section id="10-development-log"><h2>开发日志与问题处理记录</h2>
+<p>本文依据<a href="#04-development-process">首轮开发过程</a>、<a href="#08-optimization-v2">第二轮优化记录</a>、<a href="audits/">审阅记录目录</a>、版本化实验产物和当前源码整理。阶段编号表示能够由产物依赖和执行记录支持的先后关系，不代表自然日、工时或作者分工。原材料中的建议单独标明，未经验证的推测不作为根因结论。历史运行秒数描述相应程序的计时范围，不能换算为开发投入。</p>
+<p>本日志保留各轮实际验收快照，说明问题何时暴露、如何修正以及用哪些证据确认。测试替身、真实模型调用、历史记录重放和浏览器视觉验收分别报告。后续修正没有覆盖旧日志。</p>
+<h3>可核对的阶段顺序</h3>
+<div class="table-scroll"><table><thead><tr><th>阶段</th><th>阶段入口与实际产物</th><th>当前可成立的状态</th></tr></thead><tbody><tr><td>0 资产与范围核对</td><td>原项目评估、原代码审计、任务约定</td><td>已形成审计，历史 smoke 证据不足的问题已明确</td></tr><tr><td>1 数据构建与冻结</td><td>96 个命名场景族、三处审题修订、整族切分、数据审计</td><td>本轮数据已构建与自动审计，尚无人类专家完整复核</td></tr><tr><td>2 训练正确性与资源控制</td><td>显式 LoRA、监督屏蔽、有效 token 归一化、CPU 恢复回归</td><td>已在记录的 CPU 条件下验证，并完成低显存正式训练</td></tr><tr><td>3 首轮训练、验证选型与测试</td><td>三候选各三轮、先写选择再测试、逐题输出与报告</td><td>实验闭环已完成，知识能力提升未获显著证据</td></tr><tr><td>4 推理工程优化</td><td>共享 prefill、KV cache、最后位置词表投影</td><td>已有正式同模型配对测量与输出等价证据</td></tr><tr><td>5 校准与接受阈值</td><td>validation 拟合，冻结后读取 test，当前全部暂不采信</td><td>归档摘要核验已补齐，校准重建保持统计与策略不变</td></tr><tr><td>6 独立复核与正式重测</td><td>sidecar 身份、基准前后摘要、设备统计及错误分类修正</td><td>已有对应回归和正式测量，新增问题另有修正记录</td></tr><tr><td>7 工具、HTTP 与工作台</td><td>FIFO/LRU 轨迹交叉核验、本机接口、桌面与窄屏交互</td><td>真实 HTTP 已复验，新增前端回归 52 项通过，浏览器状态单独说明</td></tr><tr><td>8 离线重放与源码交付</td><td>发布摘要、报告再生成、独立导出、章节发现和源码打包</td><td>采用独立导出测试和 Git blobs 归档，最终身份记录单独保存</td></tr></tbody></table></div>
+<p>首轮阶段内部的选型先于最终测试，由<a href="../experiments/local-3060-v1/execution.json">执行说明</a>、<a href="../experiments/local-3060-v1/selection.json">选择记录</a>和编排代码相互支持。第二轮的校准、工具和页面开发存在交叉，现有证据只支持相应依赖顺序，不补写逐日开发时间线。独立审阅明确记录第一次 GPU 测量早于身份核验增强后的正式重测。</p>
+<h3>阶段 0 先确定已有资产能够证明什么</h3>
+<h4>问题 01 历史 smoke 不能支撑正式领域实验结论</h4>
+<ul><li><strong>现象</strong> 原项目已有环境、官方权重、两样本训练文件和短回答记录，但领域数据卡尚为模板，评分表只有表头，缺少冻结题集、验证选择和基座对照。部分旧材料包含完整训练耗时与 loss 门槛的建议，没有对应本机正式运行证据。</li><li><strong>原因</strong> 历史材料主要验证加载和短训练链路。上游官方 full SFT 权重的存在不能证明本机完成完整预训练与 SFT。原交互推理还包含随机采样、终端流式输出和未传入程序的包装脚本 Prompt 参数，无法直接承担确定性批量评测。</li><li><strong>策略记录</strong> 原评估提出过收窄到可核验的 FIFO/LRU 任务、扩大数据和增加多训练种子的建议。这些属于审阅建议。实际首轮采用中文计算机系统四选一主任务、三组 LoRA 候选与单训练种子，另保留独立页面置换挑战。</li><li><strong>实际落地</strong> 在新项目实现数据、显式 LoRA、训练恢复、独立评测、统计与报告流程，保留上游模型和 tokenizer 归属。基座及 adapter 身份以配置、摘要和逐题产物登记。</li><li><strong>验证证据</strong> <a href="audits/original-project-assessment.md">原项目评估</a>与<a href="audits/original-code-audit.md">原代码审计</a>保留资产检查、缺陷复现和建议范围。<a href="#04-development-process">首轮开发记录</a>给出实际阶段退出证据，<a href="../THIRD_PARTY_NOTICES.md">第三方说明</a>保留来源边界。</li><li><strong>残余限制</strong> 原项目外层目录没有完整的操作前后字节清单。已检查上游 Git 源码与抽查资产的一致性不能覆盖所有历史大文件。新增代码和合成数据的对外许可选择仍需所有者确认。</li></ul>
+<h3>阶段 1 数据修订先于训练和模型预测</h3>
+<h4>问题 02 改写泄漏、提示泄漏与题意歧义需要分别处理</h4>
+<ul><li><strong>现象</strong> 每个场景族包含三个变体，逐行随机切分会使同族改写跨集合。答案、解析和审阅字段与题面同存，也需要检查是否意外进入提示。内容复核另外发现信号量初值、指定子进程等待和内部碎片前提存在歧义。</li><li><strong>原因</strong> 文本不同不能保证解题场景独立，完整数据记录也不能直接作为模型输入。只做答案字母均衡不能修复语义前提不足。字符相似度检查无法可靠发现 FIFO、AMAT 等共享算法。</li><li><strong>策略记录</strong> 实际使用命名场景族整族切分，并分别检查结构、提示和知识内容。严格按算法族留出属于后续方向。审阅没有将不同 family ID 解释为不同独立算法。</li><li><strong>实际落地</strong> 以 seed 42 和主题内确定性 SHA256 排序划分数据。训练、验证、测试分别为 168/48/72 行和 56/16/24 族，三个集合各自全局答案均衡。提示只渲染题干和选项。正式训练前补充五个连接初始空闲且充分利用容量的条件，使用 <code>waitpid</code> 指定等待对象，明确数据从页边界开始，然后重建派生文件与摘要。</li><li><strong>验证证据</strong> <a href="audits/data-review-resolution.md">修订记录</a>保存目录摘要从 <code>b6347c7c…</code> 到 <code>e59773bc…</code> 的变更及修订先后。<a href="../data/manifest.json">数据清单</a>登记最终分布。<a href="audits/integration-review.md">集成审阅</a>记录两次独立重建字节一致，全部 288 行修改答案和审阅字段不改变提示，监督只包含答案与 EOS。实现见 <a href="../minimind_lab/data.py">data.py</a>与<a href="../minimind_lab/runtime.py">runtime.py</a>。</li><li><strong>残余限制</strong> 96 是命名场景族数。FIFO、AMAT 等解题程序仍可能跨集合，题族 bootstrap 没有消除更高层概念相关性。数据来自 AI 编写与二次 AI 审阅，尚无人类专家完整核验，预训练污染、选项长度线索和干扰项易度仍无法排除。详见<a href="audits/dataset-content-review.md">内容审阅</a>。</li></ul>
+<h3>阶段 2 在资源边界内先验证训练语义</h3>
+<h4>问题 03 低显存配置需要实测，建议预算不能充当训练结果</h4>
+<ul><li><strong>现象</strong> 本机资源为 RTX 3060 Laptop 6 GiB，桌面与其他进程也会占用显存。早期审计列出的可用显存和系统内存只是一时读数，不能直接保证长序列或完整训练可运行。现有证据没有证明本轮经历过一次具体 OOM，本文不补写 OOM 故障。</li><li><strong>原因</strong> LoRA 减少可训练参数，基座、前向激活、优化器和缓存仍占资源。梯度累积增加有效 batch，单个 micro-batch 的激活峰值仍受单步 batch 和长度影响。autocast 配置也不能直接解释为全部参数按半精度存储。</li><li><strong>策略记录</strong> 原审计提出过从更短序列、较小学习率起步的建议。实际冻结配置采用 batch 1、累积 8、最大长度 384、bfloat16、三轮与 seed 42，三配置串行执行。不能把原建议值写成正式配置。</li><li><strong>实际落地</strong> 正式训练使用学习率 <code>3e-4</code>、warmup 比例 0.1、梯度裁剪 1 和 dropout 0。三配置 rank 为 4/8/8，alpha 为 8/16/16。实际最长完整输入为 207 tokens，未依赖截断丢弃答案。每组完成 63 次更新和 1,008 个监督 token。</li><li><strong>验证证据</strong> <a href="../configs/qo-r4.json">qo-r4 配置</a>、<a href="../configs/qo-r8.json">qo-r8 配置</a>、<a href="../configs/qkvo-r8.json">qkvo-r8 配置</a>与对应<a href="../experiments/local-3060-v1/training/qkvo-r8/manifest.json">训练清单</a>可交叉核对。<a href="#06-results">结果表</a>记录三组峰值 allocated 为 476.37/478.07/481.55 MiB，reserved 为 504/506/510 MiB，训练与验证循环耗时为 40.45/38.64/46.07 秒。</li><li><strong>残余限制</strong> 上述显存属于 PyTorch 当前进程统计，不包括桌面、驱动和其他进程。循环耗时排除进程启动和模型加载。没有据此验证更长上下文、大 batch、多模型同时驻留或其他 GPU，也没有将秒数解释为开发工时。</li></ul>
+<h4>问题 04 监督、累积尾窗口与 LoRA 加载存在静默错误风险</h4>
+<ul><li><strong>现象</strong> 原代码审计复现了长提示截断后有效标签为零、loss 为 NaN、异常 assistant 片段将 padding 纳入监督、累积尾窗口梯度被固定除数缩小等行为。原 LoRA 加载还接受空 adapter，默认按方阵条件注入会漏掉矩形 k/v。</li><li><strong>原因</strong> 截断和标签生成缺少有效监督约束，累积使用固定 micro-batch 除数，加载使用宽松键匹配，目标层选择依赖形状。重复注入还可能保留未注册但参与前向的旧 adapter。</li><li><strong>策略记录</strong> 新工程采用完整样本长度检查、显式目标集合、严格状态加载和按有效监督 token 归一化。正式模型保留上游架构，相关行为由新增包装层与测试约束。</li><li><strong>实际落地</strong> prompt 与 padding 的 label 置为 <code>-100</code>，答案和 EOS 参与监督，loss 只进行一次 causal shift。每个累积窗口汇总 NLL 和有效 token 数，以实际 token 数归一化梯度后裁剪和更新。LoRA 支持矩形目标层，检查键名、形状、有限值、目标覆盖和重复操作约束，冻结基座。</li><li><strong>验证证据</strong> <a href="audits/original-code-audit.md">原代码审计</a>保留缺陷复现数字。<a href="../tests/test_lora.py">LoRA 测试</a>、<a href="../tests/test_runtime.py">运行时测试</a>与<a href="../tests/test_acceptance_regressions.py">验收回归</a>覆盖初始等价、导出重载、尾窗口、不同有效 token 数和基座不变。正式可训练参数为 98,304/196,608/344,064，与<a href="#06-results">结果</a>一致。</li><li><strong>残余限制</strong> 小模型数值验证只覆盖相应 dtype、结构和输入。q/o rank 8 与 q/k/v/o rank 8 的比较同时改变目标层和参数量，当前结果无法单独归因于 k/v。</li></ul>
+<h4>问题 05 恢复状态与模型选择必须绑定同一运行</h4>
+<ul><li><strong>现象</strong> 集成审阅复现了未完成候选进入选型、已有选择被提前覆盖、另一次运行的 checkpoint 被接受、已完成恢复掩盖损坏 adapter，以及评测接受冲突的 run 与 adapter metadata。</li><li><strong>原因</strong> 只验证部分基座或数据摘要无法建立配置、训练来源、完成状态、最佳 checkpoint 和选择记录之间的一致性。原累积中途断点没有保存梯度，缺失 RNG 也会影响恢复轨迹。</li><li><strong>策略记录</strong> 本轮将支持的恢复边界固定为完整 epoch，保存必要状态和身份。没有实现任意 micro-batch 中断的精确恢复。编排在写选择与调度子进程前检查已有输出，保留原选择记录。</li><li><strong>实际落地</strong> checkpoint 绑定配置、基座、各 split、训练源码和兼容性身份，保存 adapter、优化器、scaler、epoch、global step、最佳验证值及 Python/Torch/CUDA RNG。完整候选通过完成状态、epoch 数、有限验证值和摘要检查后才参与选型。评测核对相邻 manifest 与 adapter 元数据。</li><li><strong>验证证据</strong> <a href="audits/integration-review.md">集成审阅</a>记录九项验收回归及修正。CPU 小模型使用 dropout 0.15、累积窗口 3 和尾部两个 micro-batch，恢复与连续训练的 adapter 逐位一致，见<a href="../tests/test_training_resume.py">恢复测试</a>。正式 qo-r4 首轮停止后恢复到第三轮，见<a href="../experiments/local-3060-v1/execution.json">执行记录</a>与<a href="../experiments/local-3060-v1/training/qo-r4/history.json">history</a>。本机原始日志为 <code>runs/main/qo-r4-first.log</code> 和 <code>runs/main/qo-r4-resume.log</code>。</li><li><strong>残余限制</strong> GPU 续训没有另跑不中断对照，不能扩展为 GPU 逐位等价。未注入多文件 checkpoint 发布过程中的进程终止，任意步恢复和发布原子性仍未验证。</li></ul>
+<h3>阶段 3 首轮闭环完成后保留失败结果</h3>
+<h4>问题 06 基线生成失败与知识准确率不足同时存在</h4>
+<ul><li><strong>现象</strong> base 在主测试的选项排序为 17/72，独立 greedy 生成的 72 条输出全部不符合解析格式。LoRA 三配置格式通过，但知识正确率仍接近四选一参考水平。主候选 qkvo-r8 为 19/72，页面保留的 <code>scheduling.006.v1</code> 也回答错误。</li><li><strong>原因</strong> 排序比较候选字母的条件对数概率，greedy 则在全词表生成，两条路径的评分语义不同。base 的解释式原文可能不满足最多六个新 token 下的严格单字母解析规则。adapter 学会输出格式不能直接证明掌握题目知识。知识错误的进一步训练原因没有受控实验支持，不能只归因于 rank 或数据规模。</li><li><strong>策略记录</strong> 实际同时保留 likelihood 与独立 greedy 结果，将非法生成计入分母。候选按 validation answer+EOS NLL 选择，查看 test 后没有改选测试分数更高的 qo-r8。失败分析按固定 ID 排序规则选例。</li><li><strong>实际落地</strong> 三组最佳 epoch 均为 3，验证 NLL 依次为 0.7268158582、0.7233314048、0.7114215270，锁定 qkvo-r8 后执行最终测试。保留全部逐题分数、生成原文、改进、退化和共同错误。页面展示基座原文 <code>D. 只增加任务</code> 与 adapter 原文 <code>D</code>，该题参考为 A。</li><li><strong>验证证据</strong> <a href="../experiments/local-3060-v1/selection.json">选择记录</a>、<a href="../experiments/local-3060-v1/test-report/summary.json">主测试汇总</a>、<a href="#06-results">首轮结果</a>及<a href="#07-acceptance">网页验收</a>相互支持。配对中改进 12 题、退化 10 题、共同正确 7 题、共同错误 43 题，准确率差值为 +2.78 个百分点，95% 题族区间为 -4.17 至 +9.72 个百分点。</li><li><strong>残余限制</strong> 区间包含零，尚无稳定知识能力提升证据。三组只有训练 seed 42。页面单题用于链路验收，不追加到主测试，也不构成新准确率估计。</li></ul>
+<div class="table-scroll"><table><thead><tr><th>模式</th><th>likelihood 正确数</th><th>greedy 正确数</th><th>greedy 无效数</th></tr></thead><tbody><tr><td>base</td><td>17/72</td><td>0/72</td><td>72</td></tr><tr><td>qo-r4</td><td>18/72</td><td>18/72</td><td>0</td></tr><tr><td>qo-r8</td><td>20/72</td><td>20/72</td><td>0</td></tr><tr><td>qkvo-r8</td><td>19/72</td><td>19/72</td><td>0</td></tr></tbody></table></div>
+<p>冻结后的页面置换挑战另有 120 题、60 族，base 与 qkvo-r8 均为 30/120，确定性参考求解器为 120/120。该挑战没有参与重选模型，求解器成绩独立列示，见<a href="../experiments/local-3060-v1/challenge-report/summary.json">挑战汇总</a>。</p>
+<h3>阶段 4 在保留输出语义的条件下减少推理工作</h3>
+<h4>问题 07 评分与生成重复 prefill</h4>
+<ul><li><strong>现象</strong> <a href="../minimind_lab/evaluate.py">原评测入口</a>先对完整提示 forward 取得 A/B/C/D 分数，再独立调用 <code>generate</code>。同一提示在一次请求中被处理两次，生成入口默认还会对全部输入位置执行词表投影。</li><li><strong>原因</strong> 评分与生成分别持有计算过程，第一次 forward 的 logits 和 cache 没有传入生成路径。短输出任务中，重复的提示处理占据可直接消除的计算。</li><li><strong>策略记录</strong> 本轮实现共享首次 forward，复用 logits 与请求内 KV cache，保留原全词表 greedy 和解析规则。没有增加 A/B/C/D 生成词表约束，没有更改训练权重，也没有用答案修补输出。</li><li><strong>实际落地</strong> <a href="../minimind_lab/fast_inference.py">fast_inference.py</a>首次调用使用 <code>use_cache=True</code> 与 <code>logits_to_keep=1</code>，在 float32 全词表 log-softmax 后读取四项分数，并从同一 logits 选择首 token。后续每次只输入一个 token。逐层检查 GQA cache 的 <code>[1, 已处理长度, KV头数, head_dim]</code> 布局。EOS 计入生成预算与 token 数，缓存只在当前请求内使用。</li><li><strong>验证证据</strong> <a href="../tests/test_fast_inference.py">推理测试</a>覆盖真实 tiny vendor 模型的 logits 与原始 token、单次 prefill、cache 复用、非字母 greedy、EOS、平局、窗口边界与错误分支。正式<a href="../experiments/optimization-v2/benchmarks/base/summary.json">base 基准</a>和<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/summary.json">qkvo-r8 基准</a>各有 336 对等价记录，两模型合计 672 对全部通过，最大选项分数绝对误差为 0，协议容差为 <code>1e-5</code>。</li><li><strong>残余限制</strong> 实现限定 batch 1、短提示和当前 vendor cache 接口。已测输出相同只支持行为保持。训练模式、非有限值、非法 token、超长输入或不支持的 cache 会显式拒绝，尚无批处理、长上下文和跨设备保证。</li></ul>
+<h4>问题 08 阶段计时变化容易被误读为整体提速</h4>
+<ul><li><strong>现象</strong> 优化后 <code>generation_latency_ms</code> 不再承担第二次 prefill，单独比较该字段会混入工作在阶段之间转移的影响。网页首次请求与模型切换还包含加载，和已加载模型的基准边界不同。</li><li><strong>原因</strong> 原返回字段的名称延续下来，但阶段承担的计算发生变化。函数级 token/s、模型计算时间、完整调用 wall 和服务 wall 分别包含不同工作。</li><li><strong>策略记录</strong> 正式对照使用同一模型内部的完整调用 wall 中位数，并保存评分、生成与合计计时。validation 用于测量，test 与 challenge 只做 GPU 输出等价。</li><li><strong>实际落地</strong> 每种实现预热两次，48 条 validation 重复三轮，每题按题目索引和轮次奇偶交替执行顺序，每种实现 144 条计时。wall 包含分词、输入检查与放置、同步计算、解码和解析，排除加载。原始记录保留 <code>prefill_ms</code>、<code>generation_ms</code>、<code>model_ms</code> 和 <code>wall_ms</code>。</li><li><strong>验证证据</strong> <a href="../scripts/benchmark_inference.py">基准脚本</a>、<a href="../experiments/optimization-v2/benchmarks/base/timings.jsonl">base 逐条计时</a>、<a href="../experiments/optimization-v2/benchmarks/qkvo-r8/timings.jsonl">qkvo-r8 逐条计时</a>与<a href="../experiments/optimization-v2/acceptance/verification.json">离线核验</a>可重算下表。每模型覆盖 240 道不同题目，336 对包含 validation 重复，672 对不能写为 672 道独立题。</li><li><strong>残余限制</strong> 桌面负载、GPU 功耗和温度没有受控，没有独立运行间的性能置信区间。p95 来自本次 144 条调用，串行题/秒不代表并发吞吐。base 和 adapter 输出长度可能不同，两行绝对耗时无法证明 adapter 本身提高模型速度。</li></ul>
+<div class="table-scroll"><table><thead><tr><th>模型</th><th>原实现 wall p50 毫秒</th><th>共享 prefill wall p50 毫秒</th><th>同模型中位加速比</th><th>原实现 wall p95 毫秒</th><th>共享 prefill wall p95 毫秒</th></tr></thead><tbody><tr><td>base</td><td>126.98375</td><td>112.35335</td><td>1.13022 倍</td><td>162.87628</td><td>143.25273</td></tr><tr><td>qkvo-r8</td><td>71.47900</td><td>49.21350</td><td>1.45243 倍</td><td>91.90366</td><td>72.39999</td></tr></tbody></table></div>
+<h3>阶段 5 验证集校准没有产生可接受的答题子集</h3>
+<h4>问题 09 温度达到网格边界，全部数值阈值不合格</h4>
+<ul><li><strong>现象</strong> 48 条、16 族 validation 在固定网格选择温度 8，达到上边界。所有数值接受阈值都未同时满足至少 8 个不同 family 和样本加权经验准确率不低于 80%，最终 <code>threshold=null</code>。</li><li><strong>原因</strong> 四项分数的排序正确率较低，提高温度主要使条件概率接近均匀分布。置信度较高的小子集可能只包含很少题族。历史阈值表中最高置信度单题虽正确，也只来自一个 family，不能满足既定条件。</li><li><strong>策略记录</strong> 温度仅在 0.25 至 8 的 121 点对数网格按条件 NLL 选择。阈值从 0、1 和不同验证置信度中选取，合格项按最高覆盖率优先、较小阈值破平局。当前没有扩大网格，也没有根据 test 放宽接受条件。</li><li><strong>实际落地</strong> 策略在读取 test 标签前完成拟合和确定性序列化。没有合格数值阈值时保留候选、分数与 greedy 原文，全部设置 <code>accepted=false</code>，提示暂不采信。接受数为零时准确率和风险为 <code>null</code>，非空测试集覆盖率为 0。</li><li><strong>验证证据</strong> 历史<a href="../experiments/optimization-v2/calibration/calibration.json">策略文件</a>、<a href="../experiments/optimization-v2/calibration/report.json">JSON 报告</a>、<a href="../experiments/optimization-v2/calibration/report.md">逐阈值报告</a>和<a href="../tests/test_calibration.py">校准测试</a>记录实际结果。测试覆盖修改 test 标签只改变指标、不改变拟合与决策，ID 和 family 重叠被拒绝，以及 family 数不等于变体数。</li><li><strong>残余限制</strong> validation 已用于首轮选型，再用于温度和阈值存在适应性。80% 和 8 族属于项目经验条件，没有总体或线上风险保证。温度保持 argmax，知识准确率仍为 19/72。本轮已保留旧三个文件及相关源码，重建后温度、阈值和全部统计保持相同，来源字段随核验逻辑更新，详见问题 15。</li></ul>
+<div class="table-scroll"><table><thead><tr><th>历史 test 指标</th><th>原始温度 1</th><th>温度 8</th></tr></thead><tbody><tr><td>四选项条件 NLL</td><td>1.400007363</td><td>1.385755365</td></tr><tr><td>四类总和 Brier</td><td>0.757415484</td><td>0.749745414</td></tr><tr><td>十等宽区间 ECE</td><td>0.044988185</td><td>0.006764605</td></tr><tr><td>候选准确率</td><td>19/72</td><td>19/72</td></tr><tr><td>接受条数</td><td>按冻结策略评估</td><td>0</td></tr></tbody></table></div>
+<p>历史报告中 72 条测试样本全部落在校准后 0.2 至 0.3 的同一 ECE 分箱。较低 ECE 需要结合低准确率和分箱粒度阅读，全部暂不采信也不能解释为风险为零。</p>
+<h3>阶段 6 独立复核推动身份检查和正式重测</h3>
+<h4>问题 10 sidecar 中 alpha 没有进入最初校准身份</h4>
+<ul><li><strong>现象</strong> 初始身份只绑定基础权重与 adapter 二进制。保持两个文件不变、修改相邻 <code>adapter.json</code> 的 <code>config.alpha</code>，仍可能套用原策略，实际 LoRA 输出已经变化。</li><li><strong>原因</strong> LoRA 增量受 alpha/rank 缩放，加载配置参与模型计算。二进制摘要不能覆盖旁车配置的变化。</li><li><strong>策略记录</strong> 复核后将实际 loader 消费的 sidecar 完整字节纳入身份，配置不匹配时返回未校准状态。base 没有套用 qkvo-r8 策略。</li><li><strong>实际落地</strong> 增加必需字段 <code>adapter_metadata_sha256</code>，离线拟合核对归档 sidecar、训练 manifest、完整 config 和目标模块。服务计算基座、adapter、sidecar 三份摘要，并比较加载前后文件状态。应用策略时同时核对模型名、三个摘要、dtype 和 CUDA 条件。</li><li><strong>验证证据</strong> <a href="audits/optimization-v2-review.md">优化复核</a>记录缺口与处理。<a href="../tests/test_assistant_demo.py">服务回归</a>覆盖同二进制不同 alpha、加载期间 sidecar 变化和精度不匹配，<a href="../tests/test_calibration.py">校准回归</a>覆盖必需身份与来源一致性。历史正式 sidecar 摘要为 <code>6f8c1ec9d17c5d2bc437bf164655c18a308b535c4feb5f23ce80eae1079f2db6</code>，可与<a href="../experiments/local-3060-v1/training/qkvo-r8/adapter.json">训练旁车</a>和<a href="../experiments/optimization-v2/acceptance/verification.json">核验记录</a>核对。</li><li><strong>残余限制</strong> 摘要和指定时点检查属于本地一致性证据，不能证明所有文件在所有瞬间不可变化，也不等于校准具有风险保证。本轮另外发现的历史预测、metadata 和 selection 归档摘要覆盖不足已按问题 15 修正，并保留重建前证据。</li></ul>
+<h4>问题 11 运行结束才取摘要无法绑定测量输入</h4>
+<ul><li><strong>现象</strong> 首版基准在运行结束时记录文件摘要，无法发现前面加载或计算所用文件曾被替换。CUDA 统计还没有显式指定目标设备，逐题证据最初也只保存评分与生成合计耗时。</li><li><strong>原因</strong> 结束时的文件身份不足以证明加载输入身份，隐式 CUDA 当前设备可能与命令参数不一致，合计时间无法解释各阶段计算变化。</li><li><strong>策略记录</strong> 修正前固定输入身份并在关键边界复核。正式发布使用增强后的脚本重新执行测量，旧测量保留为开发审查证据。</li><li><strong>实际落地</strong> 加载前固定源码、tokenizer、数据、基础权重、adapter 和 sidecar 的 SHA256，加载后与完整测量后再次检查。设置实际 CUDA 设备，同步、峰值重置与查询显式传入设备。逐条输出补齐分阶段计时。</li><li><strong>验证证据</strong> <a href="../scripts/benchmark_inference.py">基准实现</a>与<a href="../tests/test_benchmark_inference.py">基准测试</a>覆盖文件变化拒绝和分数等价。两份正式 summary 的 <code>identity</code> 检查项为真。<a href="audits/optimization-v2-review.md">复核记录</a>明确首测保存在本机 <code>runs/optimization-v2-review/benchmarks-first/</code>，版本化正式基准来自修正后重跑，没有通过改写旧耗时取得新结论。</li><li><strong>残余限制</strong> 指定阶段的摘要检查没有提供连续文件监控，单机计时仍受负载影响。本轮没有跨设备 GPU 验收。独立离线核验只重算保存的证据，不重新执行模型计算。</li></ul>
+<h3>阶段 7 工具、服务错误和页面交互分别验收</h3>
+<h4>问题 12 工具总数正确仍可能掩盖错误轨迹</h4>
+<ul><li><strong>现象</strong> FIFO/LRU 仅比较缺页数无法发现中间命中、淘汰页或顺序错误。请求若从自由题干隐式补参数，也会混入解析推测。</li><li><strong>原因</strong> 不同错误轨迹可能得到相同缺页总数，工具结果又容易在展示中与模型候选混淆。</li><li><strong>策略记录</strong> 工具仅接收显式结构化参数，调用主实现与独立朴素实现，逐步比较完整轨迹。工具成绩按确定性计算单独登记。</li><li><strong>实际落地</strong> 请求必须且只能含 <code>algorithm</code>、<code>frame_count</code>、<code>references</code>。算法取大写 FIFO/LRU，页框 1 至 32，引用串长度 1 至 256，页号 0 至 1000000，拒绝布尔值和浮点数冒充整数。核对输入、总数以及每步索引、页面、命中、淘汰、驻留集合与置换顺序。成功响应带 <code>mode=verified-tool</code> 和 <code>verification.passed=true</code>。</li><li><strong>验证证据</strong> <a href="../minimind_lab/assisted.py">工具实现</a>、<a href="../minimind_lab/paging.py">页面置换实现</a>与<a href="../tests/test_assisted.py">工具测试</a>覆盖枚举小轨迹、仅末步不一致、返回结构损坏和求解器异常。<a href="../experiments/optimization-v2/acceptance/live-http.json">真实 HTTP 验收</a>记录 120 道工具请求全部正确，参考答案只在验收端评分，没有发给接口。首轮求解器验证另保留 20,000 次轨迹比较和 70,000 次 LRU 单调性比较。</li><li><strong>残余限制</strong> 两个实现共享输入验证和数据类，交叉检查未构成形式化证明。工具不读题库或标签，不调用模型，120/120 不能计入模型知识准确率。本轮已为页面补充工具来源、通过标记和检查步数验证，相关回归使用异常响应测试，前后端证据分别保留。</li></ul>
+<h4>问题 13 HTTP 400、429 和 503 需要对应不同失败条件</h4>
+<ul><li><strong>现象</strong> 初版工具将内部核验失败沿用参数错误异常，合法请求可能收到 400。开发中首页资源缺失也曾返回 503。处理槽位耗尽时需要立即反馈，异常后若未释放槽位还会造成持续拒绝请求。</li><li><strong>原因</strong> 参数错误与求解器异常使用了相同异常通道。模型加载、页面读取与计算核验各有独立失败来源。线程服务需要显式约束处理名额，并在所有退出分支释放。</li><li><strong>策略记录</strong> 新增 <code>ToolVerificationError</code> 区分内部核验失败，保留终端详细原因，接口返回可操作的简短提示。模型设一个处理名额，工具设两个处理名额，超额立即返回 429。</li><li><strong>实际落地</strong> <a href="../minimind_lab/assistant_demo.py">assistant_demo.py</a>先捕获工具核验异常并映射 503，再将参数 <code>ValueError</code> 映射 400，在 <code>finally</code> 释放工具槽位。模型加载与推理槽位同样在 <code>finally</code> 释放。首页读取失败返回 503，完成页面后再验收 200。输入相关推理 <code>ValueError</code> 沿用 422。</li><li><strong>验证证据</strong> <a href="../tests/test_assistant_demo.py">服务测试</a>覆盖无权重仍可用工具、工具过载、内部异常文本隐藏、503 与槽位释放、模型过载和首页 CSP。<a href="../experiments/optimization-v2/acceptance/live-http.json">真实 HTTP 记录</a>保存首页 200、base 与 qkvo-r8 的真实推理及工具请求。400/429/503 错误分支主要由 CPU 本机 HTTP 和替身注入验证，没有将成功请求记录当作真实故障压测。</li><li><strong>残余限制</strong> 服务只监听本机，未做生产并发压测、外网部署或鉴权验收。本轮新增前端超时和输入上限检查，52 项 Node 回归全部通过，真实 HTTP 成功路径已重新执行。</li></ul>
+<div class="table-scroll"><table><thead><tr><th>状态码</th><th>已定义条件</th><th>处理含义</th></tr></thead><tbody><tr><td>400</td><td>工具字段、类型、范围错误，或模型请求结构不合法</td><td>修正显式输入后重试</td></tr><tr><td>422</td><td>推理输入或支持约束引发的相关 <code>ValueError</code></td><td>查看终端具体原因，核对长度与输入</td></tr><tr><td>429</td><td>一个模型名额或两个工具名额已占满</td><td>等待已有请求完成</td></tr><tr><td>503</td><td>权重或 adapter 缺失、加载失败、工具内部计算或交叉核验失败、首页资源不可读</td><td>排查相应资源和终端错误，不能标记成功核验</td></tr></tbody></table></div>
+<p>早期 HTTP 测试还有执行环境问题。本机 loopback 受限时连接失败，后来在允许回环的环境中得到 141 项通过，见<a href="#04-development-process">首轮开发记录</a>。该环境失败与接口状态码错误分别登记，本机日志为 <code>runs/main/preflight-tests-final.log</code> 和 <code>runs/main/all-tests-with-loopback.log</code>。</p>
+<h4>问题 14 页面存在响应式规则仍需实际窄屏证据</h4>
+<ul><li><strong>现象</strong> 首轮手册浏览器尺寸覆盖没有生效，当时不能确认移动布局。第二轮开发初期新版首页尚未完成，接口和模型测试通过也无法证明页面可用。</li><li><strong>原因</strong> CSS 规则、服务可启动和实际浏览器视口属于不同证据。仅请求修改视口尺寸不能证明实际尺寸已经改变。</li><li><strong>策略记录</strong> 完成独立单文件工作台，分别保留桌面模型、工具轨迹、键盘操作和实际窄屏结果。沿用原失败题检验候选与暂不采信提示。</li><li><strong>实际落地</strong> <a href="../web/assistant.html">工作台页面</a>使用 viewport 设置、响应式网格、窄屏单列卡片和可滚动轨迹表，展示候选、原始 greedy、条件概率、采信状态与不同计时。工具页支持滑块和上一步、下一步。第二轮实际检查 390 × 844 视口和卡片堆叠。</li><li><strong>验证证据</strong> <a href="#07-acceptance">首轮验收</a>明确窄屏未验收。<a href="../experiments/optimization-v2/acceptance/browser.json">第二轮浏览器记录</a>同时保存请求和实际宽高均为 390 × 844、document width 为 375、卡片堆叠通过、滑块键盘到第 12 步通过及控制台错误列表为空。截图见<a href="../experiments/optimization-v2/acceptance/workbench-model.jpg">模型画面</a>、<a href="../experiments/optimization-v2/acceptance/workbench-tool.jpg">工具画面</a>与<a href="../experiments/optimization-v2/acceptance/workbench-mobile.jpg">窄屏画面</a>。</li><li><strong>残余限制</strong> 视觉验收只覆盖记录的桌面和一个窄屏尺寸，未覆盖所有手机、浏览器、缩放和输入法状态。截图不能用作性能基准。本轮首次真实浏览器访问因缺少来源授权被自动审批拒绝，保留<a href="../experiments/optimization-v2/acceptance/review-browser.json">受阻记录</a>。用户明确授权后，已完成当前页面的桌面与 390 × 844 窄屏检查，文案、模型错例及 FIFO 下一步交互通过，见<a href="../experiments/optimization-v2/acceptance/review-browser-approved.json">获授权复验</a>。没有切换浏览器绕过拒绝。</li></ul>
+<h3>阶段 8 重放、交付检查与后续修正分别留证</h3>
+<h4>问题 15 字节摘要、记录语义与计算重放需要共同检查</h4>
+<ul><li><strong>现象</strong> 初审发现验证器未解析全部评测 metadata。本轮又发现校准流程未将历史预测、metadata 和 selection 逐项与已有归档清单比较。修改测试预测再重建校准可能形成新的内部一致记录。另一个问题是策略文件发生可容忍的浮点差异后，报告关联的文件摘要阻断了数值容差回退。</li><li><strong>原因</strong> 文件摘要、跨记录语义和计算重放分别覆盖不同错误。仅将当前输入摘要写进新产物，无法确认输入是否仍属于原归档。报告既要绑定自身策略的真实字节，也需要在跨平台数值比较中正确处理两个等价文件的摘要差异。</li><li><strong>采用策略</strong> 先验证固定归档中的依赖字节，再处理数据与身份语义，最后重放计算。对两份报告分别严格验证各自绑定的真实策略 SHA256，确认数值等价后只转换跨报告比较中这一个经过验证的关联摘要。</li><li><strong>实际落地</strong> 生成脚本检查七个历史输入，离线验证器检查十一个。测试标签仍在 validation 策略拟合并冻结后读取。增加历史分数变化、缺少清单项、1 ULP 差异、陈旧摘要、错误来源与超容差修改回归，并补齐旧测试 fixture。</li><li><strong>验证证据</strong> <a href="../tests/test_calibration_provenance.py">来源回归</a>和<a href="../tests/test_optimization_verification.py">离线验证器回归</a>覆盖上述问题。<a href="../experiments/optimization-v2/acceptance/calibration-before-review/README.md">复核前记录</a>保留三个旧文件及相关源码文本。<a href="../experiments/optimization-v2/acceptance/calibration-rebuild.json">重建记录</a>确认新旧统计、温度和采信策略相同，仅来源字段变化，Markdown 仍逐字节相同。<a href="../experiments/optimization-v2/acceptance/review-verification.json">当前离线核验</a>确认三份新文件可以逐字节重放。</li><li><strong>残余限制</strong> 摘要检查以版本化清单为信任输入，不代表重新执行模型。当前历史 53 个文件全部匹配，未发现既有结果受到影响。正式 GPU 记录没有原始生成 token ID 和停止原因，672 对一致性结论限定在实际保存字段。</li></ul>
+<h4>问题 16 复现实验、重新统计和独立安装分别验收</h4>
+<ul><li><strong>现象</strong> 报告和校准可以从已有预测重算，真实模型评测则需要本机权重和 adapter。源码导出仍使用同一已安装环境，不能据此声称全新安装通过。独立 wheel 也没有携带包外 vendor、data 和 web 资源。</li><li><strong>原因</strong> 这些操作的资源依赖和可覆盖错误不同。历史完整环境包含大量可选包，直接依赖只有两个，CI 原先也没有读取实际 requirements 与 constraints。</li><li><strong>采用策略</strong> 将离线证据重放、完整源码运行、真实 GPU 执行和独立安装拆开报告。当前明确支持完整源码目录，独立 wheel 留待资源分发设计和安装后验收。</li><li><strong>实际落地</strong> 新增 <a href="../scripts/check_project_config.py">check_project_config.py</a>，检查直接依赖声明一致性、十个源码资源及可选的已安装版本核对。CI 改为读取实际依赖文件，并运行配置检查和前端测试。README 补清运行范围与安装限制。</li><li><strong>验证证据</strong> <a href="../tests/test_project_config.py">配置测试</a>的九项回归覆盖声明漂移、资源缺失、重复 pin、Python 范围和 CUDA 本地版本后缀。<a href="../experiments/optimization-v2/acceptance/project-config.json">本机配置检查</a>记录 Python 3.11.9、torch 2.6.0+cu124 和 transformers 4.57.6。真实服务重启后完成两次模型请求和 120 次工具请求，见<a href="../experiments/optimization-v2/acceptance/review-live-http.json">本轮 HTTP 记录</a>。</li><li><strong>残余限制</strong> 新的隔离环境联网安装没有完成，云端 CI 尚未运行，独立 wheel 尚未验收。源码包不携带本机基座、adapter、checkpoint 或虚拟环境。</li></ul>
+<h4>问题 17 CONTRACT.md 行尾差异导致交付辅助检查误报</h4>
+<ul><li><strong>现象</strong> 早先辅助脚本额外要求工作区、暂存 blob 与独立导出的原始字节三方完全相同，因 CONTRACT.md 不一致中止。</li><li><strong>原因</strong> 暂存和导出均为 3,809 字节且原始字节相同。工作区为 3,810 字节，差异仅是一处 CRLF 中的 CR，统一 LF 后相同。工作区 checkout 的文本表示与 Git 提交内容需要分别记录。</li><li><strong>采用策略</strong> 保留文档内容，取消原始字节三方必须相同的额外条件。检查分别报告暂存与导出字节身份、工作区原始字节差异，以及仅转换 CRLF 后的内容一致性。</li><li><strong>实际落地</strong> 最终导出检查逐文件比较暂存 blob 与独立测试目录，工作区只有确认为 UTF-8 文本且差异仅为 CRLF 时才记录行尾等价，其他差异仍拒绝。正式实验绑定的源码继续用原始 SHA256 核对。</li><li><strong>验证证据</strong> <a href="../.gitattributes">行尾规则</a>指定文本 LF。最终身份记录使用 <code>experiments/optimization-v2/acceptance/staged-source-verification.json</code>，分别保存两种一致性结论及每个行尾差异文件的两个摘要，不再声称所有工作区原始字节相同。</li><li><strong>残余限制</strong> 某个文件的行尾诊断不能推断其他文件也只有行尾变化，最终结果以逐文件清单为准。身份记录排除它自身及导出测试后新增的测试日志，排除范围显式登记。</li></ul>
+<h4>问题 18 手册章节发现只覆盖 01 至 09</h4>
+<ul><li><strong>现象</strong> 新增第 10 章时，原手册章节发现规则不能纳入两位数后续章节，源码文档存在但生成手册可能遗漏。</li><li><strong>原因</strong> 原发现规则限制在 01 至 09，缺少对第 10 章及更大数字的覆盖，也缺少数字排序验证。</li><li><strong>策略记录</strong> 将发现规则扩展为至少两位数字前缀，并按数字值排序，生成时继续改写章节间链接。</li><li><strong>实际落地</strong> <a href="../scripts/build_handbook.py">手册生成脚本</a>新增 <code>chapter_paths</code>，采用 <code>[0-9]{2,}</code> 前缀匹配和数字排序。新增两项回归覆盖第九章之后的发现顺序，以及生成内容和章节链接改写。当前手册收录 11 个编号章节。</li><li><strong>验证证据</strong> <a href="../tests/test_handbook.py">手册测试</a>包含 <code>test_chapters_after_nine_are_discovered_in_numeric_order</code> 与 <code>test_generated_handbook_includes_later_chapter_and_rewrites_link</code>。定向检查已通过，并在本轮 337 项工作区完整测试通过记录中保留相应阶段证据。</li><li><strong>残余限制</strong> 定向回归与最终手册内容检查分别执行，生成手册必须包含当前全部编号章节。</li></ul>
+<h4>问题 19 源码打包需要绑定提交中的原始文件</h4>
+<ul><li><strong>现象</strong> 工作区可能含行尾变化、未提交修改或本机大权重，直接压缩工作目录难以说明源码包对应哪个版本，也可能引入未追踪内容。已有包被覆盖还会破坏交付证据。</li><li><strong>原因</strong> 工作区文件状态与提交对象分开管理，checkout 过程可能涉及文本行尾处理，运行产物又不属于源码发布范围。</li><li><strong>策略记录</strong> 新增从已提交 Git blobs 读取原始字节的打包流程，先拒绝脏工作区与已有输出，再独立保存交付摘要。该脚本的干净状态要求只适用于源码归档入口，不作为日常编辑门槛。</li><li><strong>实际落地</strong> <a href="../scripts/package_source.py">package_source.py</a>解析指定提交，读取普通文件 blobs 生成 ZIP，复读每个成员并比较原始字节、成员全集和 CRC。交付记录单独保存在 <code>.delivery.json</code>，包含提交、归档摘要、字节数、文件数和逐文件 SHA256。忽略目录中的本机权重不会随源码归档。</li><li><strong>验证证据</strong> <a href="../tests/test_package_source.py">打包测试</a>新增九项，覆盖逐成员一致、修改与未追踪源文件拒绝、忽略权重排除、已有包拒绝覆盖、同提交重复打包摘要一致、损坏成员、额外成员和非法 revision。定向检查已通过，随后本轮工作区完整测试为 337 项全部通过。</li><li><strong>残余限制</strong> 脚本和测试通过不能替代最终提交上的真实打包、归档成员复核和独立交付记录。本机交付目录为 <code>runs/deliverables/</code>，不在源码包中。包身份验证不安装依赖、不运行测试、不重现 GPU 测量，也不执行外部上传或推送。README 概述已修正旧演示缺少 <code>--weights</code> 的提示，后文保留完整命令。</li></ul>
+<h3>本轮前端修正与请求恢复</h3>
+<ul><li><strong>现象</strong> 连接或响应体一直 pending 时，原页面表单会持续禁用。异常工具响应缺少核验标记也可能进入展示区，输入上限只能在后端错误后发现。</li><li><strong>原因</strong> fetch 未设置期限，前端未核对工具来源与核验通过字段，页面约束与后端范围未同步。</li><li><strong>采用策略</strong> 给读取 JSON 在内的整个请求设置期限，用 AbortController 停止浏览器等待，在 finally 中恢复控件。提交前检查范围，结果展示前检查来源、通过标记及检查步数。</li><li><strong>实际落地</strong> 初始化和工具默认 10 秒，模型请求 120 秒，超时提示后台可能继续计算。页框限制 1–32，引用串 1–256 项，页号 0–1000000。不把浏览器中止请求解释为已取消 GPU 任务。</li><li><strong>验证证据</strong> <a href="../experiments/optimization-v2/acceptance/review-frontend-tests.txt">52 项脚本回归</a>使用可控时钟、请求和最小 DOM 执行真实页面函数与事件。覆盖 pending、响应 JSON 挂起、超时、控件恢复、重试、输入边界及错误核验标记。<a href="../experiments/optimization-v2/acceptance/review-live-http.json">本轮真实 HTTP</a>保留两个模型请求与 120 个正确工具结果。</li><li><strong>残余限制</strong> 脚本测试不代替布局和读屏检查。本轮初次访问受阻后取得用户明确授权，再完成当前工作台、窄屏和手册导航的<a href="../experiments/optimization-v2/acceptance/review-browser-approved.json">视觉复验</a>。未对所有读屏工具、浏览器、输入法或慢网络状态进行真实端到端验收，超时分支仍由脚本回归覆盖。</li></ul>
+<h3>测试快照和最终证据阅读</h3>
+<p>测试数量描述相应快照，各阶段不跨轮累加。最新完整工作区测试为 364 项全部通过，用时 148.762 秒。</p>
+<div class="table-scroll"><table><thead><tr><th>快照</th><th>结果</th><th>证据</th></tr></thead><tbody><tr><td>首轮正式验收</td><td>161 项通过</td><td><a href="../experiments/acceptance/unit-tests.txt">首轮日志</a></td></tr><tr><td>第二轮首次集成</td><td>326 项通过，124.994 秒</td><td><a href="../experiments/optimization-v2/acceptance/unit-tests.txt">历史日志</a></td></tr><tr><td>第二轮首次导出</td><td>326 项通过，123.311 秒</td><td><a href="../experiments/optimization-v2/acceptance/staged-unit-tests.txt">历史导出日志</a></td></tr><tr><td>补充文档和打包检查后</td><td>337 项通过，205.626 秒</td><td><a href="../experiments/optimization-v2/acceptance/followup-unit-tests.txt">中间快照</a></td></tr><tr><td>本轮问题修正后</td><td>364 项通过，148.762 秒</td><td><a href="../experiments/optimization-v2/acceptance/review-unit-tests.txt">最新 Python 日志</a></td></tr><tr><td>前端脚本</td><td>52 项通过，零失败与跳过</td><td><a href="../experiments/optimization-v2/acceptance/review-frontend-tests.txt">前端日志</a></td></tr></tbody></table></div>
+<p>最终独立源码导出测试使用 <code>experiments/optimization-v2/acceptance/final-index-unit-tests.txt</code> 与 <code>final-index-frontend-tests.txt</code>，逐文件身份记录为同目录 <code>staged-source-verification.json</code>。这些记录将独立导出与已测试源码关联，明确列出生成记录自身及后增日志的排除范围。Git 提交后，由打包工具逐成员核对 ZIP 与提交 blobs，提交号和归档 SHA256 放在本机交付 JSON 中。</p>
+<p>已完成的当前修正包括历史输入摘要覆盖、校准关联摘要回退、保留旧证据后的校准重建、前端期限与标记检查、输入上限、README 启动说明、依赖配置检查、手册章节发现和源码归档工具。</p>
+<p>仍未完成新的隔离环境联网安装、独立 wheel、云端 CI、Linux GPU、长上下文和并发吞吐验收。本轮当前页面已在用户授权后完成浏览器复验，历史截图保留其原适用范围。原始 GPU 等价记录未保存生成 token ID 和停止原因，极端有限分数的中间溢出仍会显式拒绝。这些事项与下一轮数据、多 seed、校准和性能计划一并列于<a href="#11-review-and-roadmap">优化路线</a>。</p>
+<p>主候选知识准确率保持 19/72。工具成功、推理速度改善、ECE 降低和测试通过均不改变这一事实。</p></section><section id="11-review-and-roadmap"><h2>多维复核与后续优化路线</h2>
+<h3>1. 复核目标和结论口径</h3>
+<p>本次复核服务于两个目标，一是确认现有结果与实现相符，二是找到下一轮投入能够解决的具体问题。审阅范围包含源码、单元测试、真实运行记录、配置、页面、文档生成和源码交付。并行子任务分别检查推理与校准、工作台和安装交付，主任务负责整合、修正、测试与本地 Git 交付。</p>
+<p>当前系统适合作为受限任务上的模型实验与推理工程项目。模型知识质量仍需继续改善。qkvo-r8 主测试为 19/72，约 26.39%，尚未建立稳定的知识提升证据。页面置换工具单独通过挑战，成绩不并入模型准确率。项目价值应通过可复现实现、失败分析和能够解释的工程取舍来呈现。</p>
+<p>所有性能描述继续沿用<a href="#08-optimization-v2">正式配对测量</a>。本次文档与交付复核没有重新运行 GPU 基准，没有重新训练，也没有改写既有预测。候选答案、生成格式和是否建议采信分别报告。</p>
+<h3>2. 已检查的维度</h3>
+<div class="table-scroll"><table><thead><tr><th>维度</th><th>本次核对内容</th><th>当前证据边界</th></tr></thead><tbody><tr><td>数据</td><td>题族切分、变体相关性、数据清单、来源和输入摘要</td><td>小规模 AI 合成数据，缺少独立人类完整审题</td></tr><tr><td>LoRA 与训练</td><td>显式目标层、矩形投影、冻结参数、监督掩码、累积与恢复测试</td><td>已测单 seed，恢复承诺限定 epoch 边界</td></tr><tr><td>推理</td><td>prefill 复用、KV cache 布局、最后位置投影、EOS、token 预算和输出比较</td><td>短输入、单请求、固定 vendor 接口</td></tr><tr><td>性能</td><td>同模型配对、交替顺序、warmup、CUDA 同步和计时范围</td><td>单台笔记本 GPU，桌面负载与功耗状态未隔离</td></tr><tr><td>校准</td><td>只用 validation 拟合、温度网格、阈值条件和身份绑定</td><td>validation 复用，经验阈值无总体风险保证</td></tr><tr><td>确定性工具</td><td>显式结构化输入、两实现全轨迹比较、错误分支</td><td>两实现共享类型与输入校验，未做形式化证明</td></tr><tr><td>工作台</td><td>模型与工具来源、HTTP 边界、错误响应、并发槽位和移动布局</td><td>本机演示，只做过记录中的浏览器尺寸与交互检查</td></tr><tr><td>证据完整性</td><td>原始预测、逐题时间、模型和旁车身份、历史报告再生成</td><td>离线核验检查现有记录，不代替重新执行训练</td></tr><tr><td>文档</td><td>实现接口、运行命令、问题记录、结论和链接</td><td>以版本化源码与运行记录为准</td></tr><tr><td>交付</td><td>Git 内容、独立导出、换行差异、归档成员与摘要</td><td>源码包不含基座、adapter 和虚拟环境</td></tr></tbody></table></div>
+<p>对应源码、API 字段及测试入口详见<a href="#09-technical-reference">技术参考</a>。问题发展顺序和处理过程详见<a href="#10-development-log">开发日志</a>。</p>
+<h3>3. 本次落地的交付改进</h3>
+<h4>3.1 手册章节发现</h4>
+<p>原手册生成器使用 <code>0[1-9]-*.md</code> 收集章节，新增第十章后会遗漏正文。这会使 Markdown 与 HTML 交付内容不一致。</p>
+<p>现在按至少两位的数字前缀发现章节，并按数字排序。回归测试覆盖 01、09、10 和 100，同时检查生成手册确实包含后续章节，以及章节间链接被改写为手册内导航。</p>
+<p>实现位于 <a href="../scripts/build_handbook.py">build_handbook.py</a>，测试位于 <a href="../tests/test_handbook.py">test_handbook.py</a>。</p>
+<h4>3.2 源码归档直接绑定 Git 提交</h4>
+<p>本地旧归档只含基线。如果在优化完成后继续交付该文件，用户拿到的源码会落后于实验记录。新工具读取指定提交的 Git blobs 生成独立 ZIP，完成后重新打开 ZIP，逐文件比较成员集合和原始字节，并生成相邻的交付 JSON。</p>
+<p>实现位于 <a href="../scripts/package_source.py">package_source.py</a>。回归测试覆盖普通文本、二进制、中文带空格文件名、未提交修改、未跟踪文件、忽略权重、覆盖保护、同提交重复打包，以及成员内容和集合损坏。</p>
+<p>工具要求先保存待交付源文件。该条件用于保证这份源码包能够对应明确提交。它不会替用户执行 Git push，也不会上传归档。它本身不代替单元测试和 GPU 验证。</p>
+<pre><code>python scripts/package_source.py --output runs/deliverables/MiniMind-CSLab-optimization-v2-source.zip</code></pre>
+<h4>3.3 换行差异与证据身份分别核对</h4>
+<p><code>CONTRACT.md</code> 的暂存版本和独立导出均为 3809 字节，工作区为 3810 字节。检查确认差异来自一处 CRLF，统一为 LF 后内容相同。原先把所有工作区文件、暂存文件和导出文件都要求原始字节相同的辅助检查因此中止。</p>
+<p>本次调整检查记录，分别报告暂存与导出的原始字节一致性、工作区原始字节差异，以及仅规范化 CRLF 后的内容一致性。正式实验绑定的训练、推理和校准源文件仍执行原始摘要检查。历史文档无需通过无意义的内容改写来消除该差异。</p>
+<h4>3.4 依赖声明与源码运行范围</h4>
+<p>复核发现 README 概述中的旧演示启动命令省略了必填 <code>--weights</code>。概述现已指向后文完整命令。Python 元数据增加 <code>&lt;3.14</code> 上界，与固定 PyTorch 2.6.0 的二进制发行情况协调。已实测运行环境仍为 Python 3.11，范围声明不代表所有版本都已完成项目验收。<a href="https://pypi.org/project/torch/2.6.0/#files">PyTorch 2.6.0 发行文件</a></p>
+<p>新增 <a href="../scripts/check_project_config.py">check_project_config.py</a>，离线检查项目元数据、requirements 和直接依赖 constraints 是否一致，检查源码所需的十个资源文件，并可核对已安装直接依赖版本。测试覆盖声明漂移、资源缺失、重复 pin、版本范围和 CUDA 本地版本后缀。</p>
+<p>CI 安装步骤已改为读取实际 requirements 与 constraints，并加入配置检查和前端测试。云端尚未运行。本地已有环境检查通过，新的隔离环境联网安装没有完成，不能据此声称全新安装已验收。</p>
+<p>独立 wheel 当前只包含 Python 包，运行时还需要包外的 vendor、数据和网页。当前支持的交付方式是完整源码目录，README 已明确说明。将这些资源迁移到安装包并使用适合的资源定位接口，需要另外设计和安装后验收。</p>
+<h4>3.5 页面请求与异常响应处理</h4>
+<p>原页面请求没有超时，连接或响应体长期未结束时，表单会一直处于 busy 状态。现已增加 <code>AbortController</code> 和请求期限，初始化及工具请求默认 10 秒，模型请求为 120 秒，期限同时覆盖 JSON 读取。超时后恢复控件并允许重试，同时提示后台计算可能继续运行。浏览器停止等待不等于服务器已经取消计算。</p>
+<p>工具结果展示前新增 <code>mode=verified-tool</code>、<code>verification.passed=true</code> 和检查步数与请求长度相同的验证。此前页面会接受缺少这些字段的异常响应，当前后端成功路径本身一直返回正确标记，没有发现正常计算曾被错误混入模型输出。</p>
+<p>页面现在明确展示并校验页框数 1–32、引用串 1–256 项和页号 0–1000000。超限请求在发出前提示，不依赖后端 400 才告知限制。</p>
+<p>新增 <a href="../experiments/optimization-v2/acceptance/review-frontend-tests.txt">52 项前端回归</a>，通过 Node 内置测试运行器实际执行页面脚本和事件处理。测试使用最小 DOM 桩和可控请求，覆盖超时、JSON 挂起、控件恢复、重试、标记缺失与错误、上限及上限加一。真实浏览器验收另行记录，两类证据分别报告。</p>
+<h4>3.6 历史输入归档和校准重放</h4>
+<p>独立复核复现了两个证据检查缺口。历史预测、metadata 与 selection 没有全部核对既有归档摘要，改变预测后重新生成校准可能被接受。另一个问题是校准文件只有微小浮点差异时，报告内关联的文件摘要会使已声明的数值容差回退失效。当前历史 53 个文件均匹配归档，未发现已有统计受到影响。</p>
+<p>生成脚本现在验证七个历史输入，离线核验覆盖十一个依赖文件。重放时分别确认保存报告与重放报告各自绑定实际策略文件的 SHA256，再对策略数值和报告结构进行比较。来源摘要和字符串保持严格一致，超容差数值、陈旧摘要与错误关联仍拒绝。</p>
+<p>相关回归位于 <a href="../tests/test_calibration_provenance.py">test_calibration_provenance.py</a>和<a href="../tests/test_optimization_verification.py">test_optimization_verification.py</a>。<a href="../experiments/optimization-v2/acceptance/calibration-before-review/README.md">复核前文件和源码</a>完整保留。重建后的<a href="../experiments/optimization-v2/acceptance/calibration-rebuild.json">对照记录</a>确认两个 JSON 仅来源字段改变，所有统计和策略保持不变，Markdown 原始字节也保持相同。<a href="../experiments/optimization-v2/acceptance/review-verification.json">当前验证记录</a>中的三个重放文件均逐字节一致。</p>
+<h3>4. 优先改善知识质量</h3>
+<h4>4.1 建立更强的数据审阅流程</h4>
+<p>优先检查答错题族的标签、题意、干扰项、知识点覆盖和跨集合概念重合。保留原测试集及已发布结论，新的人工审题和修正使用明确的数据版本。发生标签修订时保留旧标签、修改依据和受影响题目，不直接覆盖历史预测的参考答案。</p>
+<p>下一轮应建立独立的开发与校准材料，避免在同一 validation 上反复调参、选型、校准和选择接受阈值。新增最终测试材料在实验方案冻结后使用，题族仍作为统计单位。</p>
+<p>验收关注标签审阅记录、数据版本与摘要、整族切分检查、样本分布、重复题审计，以及新测试集上的配对区间。增加样本数量本身不能证明质量提高。</p>
+<h4>4.2 分析格式目标与知识目标</h4>
+<p>当前训练只监督答案字母与 EOS。生成更短、更符合格式的答案是已观察到的效果，知识正确率依然有限。下一轮可以比较更丰富的训练材料和任务混合，但需保持最终评分方式、模型选择标准和输出预算可追踪。</p>
+<p>如尝试包含解释的监督，应增加独立解释质量评估，记录推理成本，重新检查长度分布与截断策略。现有四选项测试无法证明长回答可靠。</p>
+<h4>4.3 多 seed 与预算匹配</h4>
+<p>现有三组训练配置只运行一个 seed。建议下一轮对少量候选重复不同 seed，记录优化随机性、验证选型的稳定性和每次训练成本。目标层对比还应说明 trainable 参数量差异，必要时增加参数预算接近的配置。</p>
+<p>验收应报告每个 seed 的真实结果和按预先规则选择的最终模型。不得只挑最优一次覆盖已有结论。当前 bootstrap 区间反映题族采样，不代表多 seed 训练不确定性。</p>
+<h3>5. 推理还有哪些可验证方向</h3>
+<h4>5.1 先做阶段分析</h4>
+<p>正式记录已经分开保存 prefill、generation 与 wall 时间。下一轮可使用 profiler 检查模型结构扫描、cache 校验、CPU/GPU 同步、token 传回主机、词表投影和 tokenizer 的占比。所有优化都应保留未经修改的参照实现。</p>
+<p>可尝试在模型成功加载时缓存不随请求变化的结构校验结果，按模型实例失效。每请求仍需检查输入长度、token ID 和返回 cache 等动态条件。此方向尚未实现，也未测量其收益。</p>
+<h4>5.2 独立评估其他执行方式</h4>
+<p>编译、量化、LoRA 合并、批量推理和更长上下文均需要各自的兼容与质量验证。量化可能改变分数和生成结果，应重新评测。LoRA 合并涉及一次性语义和浮点运算顺序，不应直接沿用当前零误差结论。</p>
+<p>下一轮性能验收至少保留加载冷启动与热请求区分、相同生成预算、同模型配对、峰值显存、p50/p95、完整输出比较，以及优化失败时的可回退实现。批处理吞吐和并发响应需要单独测量。</p>
+<p>当前 base 与 adapter 模型的生成长度不同，分别在不同时间测量。跨模型的绝对延迟差异不构成 adapter 加速模型的证据。</p>
+<h4>5.3 正式等价证据的进一步补充</h4>
+<p>现有 672 对 GPU 记录比较选项分数、候选、解码文本、生成解析、token 数和 prompt 长度，未保存原始生成 token ID 和停止原因。特殊 token 在文本解码时会被隐藏，因此这组记录不能单独证明逐 token 序列相同。CPU 推理测试包含原始 token 检查，覆盖范围与正式 GPU 记录不同。</p>
+<p>下一版基准应增加原始 ID、EOS 与预算耗尽原因的显式字段，并在重新运行后发布新版本记录。本次不向旧记录补写当时没有采集的数据。未发现当前真实生成已发生不等价的证据。</p>
+<h3>6. 校准与采信策略的下一步</h3>
+<p>当前温度为 8，处在固定网格上界。正温度保持原选项排序，因此准确率不变。更低的 ECE 或 NLL 不能说明模型学会更多知识。当前没有满足至少 8 个题族及 80% 经验准确率的接受阈值，<code>threshold=null</code>，接受覆盖率为 0。</p>
+<p>可以在新的开发材料上比较校准网格、诊断置信分布和阈值稳定性，再用独立校准材料冻结策略。扩大当前网格后再挑选测试结果会增加适应性偏差。每次策略更改都应产生新版本、记录训练与校准来源，并继续绑定基础权重、adapter 二进制和旁车 JSON。</p>
+<p>有价值的后续指标包括分题族条件表现、风险与覆盖率曲线、不同主题的校准误差及接受样本数。样本少时应同时展示原始计数和区间，避免用单一汇总数字掩盖不确定性。</p>
+<p>极端有限分数还存在数值健壮性改进空间。例如分数同时出现正负 <code>1e308</code> 时，中间差值可能溢出，使理论上可表示的平均 NLL 被拒绝。现有模型分数未触发这一边界，当前代码会显式报错。本轮保留现有校准数值算法，避免将尚未系统验证的新算法混入既有结果。另一个可尝试的微优化是复用同一行已计算的校准概率，收益尚未测量。</p>
+<h3>7. 工具和工作台的演进</h3>
+<p>工具扩展应坚持显式参数、可审阅过程和独立测试。可考虑加入调度算法等有清晰参考实现的功能，分别定义 tie-break、时间单位和边界条件。每个工具的成绩单独报告。</p>
+<p>如未来加入自然语言参数提取，应增加提取错误评估，向使用者展示实际参数并允许修正。当前系统没有实现这一层，用户直接输入的结构化参数决定工具行为。</p>
+<p>现有模型仅允许一个并行请求，工具允许两个，超额立即返回 429。后续如建设队列，需要补充取消、超时、任务状态和负载测试。现有拒绝过载的处理不能推出高并发吞吐能力。</p>
+<p>浏览器验收覆盖已记录的桌面和 390 × 844 视口。后续可补充键盘流程、读屏提示、更多尺寸和慢请求交互测试，并将自动页面测试与现有 CPU 测试分开保存证据。</p>
+<h3>8. 优先级与完成标准</h3>
+<div class="table-scroll"><table><thead><tr><th>优先级</th><th>下一步工作</th><th>完成标准</th></tr></thead><tbody><tr><td>高</td><td>数据审阅与新数据版本</td><td>题族、标签变更依据、来源和切分均可追踪，最终测试独立保留</td></tr><tr><td>高</td><td>扩充独立开发和校准材料</td><td>明确各集合用途，选型和策略冻结后再评测最终测试</td></tr><tr><td>高</td><td>多 seed 小规模对照</td><td>固定预算与选择规则，报告所有运行和不确定性</td></tr><tr><td>中</td><td>profiler 驱动的下一轮推理优化</td><td>记录瓶颈、基准协议、回归结果和重新测量</td></tr><tr><td>中</td><td>安装与资源管理演进</td><td>在隔离环境验证模型资源、tokenizer、数据和页面均可定位</td></tr><tr><td>中</td><td>工作台交互与自动页面测试</td><td>键盘、窄屏、慢请求与错误状态具备回归记录</td></tr><tr><td>后续</td><td>更多工具、批处理或部署能力</td><td>按新增使用场景建立单独接口、质量与负载验收</td></tr></tbody></table></div>
+<p>以上列出尚未执行或需要新证据的方向。路线不是已完成的功能清单，也不承诺未经测量的收益。现阶段交付保留原始负结果，提供可运行实现、可审阅实验、完整技术参考及本地版本控制记录。</p>
+<h3>9. 本轮验收与交付</h3>
+<div class="table-scroll"><table><thead><tr><th>范围</th><th>实际结果</th><th>记录</th></tr></thead><tbody><tr><td>完整 Python 回归</td><td>364 项通过，148.762 秒</td><td><a href="../experiments/optimization-v2/acceptance/review-unit-tests.txt">测试日志</a></td></tr><tr><td>前端脚本回归</td><td>52 项通过，零失败与跳过</td><td><a href="../experiments/optimization-v2/acceptance/review-frontend-tests.txt">前端日志</a></td></tr><tr><td>历史实验与报告</td><td>53 个产物匹配，三份报告再生成通过</td><td><a href="../experiments/optimization-v2/acceptance/review-baseline-verification.json">历史核验</a></td></tr><tr><td>优化证据与校准</td><td>672 对已保存字段一致，三个文件逐字节重放</td><td><a href="../experiments/optimization-v2/acceptance/review-verification.json">当前核验</a></td></tr><tr><td>重启后真实服务</td><td>两次模型请求、120 次工具请求，工具全部正确</td><td><a href="../experiments/optimization-v2/acceptance/review-live-http.json">HTTP 记录</a></td></tr><tr><td>本机依赖与资源</td><td>两个直接依赖和十个源码资源检查通过</td><td><a href="../experiments/optimization-v2/acceptance/project-config.json">配置记录</a></td></tr><tr><td>整合手册</td><td>收录 11 章，导航目标静态检查通过</td><td><a href="handbook.html">HTML 手册</a></td></tr><tr><td>新浏览器视觉复验</td><td>用户授权后通过当前模型错例、FIFO 交互、390 × 844 窄屏与手册导航</td><td><a href="../experiments/optimization-v2/acceptance/review-browser-approved.json">复验记录</a></td></tr></tbody></table></div>
+<p>本轮浏览器首次访问因缺少本机来源授权被自动审批拒绝，<a href="../experiments/optimization-v2/acceptance/review-browser.json">受阻记录</a>继续保留。用户明确授权 127.0.0.1 的 8765 和 8766 后，使用原内置浏览器完成工作台与手册复验，未切换浏览器绕过。页面候选 D、原始输出 D 与建议暂不采信均正常呈现，FIFO 经典示例显示 9 次缺页与 3 次命中，下一步切换到第 1 步。窄屏未出现整页横向溢出。检查只覆盖当前桌面和一个窄屏尺寸，不代表所有浏览器、读屏或输入法均已验收。</p>
+<p>独立导出测试及来源清单保存在 <code>experiments/optimization-v2/acceptance/final-index-unit-tests.txt</code>、<code>final-index-frontend-tests.txt</code> 与 <code>staged-source-verification.json</code>，用于复核暂存源码和被测试导出的原始字节。记录自身及导出后生成的测试日志排除在文件身份映射之外，并显式登记。</p>
+<p>本地源码归档使用 <code>runs/deliverables/MiniMind-CSLab-optimization-v2-source.zip</code>，同目录 <code>.delivery.json</code> 保存真实提交号、归档 SHA256 和逐文件核对结果。旧的 <code>MiniMind-CSLab-source.zip</code> 仅对应基线，新版使用独立文件名。源码包不附带本机模型、adapter 和环境，也没有执行外部上传或 Git push。</p></section><footer>MiniMind 模型实现与基座权重归属上游项目。新增工程与小规模合成实验的能力范围详见正文。使用浏览器打印功能可导出本手册。</footer></main></body></html>

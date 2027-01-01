@@ -1,0 +1,322 @@
+TAP version 13
+# Subtest: request sends GET/POST with independent AbortSignals and clears successful timers
+ok 1 - request sends GET/POST with independent AbortSignals and clears successful timers
+  ---
+  duration_ms: 10.385
+  type: 'test'
+  ...
+# Subtest: a pending fetch remains pending before the deadline and can finish normally
+ok 2 - a pending fetch remains pending before the deadline and can finish normally
+  ---
+  duration_ms: 1.9861
+  type: 'test'
+  ...
+# Subtest: custom timeout aborts fetch and retains the backend cancellation warning
+ok 3 - custom timeout aborts fetch and retains the backend cancellation warning
+  ---
+  duration_ms: 3.511
+  type: 'test'
+  ...
+# Subtest: the same deadline includes JSON reading even when json ignores abort
+ok 4 - the same deadline includes JSON reading even when json ignores abort
+  ---
+  duration_ms: 1.7574
+  type: 'test'
+  ...
+# Subtest: JSON completion before the deadline clears the timer without aborting
+ok 5 - JSON completion before the deadline clears the timer without aborting
+  ---
+  duration_ms: 1.7511
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after network rejection
+ok 6 - request clears its deadline after network rejection
+  ---
+  duration_ms: 2.5693
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after synchronous fetch error
+ok 7 - request clears its deadline after synchronous fetch error
+  ---
+  duration_ms: 1.4697
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after invalid JSON
+ok 8 - request clears its deadline after invalid JSON
+  ---
+  duration_ms: 1.5427
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after HTTP error message
+ok 9 - request clears its deadline after HTTP error message
+  ---
+  duration_ms: 2.1643
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after HTTP fallback
+ok 10 - request clears its deadline after HTTP fallback
+  ---
+  duration_ms: 1.7927
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after array data
+ok 11 - request clears its deadline after array data
+  ---
+  duration_ms: 1.4526
+  type: 'test'
+  ...
+# Subtest: request clears its deadline after null data
+ok 12 - request clears its deadline after null data
+  ---
+  duration_ms: 2.8611
+  type: 'test'
+  ...
+# Subtest: file URL failure does not fetch and initialization remains retryable
+ok 13 - file URL failure does not fetch and initialization remains retryable
+  ---
+  duration_ms: 1.63
+  type: 'test'
+  ...
+# Subtest: initialization recovers from pending /api/models and reconnect succeeds
+ok 14 - initialization recovers from pending /api/models and reconnect succeeds
+  ---
+  duration_ms: 1.7507
+  type: 'test'
+  ...
+# Subtest: initialization recovers from pending /api/examples and reconnect succeeds
+ok 15 - initialization recovers from pending /api/examples and reconnect succeeds
+  ---
+  duration_ms: 1.6566
+  type: 'test'
+  ...
+# Subtest: initialization recovers from pending both and reconnect succeeds
+ok 16 - initialization recovers from pending both and reconnect succeeds
+  ---
+  duration_ms: 1.7835
+  type: 'test'
+  ...
+# Subtest: initialization finally releases its guard after an unexpected rendering exception
+ok 17 - initialization finally releases its guard after an unexpected rendering exception
+  ---
+  duration_ms: 2.08
+  type: 'test'
+  ...
+# Subtest: tool timeout restores busy controls, rejects duplicate submits and permits retry
+ok 18 - tool timeout restores busy controls, rejects duplicate submits and permits retry
+  ---
+  duration_ms: 4.1083
+  type: 'test'
+  ...
+# Subtest: model cold start gets 120 seconds, then releases busy controls and retries
+ok 19 - model cold start gets 120 seconds, then releases busy controls and retries
+  ---
+  duration_ms: 4.2432
+  type: 'test'
+  ...
+# Subtest: model HTTP failure releases busy state
+ok 20 - model HTTP failure releases busy state
+  ---
+  duration_ms: 1.7852
+  type: 'test'
+  ...
+# Subtest: model JSON failure releases busy state
+ok 21 - model JSON failure releases busy state
+  ---
+  duration_ms: 1.6018
+  type: 'test'
+  ...
+# Subtest: tool HTTP failure releases busy state
+ok 22 - tool HTTP failure releases busy state
+  ---
+  duration_ms: 1.9536
+  type: 'test'
+  ...
+# Subtest: tool JSON failure releases busy state
+ok 23 - tool JSON failure releases busy state
+  ---
+  duration_ms: 1.6988
+  type: 'test'
+  ...
+# Subtest: tool refuses missing mode before displaying results and can retry
+ok 24 - tool refuses missing mode before displaying results and can retry
+  ---
+  duration_ms: 1.9981
+  type: 'test'
+  ...
+# Subtest: tool refuses model mode before displaying results and can retry
+ok 25 - tool refuses model mode before displaying results and can retry
+  ---
+  duration_ms: 3.3645
+  type: 'test'
+  ...
+# Subtest: tool refuses missing verification before displaying results and can retry
+ok 26 - tool refuses missing verification before displaying results and can retry
+  ---
+  duration_ms: 1.6866
+  type: 'test'
+  ...
+# Subtest: tool refuses null verification before displaying results and can retry
+ok 27 - tool refuses null verification before displaying results and can retry
+  ---
+  duration_ms: 2.4633
+  type: 'test'
+  ...
+# Subtest: tool refuses missing passed before displaying results and can retry
+ok 28 - tool refuses missing passed before displaying results and can retry
+  ---
+  duration_ms: 2.311
+  type: 'test'
+  ...
+# Subtest: tool refuses failed verification before displaying results and can retry
+ok 29 - tool refuses failed verification before displaying results and can retry
+  ---
+  duration_ms: 4.6588
+  type: 'test'
+  ...
+# Subtest: tool refuses string passed before displaying results and can retry
+ok 30 - tool refuses string passed before displaying results and can retry
+  ---
+  duration_ms: 1.7602
+  type: 'test'
+  ...
+# Subtest: tool refuses numeric passed before displaying results and can retry
+ok 31 - tool refuses numeric passed before displaying results and can retry
+  ---
+  duration_ms: 1.6306
+  type: 'test'
+  ...
+# Subtest: tool refuses missing steps_checked before displaying results and can retry
+ok 32 - tool refuses missing steps_checked before displaying results and can retry
+  ---
+  duration_ms: 1.7889
+  type: 'test'
+  ...
+# Subtest: tool refuses zero steps_checked before displaying results and can retry
+ok 33 - tool refuses zero steps_checked before displaying results and can retry
+  ---
+  duration_ms: 1.9067
+  type: 'test'
+  ...
+# Subtest: tool refuses too many steps_checked before displaying results and can retry
+ok 34 - tool refuses too many steps_checked before displaying results and can retry
+  ---
+  duration_ms: 1.8192
+  type: 'test'
+  ...
+# Subtest: tool refuses string steps_checked before displaying results and can retry
+ok 35 - tool refuses string steps_checked before displaying results and can retry
+  ---
+  duration_ms: 1.7311
+  type: 'test'
+  ...
+# Subtest: tool refuses incomplete steps before displaying results and can retry
+ok 36 - tool refuses incomplete steps before displaying results and can retry
+  ---
+  duration_ms: 1.6284
+  type: 'test'
+  ...
+# Subtest: reference parser executes with mixed supported delimiters and exact page limits
+ok 37 - reference parser executes with mixed supported delimiters and exact page limits
+  ---
+  duration_ms: 1.9642
+  type: 'test'
+  ...
+# Subtest: tool submits inclusive limits with 1 frames and FIFO
+ok 38 - tool submits inclusive limits with 1 frames and FIFO
+  ---
+  duration_ms: 1.7856
+  type: 'test'
+  ...
+# Subtest: tool submits inclusive limits with 32 frames and LRU
+ok 39 - tool submits inclusive limits with 32 frames and LRU
+  ---
+  duration_ms: 5.7917
+  type: 'test'
+  ...
+# Subtest: tool rejects frames boundary plus one without fetching
+ok 40 - tool rejects frames boundary plus one without fetching
+  ---
+  duration_ms: 3.4077
+  type: 'test'
+  ...
+# Subtest: tool rejects zero frames without fetching
+ok 41 - tool rejects zero frames without fetching
+  ---
+  duration_ms: 1.5273
+  type: 'test'
+  ...
+# Subtest: tool rejects negative frames without fetching
+ok 42 - tool rejects negative frames without fetching
+  ---
+  duration_ms: 1.4621
+  type: 'test'
+  ...
+# Subtest: tool rejects fractional frames without fetching
+ok 43 - tool rejects fractional frames without fetching
+  ---
+  duration_ms: 1.5709
+  type: 'test'
+  ...
+# Subtest: tool rejects empty frames without fetching
+ok 44 - tool rejects empty frames without fetching
+  ---
+  duration_ms: 1.5708
+  type: 'test'
+  ...
+# Subtest: tool rejects references boundary plus one without fetching
+ok 45 - tool rejects references boundary plus one without fetching
+  ---
+  duration_ms: 1.9081
+  type: 'test'
+  ...
+# Subtest: tool rejects page boundary plus one without fetching
+ok 46 - tool rejects page boundary plus one without fetching
+  ---
+  duration_ms: 3.6042
+  type: 'test'
+  ...
+# Subtest: tool rejects empty references without fetching
+ok 47 - tool rejects empty references without fetching
+  ---
+  duration_ms: 1.6039
+  type: 'test'
+  ...
+# Subtest: tool rejects negative page without fetching
+ok 48 - tool rejects negative page without fetching
+  ---
+  duration_ms: 1.5154
+  type: 'test'
+  ...
+# Subtest: tool rejects fractional page without fetching
+ok 49 - tool rejects fractional page without fetching
+  ---
+  duration_ms: 1.4304
+  type: 'test'
+  ...
+# Subtest: tool rejects unsafe page integer without fetching
+ok 50 - tool rejects unsafe page integer without fetching
+  ---
+  duration_ms: 1.4167
+  type: 'test'
+  ...
+# Subtest: tool rejects empty reference token without fetching
+ok 51 - tool rejects empty reference token without fetching
+  ---
+  duration_ms: 1.3567
+  type: 'test'
+  ...
+# Subtest: tool rejects unsupported algorithm without fetching
+ok 52 - tool rejects unsupported algorithm without fetching
+  ---
+  duration_ms: 1.8921
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 266.6822

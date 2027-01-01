@@ -1,0 +1,14 @@
+{
+  "status": "blocked_by_automatic_approval",
+  "current_visual_acceptance_completed": false,
+  "attempted_origin": "http://127.0.0.1:8765/",
+  "reason": "Automatic review denied browser origin access because explicit connector and local-origin permission was missing",
+  "requested_permission_from_user": true,
+  "alternate_browser_or_indirect_bypass_attempted": false,
+  "prior_visual_record": "experiments/optimization-v2/acceptance/browser.json",
+  "frontend_source_sha256": "ed8f3f12a2a70b137f39a8efa9b55d62d0a4a60fca317b745a6ce1f3c101354e",
+  "limitations": [
+    "The prior browser record does not verify the modified frontend",
+    "Real HTTP acceptance and 52 script regressions were completed separately"
+  ]
+}

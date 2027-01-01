@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "python_runtime": "3.11.9",
+  "python_metadata": ">=3.11,<3.14",
+  "direct_dependencies": {
+    "torch": "2.6.0",
+    "transformers": "4.57.6"
+  },
+  "source_resources_checked": 10,
+  "installed_dependencies_checked": true,
+  "installed_versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6"
+  },
+  "limitations": [
+    "Checks a complete source checkout, not an independently installed wheel",
+    "Does not resolve or install packages and does not verify all transitive dependencies"
+  ]
+}

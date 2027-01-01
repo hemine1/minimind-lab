@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "current_visual_acceptance_completed": true,
+  "user_authorization": "Explicit authorization for in-app browser access to 127.0.0.1 ports 8765 and 8766",
+  "browser": "ChatGPT in-app browser",
+  "origins": [
+    "http://127.0.0.1:8765/",
+    "http://127.0.0.1:8766/handbook.html"
+  ],
+  "prior_denial_record": "experiments/optimization-v2/acceptance/review-browser.json",
+  "model_case": {
+    "id": "scheduling.006.v1",
+    "model": "qkvo-r8",
+    "reference_answer": "A",
+    "visible_candidate": "D",
+    "greedy_text": "D",
+    "verdict": "建议暂不采信",
+    "temperature": 8
+  },
+  "tool_case": {
+    "algorithm": "FIFO",
+    "frames": 3,
+    "references": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      5,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "faults": 9,
+    "hits": 3,
+    "next_button_step": 1,
+    "keyboard_End_step": 12,
+    "mode": "verified-tool"
+  },
+  "input_validation": {
+    "submitted_page": 1000001,
+    "visible_message": "第 1 个页号超出范围，请输入 0–1000000 的整数。",
+    "classic_example_restored": true
+  },
+  "mobile": {
+    "requested": {
+      "width": 390,
+      "height": 844
+    },
+    "first_observed_inner_width": 390,
+    "first_observed_document_width": 375,
+    "first_capture_retained": true,
+    "later_override_attempts_observed": {
+      "width": 1280,
+      "height": 720
+    },
+    "override_reset": true
+  },
+  "handbook": {
+    "chapter_count": 11,
+    "all_nav_targets_exist": true,
+    "clicked_chapters": [
+      "09-technical-reference",
+      "10-development-log",
+      "11-review-and-roadmap"
+    ],
+    "updated_authorization_text_observed": true,
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "document_width": 1265
+    }
+  },
+  "console": {
+    "workbench": [],
+    "handbook": []
+  },
+  "source_sha256": {
+    "web/assistant.html": "ed8f3f12a2a70b137f39a8efa9b55d62d0a4a60fca317b745a6ce1f3c101354e",
+    "docs/handbook.html": "5fc36d2e9bfe57137618ab68bc3c860d425c34c3fbf29f5d04c96270f10f9666",
+    "docs/09-technical-reference.md": "f3416edc2a87e500bed73dad4e3f19c7c35a51dd8112c2359ed12300d3a8cfce",
+    "docs/10-development-log.md": "12f7528d67112873420d2397464019fa72caa7bb1b9a39ad8a6d9efad1a340d3",
+    "docs/11-review-and-roadmap.md": "a08493e3f269d6ef2cf780023b786495acd63c4741d2f8e9fb236f26aab6f932"
+  },
+  "screenshots": [
+    "review-workbench-model.jpg",
+    "review-workbench-tool.jpg",
+    "review-workbench-mobile.jpg",
+    "review-handbook-technical.jpg"
+  ],
+  "limitations": [
+    "Browser checks cover one desktop and the first captured narrow layout. Later viewport override attempts did not change the target dimensions",
+    "No comprehensive screen-reader, cross-browser, input-method or real slow-network acceptance",
+    "Screenshots and this fixed wrong model answer do not establish model accuracy or performance"
+  ]
+}

@@ -6,6 +6,20 @@
 
 三组本机训练已完成。验证集预选的 qkvo-r8 在主测试上的选项排序准确率为 26.39%，基座为 23.61%，差值区间包含零，尚未证明稳定知识能力提升。独立页面置换挑战中，两者均为 25%，精确算法为 100%。单字母生成格式在固定六 token 预算内明显改善，质量结论与工程完成情况分别报告。
 
+## 第二轮优化
+
+本轮保留首轮训练、数据和报告，新增共享 prefill 推理、验证集温度校准与拒答策略，以及带完整计算轨迹的 FIFO/LRU 工具。模型候选、建议是否采信、确定性工具结果分别展示。详细设计、实测对照和限制见[第二轮优化记录](docs/08-optimization-v2.md)。
+
+本机 RTX 3060 Laptop 上，qkvo-r8 的完整请求中位耗时从 71.48 ms 降至 49.21 ms，约加速 1.45 倍。两种模型的 672 组成对检查全部一致，最大选项分数误差为零。测试知识准确率仍为 26.39%；当前验证集没有合格的接受阈值，工作台对模型候选提示暂不采信。
+
+新版工作台使用已有本机环境与已选 adapter。页面置换功能无需加载模型，也不访问外部服务。
+
+```powershell
+& 'E:/MiniMindProject/.venv/Scripts/python.exe' -m minimind_lab.assistant_demo --weights 'E:/MiniMindProject/weights-pytorch/full_sft_768.pth' --adapter qkvo-r8=runs/main/qkvo-r8/adapter.pt --calibration experiments/optimization-v2/calibration/calibration.json --port 8765
+```
+
+打开[本地工作台](http://127.0.0.1:8765)。原演示仍保留，启动时同样需要显式传入 `--weights`，完整命令见后文。离线运行 `python scripts/verify_optimization.py` 可核验新增证据并重放校准计算。
+
 ## 从这里阅读
 
 - [项目书](docs/01-project-book.md)说明需求、范围、价值和验收条件。
@@ -14,6 +28,9 @@
 - [实验协议](docs/03-experiment-protocol.md)固定数据、训练、选型和测试规则。
 - [实际实验结果](docs/06-results.md)给出测量值、负结果与能力边界。
 - [最终验收](docs/07-acceptance.md)链接测试和复现证据。
+- [详细技术参考](docs/09-technical-reference.md)说明模块、算法、API 和复现操作。
+- [开发日志与问题处理](docs/10-development-log.md)记录问题原因、采用策略和验证方式。
+- [多维复核与优化路线](docs/11-review-and-roadmap.md)区分本轮修正和仍需新实验的方向。
 - [原始代码审计](docs/audits/original-code-audit.md)与[原项目评估](docs/audits/original-project-assessment.md)保留改造依据。
 
 ## 核心实现
@@ -31,18 +48,27 @@
 
 ## 运行环境
 
-使用 Python 3.11。已测直接依赖为 PyTorch `2.6.0+cu124`、Transformers `4.57.6`。完整本机环境由实验清单记录，未声称所有新版依赖和平台均经过验证。
+使用 Python 3.11。已测直接依赖为 PyTorch `2.6.0+cu124`、Transformers `4.57.6`。完整本机环境由实验清单记录，未声称所有新版依赖和平台均经过验证。项目元数据将 Python 范围限定为 `>=3.11,<3.14`，与固定 PyTorch 版本的二进制发行范围协调。当前完整实验仅在 Python 3.11 验证。[PyTorch 2.6.0 发行文件](https://pypi.org/project/torch/2.6.0/#files)
 
 从源码目录执行命令。先按 [PyTorch 官方安装说明](https://pytorch.org/get-started/previous-versions/)安装适合设备的 2.6.0 wheel，再安装其余依赖。以下使用 PowerShell。
+
+当前交付方式为完整源码目录，包含 `vendor/`、`data/` 和 `web/`。独立 wheel 的资源打包与安装后路径解析尚未完成验收，`pip install .` 不替代完整源码交付。本轮没有完成新的隔离环境联网安装，CI 云端运行也尚未执行。
 
 ```powershell
 python -m venv .venv
 $Python = Join-Path $PWD '.venv/Scripts/python.exe'
 # 完成与设备匹配的 PyTorch 安装后继续
 & $Python -m pip install -c environment/constraints-tested.txt -r requirements.txt
+& $Python scripts/check_project_config.py --check-installed
 & $Python -m minimind_lab doctor
 & $Python -m minimind_lab audit-data
 & $Python -m unittest discover -s tests -v
+```
+
+前端回归使用 Node.js 22 或更高版本的内置测试运行器，仅用于开发验收，工作台运行无需 Node.js。
+
+```powershell
+node --test tests/frontend/workbench.test.cjs
 ```
 
 本电脑可以直接复用既有环境，无需重新安装。下面的路径只用于本机快捷运行，程序本身通过参数读取权重位置。

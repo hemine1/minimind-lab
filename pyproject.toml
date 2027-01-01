@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "minimind-cslab"
 version = "0.1.0"
 description = "Reproducible resource-aware MiniMind LoRA experiments"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 dependencies = ["torch==2.6.0", "transformers==4.57.6"]
 
 [tool.setuptools]
